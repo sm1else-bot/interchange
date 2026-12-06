@@ -1,6 +1,6 @@
 # Interchange
 
-Interchange maps New York City's standardized 2025 urban centre. The app opens over central New York. Use **Boundary** to show or hide the GHSL layer and **Fit boundary** to frame its full extent.
+Interchange maps New York City's standardized 2025 urban centre and scheduled MTA subway service. The app opens over central New York. Use **Boundary** to toggle GHSL, **Fit boundary** to frame its full extent, **Subway** to toggle transit, and **Routes** to highlight an individual service. Click a station marker or label to see its official name and serving routes.
 
 ## Run locally
 
@@ -61,4 +61,47 @@ Data from the European Commission Joint Research Centre, GHS-UCDB R2024A v1.2, [
 
 Each city has a stable `city_id` and a versioned analytical boundary identified by the dataset, release, version, epoch and publisher record ID. Camera position and layer visibility are view state. Each city can have multiple networks, with a mode per network. A route belongs to a network and carries line geometry. Stations have their own point geometry and can serve multiple routes through route–station associations.
 
-Future clipping should take a route geometry and a city's versioned boundary and keep the clipped line segments linked to the parent route. A gateway is a derived point on that boundary where a route transitions between inside and outside. Store its boundary and parent-route references separately from station identity. Tangencies and travel along the boundary require a transition check before creating a gateway.
+The subway extractor clips shapes to the city’s versioned boundary and keeps those shapes linked to their service patterns. A future gateway is a derived point on that boundary where a route transitions between inside and outside. Store its boundary and parent-route references separately from station identity. Tangencies and travel along the boundary require a transition check before creating a gateway.
+
+
+## NYC subway snapshot
+
+```sh
+uv sync --locked
+uv run --locked python data/extract_subway.py
+uv run --locked python -m unittest discover -s data -v
+```
+
+The extractor uses the committed New York GHSL boundary by default. On the first run it downloads and caches the official MTA files in `data/.cache/mta/snapshots/`. Use `--refresh` to fetch updated sources or `--snapshot /path/to/snapshot` to rebuild offline from a specific cached folder. Each snapshot includes a `sources.json` with download URLs, retrieval timestamps, publisher versions or HTTP metadata, and SHA-256 digests. The endpoints roll forward, so keep the cached folder to reproduce the exact published snapshot. Use `--output` to validate a new snapshot before replacing the committed files.
+
+| Source | Published snapshot |
+| --- | --- |
+| MTA Regular Subway GTFS | `gtfs_subway.zip`, feed version `20261028-fall-2026-pick-with-long-term-supplements`, 2026-11-01 through 2027-05-15 |
+| MTA Subway Stations | `39hk-dx4f`, updated 2026-12-06 05:25 UTC |
+| MTA Subway Stations and Complexes | `5f5g-n3cz`, updated 2026-12-06 05:31 UTC |
+| MTA Colors | `3uhz-sej2`, updated 2026-11-13 16:07 UTC |
+
+All four files were retrieved on 2026-12-06 at 22:20 UTC. The GTFS feed covers the regular schedule and some longer-term adjustments. Station popups show services with passenger calls anywhere in that snapshot, including limited and peak-direction trips. The Open Data daytime route lists are preserved separately. [MTA developer catalog](https://www.mta.info/developers) · [Stations](https://data.ny.gov/d/39hk-dx4f) · [Complexes](https://data.ny.gov/d/5f5g-n3cz) · [Colors](https://data.ny.gov/d/3uhz-sej2)
+
+### Data and rendering
+
+- `network.json` contains city-scoped networks, namespaced route IDs, directional GTFS stops, station and complex MRNs, scheduled station–route associations, and service patterns. A pattern groups trips with the same route, geometry, direction and ordered stop sequence. It records source shape IDs, headsigns and service IDs.
+- `shapes.geojson` stores deduplicated geographic shapes referenced by those patterns. Reverse-direction and repeated coordinate sequences share a geometry. Shape coordinates come from GTFS and are clipped to the GHSL boundary.
+- `routes.geojson` groups identical GTFS segments by their services for rendering. MapLibre offsets those lanes on screen. Nearby portions with different source vertices can still overlap, and the selector can isolate an individual service. These line geometries describe service coverage and carry no physical track-length measures.
+- `stations.geojson` uses official complex coordinates for primary markers and adds constituent station markers at higher zoom. Three physical station MRNs have two official GTFS parents each. The model retains both parents and groups them under the official MRN.
+
+### Validation
+
+The 20,310 trips and 562,943 stop-time rows produce 220 service patterns. All 261 source shape IDs are represented by 105 unique shapes. Seven were trimmed by the boundary. The map draws 104 styled route features across 29 services, including 28 New York City Subway routes and one Staten Island Railway route. All 1,488 GTFS stops resolve through the official parents to 493 physical stations, including 472 subway stations and 21 Staten Island Railway stations. All 493 are within the GHSL boundary. The 445 complex records include 32 multi-station complexes. Map output contains 445 primary markers and 80 constituent markers.
+
+The extractor verified station and complex membership, matched all route colors against both GTFS and MTA Colors, and checked clipped geometries. Browser validation covered the five requested interchanges, route and layer controls, station clicks, zoom and pan. The table lists the scheduled route identifiers shown in those station panels. The app uses the S bullet for the 42 St Shuttle (`GS`) and diamond bullets for express route IDs ending in `X`.
+
+| Official complex | MRN | Scheduled routes |
+| --- | --- | --- |
+| Times Sq-42 St/Port Authority Bus Terminal | 611 | 1, 2, 3, 7, 7X, A, C, E, GS, N, Q, R, W |
+| Atlantic Av-Barclays Ctr | 617 | 2, 3, 4, 5, B, D, N, Q, R, W |
+| Broadway Junction | 621 | A, C, J, L, Z |
+| Jackson Hts-Roosevelt Av/74 St-Broadway | 616 | 7, 7X, E, F, FX, M, R |
+| Coney Island-Stillwell Av | 58 | D, F, FX, N, Q |
+
+For example, the regular GTFS snapshot includes five weekday W trips at Atlantic Av–Barclays Ctr even though W is absent from the complexes dataset's daytime list. The data also retains the A service's Lefferts Boulevard, Far Rockaway, and Rockaway Park branches and the F’s different routings. [Full source and validation metadata](public/data/new-york/subway/metadata.json)

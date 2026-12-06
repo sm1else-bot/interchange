@@ -29,6 +29,7 @@ export function styleBasemap(_previous, style) {
     }
     if (layer.type === 'fill' && fillColors[layer.id]) {
       layer.paint = { ...layer.paint, 'fill-color': fillColors[layer.id] };
+      if (layer.id === 'building') layer.paint['fill-outline-color'] = '#303741';
     }
     if (layer.type === 'line' && lineColors[layer.id]) {
       layer.paint = { ...layer.paint, 'line-color': lineColors[layer.id] };

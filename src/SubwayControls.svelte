@@ -1,0 +1,84 @@
+<script>
+  import RouteBullet from './RouteBullet.svelte';
+
+  /** @type {{
+   * metadata?: import('./subway-map.js').SubwayMetadata,
+   * visible: boolean,
+   * ready: boolean,
+   * selectedId: string,
+   * toggle: () => void,
+   * select: (routeId: string) => void,
+   * }} */
+  let { metadata, visible, ready, selectedId, toggle, select } = $props();
+  let expanded = $state(false);
+  /** @type {HTMLButtonElement} */
+  let trigger;
+  const selected = $derived(metadata?.routes.find((route) => route.id === selectedId));
+
+  $effect(() => {
+    if (!visible) expanded = false;
+  });
+
+  /** @param {string} id */
+  function choose(id) {
+    select(id);
+    expanded = false;
+    trigger.focus();
+  }
+
+  /** @param {KeyboardEvent} event */
+  function dismiss(event) {
+    if (expanded && event.key === 'Escape') {
+      event.preventDefault();
+      expanded = false;
+      trigger.focus();
+    }
+  }
+</script>
+
+<svelte:window onkeydown={dismiss} />
+
+<button type="button" aria-pressed={visible} disabled={!ready} onclick={toggle}>
+  <span class="subway-swatch" aria-hidden="true"></span> Subway
+</button>
+<button
+  type="button"
+  aria-label={selected ? `Routes, selected ${selected.short_name} ${selected.name}` : 'Routes'}
+  aria-controls="subway-route-list"
+  aria-expanded={expanded}
+  disabled={!ready || !visible}
+  bind:this={trigger}
+  onclick={() => expanded = !expanded}
+>
+  {#if selected}<RouteBullet route={selected} />{/if}
+  Routes <span aria-hidden="true">▾</span>
+</button>
+
+{#if metadata}
+  <section id="subway-route-list" class="route-picker" aria-label="Select a subway route" hidden={!expanded}>
+    <div class="route-picker-heading">
+      <h2>Subway routes</h2>
+      <button type="button" aria-pressed={!selectedId} onclick={() => choose('')}>All routes</button>
+    </div>
+    {#each metadata.networks as network (network.id)}
+      <fieldset>
+        <legend>{network.name}</legend>
+        <div class="route-grid">
+          {#each metadata.routes.filter((route) => route.network_id === network.id) as route (route.id)}
+            <button
+              type="button"
+              class="route-option"
+              aria-label={`${route.short_name} · ${route.name}`}
+              title={`${route.short_name} · ${route.name}`}
+              aria-pressed={selectedId === route.id}
+              onclick={() => choose(route.id)}
+            ><RouteBullet {route} /></button>
+          {/each}
+        </div>
+      </fieldset>
+    {/each}
+    {#if selected}
+      <p class="route-selection">{selected.short_name} · {selected.name}</p>
+    {/if}
+  </section>
+{/if}
