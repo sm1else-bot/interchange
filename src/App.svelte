@@ -1,334 +1,37 @@
 <script>
-  import { Map, NavigationControl, ScaleControl, setWorkerUrl } from 'maplibre-gl';
-  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-  import { onMount } from 'svelte';
-  import SubwayControls from './SubwayControls.svelte';
-  import RouteBullet from './RouteBullet.svelte';
-  import CommuterControls from './CommuterControls.svelte';
-  import RailDetails from './RailDetails.svelte';
-  import { bindTransitClicks } from './transit-points.js';
-  import { addRailLayers, loadCommuterRail, readRailPlace, updateRailLayers, updateRailSelection } from './commuter-map.js';
-  import { addSubwayLayers, loadSubway, readStationHit, updateStationHighlight, updateSubwayLayers } from './subway-map.js';
-  import { initialCity, loadCity } from './city.js';
-  import { BASEMAP, styleBasemap } from './basemap.js';
-  const SOURCE = 'urban-centre';
-  const FILL = 'urban-centre-fill';
-  const OUTLINE = 'urban-centre-outline';
-  const compactViewport = '(max-width: 680px)';
-  const numberFormat = new Intl.NumberFormat('en-US');
+  import { tick } from 'svelte';
+  import CityMap from './CityMap.svelte';
+  import { cities } from './city.js';
 
-  /** @type {HTMLDivElement} */
-  let mapElement;
-  /** @type {HTMLElement} */
-  let panel;
-  /** @type {HTMLElement} */
-  let toolbar;
-  /** @type {Map | undefined} */
-  let map;
-  /** @type {import('./city.js').CityMetadata | undefined} */
-  let metadata = $state();
-  let boundaryVisible = $state(true);
-  let boundaryReady = $state(false);
-  let error = $state('');
-  /** @type {import('./subway-map.js').SubwayMetadata | undefined} */
-  let subway = $state();
-  /** @type {import('./subway-map.js').StationHit | undefined} */
-  let station = $state();
-  let subwayReady = $state(false);
-  let subwayVisible = $state(true);
-  let selectedRoute = $state('');
-  let subwayError = $state('');
-  /** @type {import('./commuter-map.js').RailMetadata | undefined} */
-  let rail = $state();
-  /** @type {import('./commuter-map.js').RailPlace | undefined} */
-  let railPlace = $state();
-  let railReady = $state(false);
-  let railVisible = $state(true);
-  /** @type {string[]} */
-  let railNetworks = $state([]);
-  let selectedRail = $state('');
-  let railError = $state('');
-  let openPicker = $state('');
-  const stationRoutes = $derived(subway?.routes.filter((route) => station?.route_ids.includes(route.id)) ?? []);
-  const stationNetwork = $derived(subway?.networks.find((network) => network.id === station?.network_id));
+  let activeCity = $state(cities[0]);
+  /** @type {HTMLSelectElement | undefined} */
+  let selector;
 
-  setWorkerUrl(workerUrl);
-
-  onMount(() => {
-    const controller = new AbortController();
-
-    async function start() {
-      const data = await loadCity(initialCity.id, controller.signal);
-      if (controller.signal.aborted) return;
-      metadata = data.metadata;
-      const activeMap = new Map({
-        container: mapElement,
-        style: BASEMAP,
-        transformStyle: styleBasemap,
-        center: initialCity.center,
-        zoom: matchMedia(compactViewport).matches ? initialCity.mobileZoom : initialCity.zoom,
-        minZoom: 2,
-        maxZoom: 19,
-        renderWorldCopies: false,
-        dragRotate: false,
-        touchPitch: false,
-      });
-      map = activeMap;
-      activeMap.touchZoomRotate.disableRotation();
-      activeMap.addControl(new NavigationControl({ showCompass: false }), 'top-right');
-      activeMap.addControl(new ScaleControl({ unit: 'metric' }), 'bottom-right');
-      activeMap.on('error', (event) => {
-        console.error(event.error);
-        error = 'Some map resources could not be loaded.';
-      });
-      activeMap.once('load', () => {
-        const firstLabel = activeMap.getStyle().layers.find((layer) => layer.type === 'symbol')?.id;
-        activeMap.addSource(SOURCE, { type: 'geojson', data: data.boundary, tolerance: 0 });
-        activeMap.addLayer({
-          id: FILL,
-          type: 'fill',
-          source: SOURCE,
-          paint: { 'fill-color': '#447bfc', 'fill-opacity': 0.14, 'fill-antialias': false },
-        }, firstLabel);
-        activeMap.addLayer({
-          id: OUTLINE,
-          type: 'line',
-          source: SOURCE,
-          layout: { 'line-join': 'round' },
-          paint: {
-            'line-color': '#9abaff',
-            'line-opacity': 0.94,
-            'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1.25, 12, 2.15],
-          },
-        }, firstLabel);
-        boundaryReady = true;
-        const placeLabels = activeMap.getStyle().layers.find((layer) =>
-          layer.type === 'symbol' && layer.id.startsWith('place_'))?.id;
-        bindTransitClicks(activeMap, (hit) => {
-          if (hit) openPicker = '';
-          const railroad = hit?.source === 'rail-places';
-          railPlace = hit && railroad ? readRailPlace(hit) : undefined;
-          station = hit && !railroad ? readStationHit(hit) : undefined;
-        });
-        loadSubway(initialCity.id, data.metadata.urban_centre_id, controller.signal)
-          .then((transit) => {
-            if (controller.signal.aborted) return;
-            addSubwayLayers(activeMap, initialCity.id, placeLabels);
-            subway = transit;
-            subwayReady = true;
-          })
-          .catch((cause) => {
-            if (controller.signal.aborted) return;
-            console.error(cause);
-            subwayError = 'Could not load the subway data.';
-          });
-        loadCommuterRail(initialCity.id, data.metadata.urban_centre_id, controller.signal)
-          .then((transit) => {
-            if (controller.signal.aborted) return;
-            addRailLayers(activeMap, initialCity.id, placeLabels);
-            railNetworks = transit.networks.map((network) => network.id);
-            rail = transit;
-            railReady = true;
-          })
-          .catch((cause) => {
-            if (controller.signal.aborted) return;
-            console.error(cause);
-            railError = 'Could not load the commuter rail data.';
-          });
-      });
-    }
-
-    start().catch((cause) => {
-      if (controller.signal.aborted) return;
-      console.error(cause);
-      error = metadata ? 'Could not initialize the map.' : 'Could not load the urban centre data.';
-    });
-
-    return () => {
-      controller.abort();
-      map?.remove();
-    };
-  });
-
-  $effect(() => {
-    if (!boundaryReady || !map) return;
-    const visibility = boundaryVisible ? 'visible' : 'none';
-    map.setLayoutProperty(FILL, 'visibility', visibility);
-    map.setLayoutProperty(OUTLINE, 'visibility', visibility);
-  });
-
-  $effect(() => {
-    if (!subwayReady || !map) return;
-    updateSubwayLayers(map, subwayVisible, selectedRoute);
-  });
-
-  $effect(() => {
-    if (!subwayReady || !map) return;
-    updateStationHighlight(map, station);
-  });
-
-  function toggleSubway() {
-    subwayVisible = !subwayVisible;
-    if (!subwayVisible) {
-      station = undefined;
-      if (openPicker === 'subway') openPicker = '';
-    }
-  }
-
-  /** @param {string} id */
-  function selectRoute(id) {
-    selectedRoute = id;
-  }
-
-  $effect(() => {
-    if (railReady && map) updateRailLayers(map, railVisible, railNetworks, selectedRail);
-  });
-
-  $effect(() => {
-    if (railReady && map) updateRailSelection(map, railPlace);
-  });
-
-  function toggleRail() {
-    railVisible = !railVisible;
-    if (!railVisible) {
-      railPlace = undefined;
-      if (openPicker === 'rail') openPicker = '';
-    }
-  }
-
-  /** @param {string} id */
-  function toggleRailNetwork(id) {
-    if (railNetworks.includes(id)) {
-      railNetworks = railNetworks.filter((network) => network !== id);
-      if (rail?.routes.find((route) => route.id === selectedRail)?.network_id === id) selectedRail = '';
-      if (!railPlace?.networkIds.some((network) => railNetworks.includes(network))) railPlace = undefined;
-    } else {
-      railNetworks = [...railNetworks, id];
-    }
-  }
-
-  /** @param {string} id */
-  function selectRail(id) {
-    const route = rail?.routes.find((candidate) => candidate.id === id);
-    if (route && !railNetworks.includes(route.network_id)) railNetworks = [...railNetworks, route.network_id];
-    selectedRail = id;
-  }
-
-  function fitBoundary() {
-    if (!map || !metadata || !boundaryReady) return;
-    const canvas = mapElement.getBoundingClientRect();
-    const overlay = panel.getBoundingClientRect();
-    const toolbarBottom = toolbar.getBoundingClientRect().bottom - canvas.top;
-    const compact = matchMedia(compactViewport).matches;
-    const padding = {
-      top: compact ? Math.min(overlay.bottom - canvas.top + 18, canvas.height * 0.65) : toolbarBottom + 24,
-      left: compact ? 24 : overlay.right - canvas.left + 24,
-      right: 58,
-      bottom: 48,
-    };
-    map.fitBounds(metadata.bounds, { padding, duration: 850, maxZoom: 15 });
+  /** @param {Event & { currentTarget: HTMLSelectElement }} event */
+  async function changeCity(event) {
+    const next = cities.find((city) => city.id === event.currentTarget.value);
+    if (!next || next === activeCity) return;
+    activeCity = next;
+    await tick();
+    selector?.focus();
   }
 </script>
 
-<main class="map-page">
-  <div class="map" bind:this={mapElement} aria-label="Interactive urban centre and transit map"></div>
+<svelte:head>
+  <title>Interchange | {activeCity.name}</title>
+</svelte:head>
 
-  <header class="app-toolbar" bind:this={toolbar}>
-    <div class="titlebar"><span class="app-icon" aria-hidden="true"></span>Interchange</div>
-    <div class="boundary-controls" role="group" aria-label="Map layers and routes">
-      <button
-        type="button"
-        class="boundary-toggle"
-        aria-pressed={boundaryVisible}
-        disabled={!boundaryReady}
-        onclick={() => boundaryVisible = !boundaryVisible}
-      >
-        <span class="swatch" aria-hidden="true"></span>
-        Boundary
-      </button>
-      <button type="button" disabled={!boundaryReady} onclick={fitBoundary}>
-        <span class="fit-icon" aria-hidden="true"></span>
-        Fit boundary
-      </button>
-      <SubwayControls
-        metadata={subway}
-        expanded={openPicker === 'subway'}
-        setExpanded={(expanded) => openPicker = expanded ? 'subway' : ''}
-        visible={subwayVisible}
-        ready={subwayReady}
-        selectedId={selectedRoute}
-        toggle={toggleSubway}
-        select={selectRoute}
-      />
-      <CommuterControls
-        metadata={rail}
-        ready={railReady}
-        visible={railVisible}
-        enabled={railNetworks}
-        selectedId={selectedRail}
-        expanded={openPicker === 'rail'}
-        setExpanded={(expanded) => openPicker = expanded ? 'rail' : ''}
-        toggle={toggleRail}
-        toggleNetwork={toggleRailNetwork}
-        select={selectRail}
-      />
-    </div>
-  </header>
+{#snippet citySelector()}
+  <label class="city-selector">
+    City
+    <select value={activeCity.id} onchange={changeCity} bind:this={selector}>
+      {#each cities as city (city.id)}
+        <option value={city.id}>{city.name}</option>
+      {/each}
+    </select>
+  </label>
+{/snippet}
 
-  <section class="city-panel" bind:this={panel} aria-label="Urban centre information">
-    {#if metadata}
-      <div class="city-heading">
-        <h1>{metadata.name}</h1>
-        <p class="subtitle">{metadata.country} · {metadata.boundary_year} urban centre</p>
-      </div>
-
-      <dl class="statistics">
-        <div>
-          <dt>Population · {metadata.population.year}</dt>
-          <dd>{numberFormat.format(Math.round(metadata.population.value))}</dd>
-        </div>
-        <div>
-          <dt>Area · {metadata.area_km2.year}</dt>
-          <dd>{numberFormat.format(metadata.area_km2.value)} km²</dd>
-        </div>
-      </dl>
-
-      <p class="source">
-        <a href={metadata.source.catalog_url} target="_blank" rel="noreferrer">
-          {metadata.source.dataset} {metadata.source.release} v{metadata.source.version}
-        </a>
-        <span>UC ID {metadata.urban_centre_id}</span>
-      </p>
-    {:else}
-      <p class="map-status" role="status">{error || 'Loading urban centre data…'}</p>
-    {/if}
-    {#if metadata && (error || subwayError || railError)}
-      <p class="map-status" role="status">{error || subwayError || railError}</p>
-    {/if}
-  </section>
-  {#if station && subwayVisible}
-    <section class="station-panel" aria-label="Selected subway station" aria-live="polite">
-      <div class="station-panel-heading">
-        <h2>{station.name}</h2>
-        <button type="button" aria-label="Close station details" onclick={() => station = undefined}>×</button>
-      </div>
-      <p class="station-network">{stationNetwork?.name}</p>
-      <div class="station-routes" aria-label="Scheduled routes">
-        {#each stationRoutes as route (route.id)}
-          <button
-            type="button"
-            aria-label={`Highlight ${route.short_name} · ${route.name}`}
-            title={route.name}
-            aria-pressed={selectedRoute === route.id}
-            onclick={() => selectRoute(route.id)}
-          ><RouteBullet {route} /></button>
-        {/each}
-      </div>
-      <p class="station-schedule">Scheduled service · MTA</p>
-    </section>
-  {/if}
-  {#if railPlace && railVisible && rail}
-    <RailDetails place={railPlace} metadata={rail} selectedId={selectedRail}
-      close={() => railPlace = undefined} select={selectRail} />
-  {/if}
-</main>
+{#key activeCity.id}
+  <CityMap city={activeCity} {citySelector} />
+{/key}

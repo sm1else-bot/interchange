@@ -1,3 +1,5 @@
+import { idfmAttribution } from './city.js';
+
 /** @typedef {import('maplibre-gl').Map} MapLibreMap */
 /** @typedef {import('maplibre-gl').FilterSpecification} Filter */
 /**
@@ -27,6 +29,7 @@
  * @property {string[]} route_ids
  * @property {string} network_id
  * @property {string} kind
+ * @property {string | undefined} interchange
  */
 
 const ROUTES = 'subway-routes';
@@ -84,7 +87,7 @@ export function addSubwayLayers(map, cityId, beforeLabel) {
   const path = directory(cityId);
   map.addSource(ROUTES, {
     type: 'geojson', data: `${path}routes.geojson`, tolerance: 0.22, buffer: 96, maxzoom: 15,
-    attribution: '<a href="https://www.mta.info/developers" target="_blank" rel="noreferrer">MTA</a>',
+    attribution: cityId === 'paris' ? idfmAttribution : '<a href="https://www.mta.info/developers" target="_blank" rel="noreferrer">MTA</a>',
   });
   map.addSource(STATIONS, {
     type: 'geojson', data: `${path}stations.geojson`, promoteId: 'marker_id', maxzoom: 15,
@@ -180,5 +183,6 @@ export function readStationHit({ properties }) {
   return {
     name: properties.name, kind: properties.kind, complex_id: properties.complex_id,
     station_id: properties.station_id, network_id: properties.network_id, route_ids: Array.isArray(ids) ? ids : [],
+    interchange: properties.interchange,
   };
 }

@@ -10,13 +10,22 @@
  * @property {{dataset: string, release: string, version: string, catalog_url: string}} source
  */
 
-/** @type {{id: string, center: [number, number], zoom: number, mobileZoom: number}} */
-export const initialCity = {
-  id: 'new-york',
-  center: [-73.983, 40.745],
-  zoom: 11.1,
-  mobileZoom: 10.25,
-};
+/**
+ * @typedef {object} CityConfig
+ * @property {string} id
+ * @property {string} name
+ * @property {[number, number]} center
+ * @property {number} zoom
+ * @property {number} mobileZoom
+ */
+
+/** @type {CityConfig[]} */
+export const cities = [
+  { id: 'new-york', name: 'New York City', center: [-73.983, 40.745], zoom: 11.1, mobileZoom: 10.25 },
+  { id: 'paris', name: 'Paris', center: [2.348, 48.858], zoom: 11.65, mobileZoom: 11.2 },
+];
+
+export const idfmAttribution = '<a href="https://data.iledefrance-mobilites.fr/" target="_blank" rel="noreferrer">Île-de-France Mobilités</a>';
 
 /** @param {string} cityId @param {AbortSignal} signal */
 export async function loadCity(cityId, signal) {

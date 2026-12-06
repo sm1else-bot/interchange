@@ -1,6 +1,6 @@
 # Interchange
 
-Interchange maps New York City's standardized 2025 urban centre and scheduled subway and commuter rail service. The app opens over central New York. Use **Boundary** to toggle GHSL, **Fit boundary** to frame its full extent, **Subway** to toggle transit, and **Routes** to highlight an individual service. Use **Commuter Rail** and **Rail lines** to control the four rail networks. Click a station marker or label to see its official name and serving routes. Amber arrows mark rail service continuing outside the urban centre.
+Interchange maps the standardized 2025 urban centres and scheduled subway and commuter rail services of New York City and Paris. Use **City** to switch locations, **Boundary** to toggle GHSL, and **Fit boundary** to frame its full extent. Use **Subway**, **Routes**, **Commuter Rail** and **Rail lines** to control transit layers and individual networks. Click a station marker or label to see its official name and serving routes. Amber arrows mark rail service continuing outside the urban centre.
 
 ## Run locally
 
@@ -153,3 +153,42 @@ The exporter retains in-bound physical stations. Directional PATH platforms map 
 The 35 gateway points hold 693 route and parent-geometry crossing associations. The algorithm keeps repeated transitions through multipart geometry and holes, ignores tangencies, and places a transition adjacent to a boundary-following section at its inside-facing end. Transitions within one metre share a marker with all source associations retained. Some outside sections re-enter the boundary, so external stop names are context from source patterns. Gateways are kept outside station counts. Static schedules provide service patterns and carry no physical track-length measure.
 
 Browser validation covered Penn Station, both Grand Central facilities, Jamaica, Atlantic Terminal, Newark Penn, Secaucus, Hoboken Terminal, Journal Square, World Trade Center, Yonkers and Hicksville. The map was also checked with every rail network toggled independently, an individual line selected, and several gateways from the same repeatedly crossing LIRR shape. [Full provenance and network counts](public/data/new-york/commuter-rail/metadata.json)
+
+
+## Paris snapshot
+
+Use the **City** selector in the title bar to switch to Paris. Each city opens with its own central camera, overlays and selections.
+
+```sh
+uv sync --locked
+uv run --locked python data/extract_boundary.py --city data/cities/paris.json
+uv run --locked python data/extract_paris.py
+uv run --locked python -m unittest discover -s data -v
+npm run check
+npm run build
+```
+
+The transit extractor caches the GTFS archive and IDFM reference tables under `data/.cache/paris-transit/snapshots/`. Use `--refresh` for new data, `--snapshot /path/to/snapshot` for an exact offline rebuild, or `--output /path/to/directory` to compare an export without replacing the published city files. The Metro and commuter rail directories use the same route, station, geometry and gateway structures as New York. Their normalized files also retain the links between the two Paris categories.
+
+### Boundary and provenance
+
+Paris is `ID_UC_G0 = 2878`, feature `fid = 508`, in the fixed 2025 European subset of **GHS-UCDB R2024A v1.2**. The source MultiPolygon was valid with one part and no interior rings. It covers the Notre-Dame reference point and the official centroid at **2.35719317° E, 48.84756942° N**. The area is **1,421 km²** and the official population estimate is **9,328,384.716**. The WGS84 extent is **2.06005403° E to 2.68131785° E** and **48.55196629° N to 49.05353549° N**. The exporter preserved the source geometry and reprojected it from World Mollweide, ESRI:54009. [GHSL downloads](https://human-settlement.emergency.copernicus.eu/download.php?ds=ucdb) · [Paris boundary metadata](public/data/paris/metadata.json)
+
+The official regional GTFS snapshot was retrieved December 6, 2026 at 23:27 UTC and covers December 3, 2026 through January 4, 2027. It carries no publisher feed version. The pinned archive SHA-256 begins `83a4778ca8e1`. The pipeline also acquired the official line registry, reference stops, stop areas and interchange zones. Full SHA-256 digests, download URLs, timestamps and publisher revisions are in the transit metadata. IDFM publishes the GTFS under Licence Mobilité, the line registry under French ODbL, and the stop reference tables under Licence Ouverte v2.0. Published overlays are filtered and clipped derivatives attributed to Île-de-France Mobilités. [Static GTFS download](https://eu.ftp.opendatasoft.com/stif/GTFS/IDFM-gtfs.zip) · [Official catalog](https://transport.data.gouv.fr/datasets/reseau-urbain-et-interurbain-dile-de-france-mobilites) · [IDFM licenses](https://prim.iledefrance-mobilites.fr/fr/licences)
+
+### Network counts and processing
+
+| Network | Lines | Physical station memberships | Service patterns | Clipped geometries | Gateways |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Paris Métro | 16 | 321 | 133 | 132 | 0 |
+| RER | 5 | 181 | 398 | 252 | 56 |
+| Transilien | 9 | 82 | 214 | 97 | 39 |
+| **Total** | **30** | **559 unique stop areas** | **745** | **481** | **87 unique gateways** |
+
+IDFM commercial line identifiers join to GTFS route IDs. The line registry identifies Métro by mode and distinguishes RER and Transilien by the official network field. All 30 scheduled lines in those networks are present, including Transilien V. The registry lists future Métro lines 15 and 18 but the selected feed contains no scheduled service on them. Route badges use the published identifiers and colors, with the Métro 3B and 7B badges displayed as 3bis and 7bis. All published colors match GTFS. Trips for excluded modes are filtered before the stop-time stream is processed. [IDFM line registry](https://data.iledefrance-mobilites.fr/explore/dataset/referentiel-des-lignes/)
+
+All 96,385 selected trips have official GTFS shapes. Ordered shape coordinates deduplicate exact repetitions in either direction, while stop order and trip variants remain in the service patterns. Stops resolve through IDFM stop areas. All 25 stop areas shared by RER and Transilien have one physical identity and one map marker with both sets of serving lines. The 538 official interchange zones include 43 with multiple network-station memberships. The pipeline also retains 139 directed GTFS transfer links, covering connections across separate zones such as Châtelet and Châtelet–Les Halles. [IDFM stop and interchange reference](https://data.iledefrance-mobilites.fr/explore/dataset/referentiel-arret-tc-idf/) · [IDFM documented transfers](https://www.iledefrance-mobilites.fr/correspondance-voie-publique)
+
+Only in-boundary stations and clipped rail shapes are published. The 87 gateway markers preserve 381 route and parent-shape crossing associations, including repeated crossings and eight markers shared by RER and Transilien. Counts describe schedule coverage. Shared corridors can overlap on screen, and selecting a line highlights its geometry. Published stop-area points can sit away from an individual track or platform at large terminals. The static snapshot includes scheduled service variants and does not model turn-by-turn passenger access.
+
+Browser checks covered Châtelet–Les Halles, Gare du Nord, Gare de Lyon, Gare Saint-Lazare, Montparnasse, La Défense, Nation, Saint-Denis Pleyel and Saint-Michel–Notre-Dame, plus a live New York → Paris → New York switch. [Métro provenance](public/data/paris/subway/metadata.json) · [Commuter rail provenance](public/data/paris/commuter-rail/metadata.json)

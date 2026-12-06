@@ -1,0 +1,132 @@
+{
+  "city_id": "paris",
+  "name": "Paris",
+  "country": "France",
+  "urban_centre_id": 2878,
+  "boundary_year": 2025,
+  "bounds": [
+    2.060054033442198,
+    48.55196629323198,
+    2.6813178464892413,
+    49.0535354878515
+  ],
+  "centroid": [
+    2.357193165477411,
+    48.847569419219056
+  ],
+  "reference_point": [
+    2.3499,
+    48.853
+  ],
+  "population": {
+    "value": 9328384.716,
+    "year": 2025,
+    "field": "GC_POP_TOT_2025"
+  },
+  "area_km2": {
+    "value": 1421.0,
+    "year": 2025,
+    "field": "GC_UCA_KM2_2025"
+  },
+  "population_series_fixed_boundary": [
+    {
+      "year": 1975,
+      "value": 7544831.712,
+      "field": "GH_POP_TOT_1975"
+    },
+    {
+      "year": 1980,
+      "value": 7618069.585,
+      "field": "GH_POP_TOT_1980"
+    },
+    {
+      "year": 1985,
+      "value": 7838418.836,
+      "field": "GH_POP_TOT_1985"
+    },
+    {
+      "year": 1990,
+      "value": 8128443.404,
+      "field": "GH_POP_TOT_1990"
+    },
+    {
+      "year": 1995,
+      "value": 8252470.163,
+      "field": "GH_POP_TOT_1995"
+    },
+    {
+      "year": 2000,
+      "value": 8416014.565,
+      "field": "GH_POP_TOT_2000"
+    },
+    {
+      "year": 2005,
+      "value": 8691204.59,
+      "field": "GH_POP_TOT_2005"
+    },
+    {
+      "year": 2010,
+      "value": 8974785.108,
+      "field": "GH_POP_TOT_2010"
+    },
+    {
+      "year": 2015,
+      "value": 9168817.8,
+      "field": "GH_POP_TOT_2015"
+    },
+    {
+      "year": 2020,
+      "value": 9198551.993,
+      "field": "GH_POP_TOT_2020"
+    },
+    {
+      "year": 2025,
+      "value": 9328384.716,
+      "field": "GH_POP_TOT_2025"
+    },
+    {
+      "year": 2030,
+      "value": 9488189.343,
+      "field": "GH_POP_TOT_2030"
+    }
+  ],
+  "source": {
+    "dataset": "GHS-UCDB",
+    "release": "R2024A",
+    "version": "1.2",
+    "catalog_url": "https://human-settlement.emergency.copernicus.eu/download.php?ds=ucdb",
+    "doi": "10.2905/1a338be6-7eaf-480c-9664-3a8ade88cbcd",
+    "archive_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_UCDB_GLOBE_R2024A/GHS_UCDB_REGION_R2024A/GHS_UCDB_REGION_EUROPE_R2024A/V1-2/GHS_UCDB_REGION_EUROPE_R2024A_V1_2.zip",
+    "archive_sha256": "1aaf232ab7f3f0939cc5c0b1a60faab844555b9c35bc70341476403ef3476898",
+    "geopackage": "GHS_UCDB_REGION_EUROPE_R2024A.gpkg",
+    "geopackage_sha256": "2d76aeaeecf6fb3e892c4d45cf4ae291e795290d37a209dd60afd6a318b533d4",
+    "boundary_layer": "GHSL_UCDB_THEME_GENERAL_CHARACTERISTICS_GLOBE_R2024A",
+    "population_series_layer": "GHSL_UCDB_THEME_GHSL_GLOBE_R2024A",
+    "centroid_layer": "UC_centroids",
+    "record_id_field": "ID_UC_G0",
+    "boundary_fid": 508,
+    "centroid_fid": 2810,
+    "crs": "ESRI:54009",
+    "license": "CC BY 4.0",
+    "credit": "European Commission, Joint Research Centre"
+  },
+  "methodology": "Select the fixed 2025 boundary by ID_UC_G0. Verify name, country and city reference point. Validate source geometry and, if needed, repair only when boundary linework, area and bounds are preserved. Reproject to EPSG:4326 and normalize GeoJSON ring winding without simplification. Read population and area from the official attributes and reproject the matching source centroid geometry.",
+  "validation": {
+    "source_valid": true,
+    "source_validity_reason": "Valid Geometry",
+    "source_geometry": {
+      "parts": 1,
+      "interior_rings": 0
+    },
+    "repair": null,
+    "reference_point_covered": true,
+    "official_centroid_covered": true,
+    "centroid_attribute_coordinates_match_source_geometry": true,
+    "source_area_km2": 1421.0,
+    "export_crs": "EPSG:4326",
+    "export_geometry": "MultiPolygon",
+    "export_valid": true,
+    "parts": 1,
+    "interior_rings": 0
+  }
+}

@@ -418,3 +418,22 @@ a:focus-visible,
   .boundary-controls { flex-wrap: wrap; align-content: center; height: 67px; }
   .rail-tools { flex-basis: 100%; padding-left: 0; border-left: 0; }
 }
+
+.city-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+  font: 11px Tahoma, Verdana, sans-serif;
+}
+
+.city-selector select {
+  max-width: 135px;
+  min-height: 21px;
+  padding-inline: 4px;
+  border: 1px solid #a7bad5;
+  border-radius: 0;
+  color: #182534;
+  background: #eceef1;
+  font: 12px Tahoma, Verdana, sans-serif;
+}

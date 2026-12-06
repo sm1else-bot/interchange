@@ -97,7 +97,7 @@ def publish_network(network, source, boundary, border, gateways):
         require(route_ids, f"Inside station {network}:{key} is unserved after clipping.")
         retained_stations.append({**stations[key], "route_ids": route_ids})
 
-    stops_to_publish = published_stop_ids | kept
+    stops_to_publish = published_stop_ids | (kept & stops.keys())
     retained_stops = [
         {"id": f"{network}:{key}", "station_id": f"{network}:{parents[key]}",
          "name": stops[key]["stop_name"].strip(), "coordinates": stop_coordinates(stops[key]),

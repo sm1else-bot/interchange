@@ -1,3 +1,5 @@
+import { idfmAttribution } from './city.js';
+
 /** @typedef {import('maplibre-gl').Map} MapLibreMap */
 /** @typedef {import('maplibre-gl').FilterSpecification} Filter */
 /** @typedef {import('./subway-map.js').Route} Route */
@@ -96,7 +98,7 @@ export function addRailLayers(map, cityId, before) {
   map.addSource(ROUTES, {
     type: 'geojson', data: `${path}routes.geojson`, maxzoom: 15, tolerance: 0.22,
     promoteId: 'route_id',
-    attribution: '<a href="https://www.mta.info/developers" target="_blank" rel="noreferrer">MTA</a> · <a href="https://www.njtransit.com/">NJ Transit</a> · <a href="https://www.panynj.gov/path/">PATH</a>',
+    attribution: cityId === 'paris' ? idfmAttribution : '<a href="https://www.mta.info/developers" target="_blank" rel="noreferrer">MTA</a> · <a href="https://www.njtransit.com/">NJ Transit</a> · <a href="https://www.panynj.gov/path/">PATH</a>',
   });
   map.addSource(PLACES, {
     type: 'geojson', data: `${path}places.geojson`, maxzoom: 15, promoteId: 'marker_id',
@@ -165,11 +167,11 @@ export function updateRailLayers(map, visible, networks, route) {
   map.setPaintProperty(LINES, 'line-opacity', route ? 0.30 : 1);
   map.setPaintProperty(CASING, 'line-opacity', route ? 0.42 : 1);
 
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const byMode = ['any', ...networks.map(
+    (network) => /** @type {import('maplibre-gl').ExpressionSpecification} */ (['in', network, ['get', 'network_ids']]),
+  )];
   for (const [id, kind] of /** @type {const} */ ([[STATIONS, 'station'], [STATION_LABELS, 'station'], [GATEWAYS, 'gateway']])) {
-    /** @type {Filter} */
-    const byMode = kind === 'station' ? networkFilter : ['any', ...networks.map(
-      (network) => /** @type {import('maplibre-gl').ExpressionSpecification} */ (['in', network, ['get', 'network_ids']]),
-    )];
     /** @type {import('maplibre-gl').ExpressionSpecification} */
     const byKind = ['==', ['get', 'kind'], kind];
     map.setFilter(id, route ? ['all', byKind, byMode, ['in', route, ['get', 'route_ids']]] : ['all', byKind, byMode]);

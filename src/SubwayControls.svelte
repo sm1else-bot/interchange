@@ -9,9 +9,11 @@
    * setExpanded: (expanded: boolean) => void,
    * selectedId: string,
    * toggle: () => void,
+   * networkEnabled: boolean,
+   * toggleNetwork?: () => void,
    * select: (routeId: string) => void,
    * }} */
-  let { metadata, visible, ready, selectedId, expanded, setExpanded, toggle, select } = $props();
+  let { metadata, visible, ready, selectedId, expanded, setExpanded, toggle, select, networkEnabled, toggleNetwork } = $props();
   /** @type {HTMLButtonElement} */
   let trigger;
   const selected = $derived(metadata?.routes.find((route) => route.id === selectedId));
@@ -60,6 +62,11 @@
     {#each metadata.networks as network (network.id)}
       <fieldset>
         <legend>{network.name}</legend>
+        {#if toggleNetwork}
+          <div class="rail-network-row">
+            <button type="button" aria-pressed={networkEnabled} aria-label="Métro network" onclick={toggleNetwork}>Métro</button>
+          </div>
+        {/if}
         <div class="route-grid">
           {#each metadata.routes.filter((route) => route.network_id === network.id) as route (route.id)}
             <button
@@ -68,6 +75,7 @@
               aria-label={`${route.short_name} · ${route.name}`}
               title={`${route.short_name} · ${route.name}`}
               aria-pressed={selectedId === route.id}
+              disabled={!networkEnabled}
               onclick={() => choose(route.id)}
             ><RouteBullet {route} /></button>
           {/each}

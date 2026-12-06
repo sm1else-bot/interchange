@@ -1,0 +1,13 @@
+{
+  "city_id": "paris",
+  "expected_name": "Paris",
+  "expected_country": "France",
+  "urban_centre_id": 2878,
+  "reference_point": [2.3499, 48.8530],
+  "source": {
+    "archive_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_UCDB_GLOBE_R2024A/GHS_UCDB_REGION_R2024A/GHS_UCDB_REGION_EUROPE_R2024A/V1-2/GHS_UCDB_REGION_EUROPE_R2024A_V1_2.zip",
+    "archive_sha256": "1aaf232ab7f3f0939cc5c0b1a60faab844555b9c35bc70341476403ef3476898",
+    "geopackage": "GHS_UCDB_REGION_EUROPE_R2024A.gpkg",
+    "geopackage_sha256": "2d76aeaeecf6fb3e892c4d45cf4ae291e795290d37a209dd60afd6a318b533d4"
+  }
+}
