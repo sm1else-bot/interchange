@@ -1,0 +1,13 @@
+{
+  "city_id": "new-york",
+  "expected_name": "New York City",
+  "expected_country": "United States",
+  "urban_centre_id": 8099,
+  "reference_point": [-73.9857, 40.7484],
+  "source": {
+    "archive_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_UCDB_GLOBE_R2024A/GHS_UCDB_REGION_R2024A/GHS_UCDB_REGION_NORTHERN_AMERICA_R2024A/V1-2/GHS_UCDB_REGION_NORTHERN_AMERICA_R2024A_V1_2.zip",
+    "archive_sha256": "5e2ddee41dfde1c6be644824966fc017aa72ac61b1b1a1c347c12998a35115f9",
+    "geopackage": "GHS_UCDB_REGION_NORTHERN_AMERICA_R2024A.gpkg",
+    "geopackage_sha256": "7dbcb049ab06307bfd6545ed33314a183425ca825c2dfd84eb2a203b8e979bb8"
+  }
+}

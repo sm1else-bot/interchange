@@ -1,0 +1,134 @@
+{
+  "city_id": "new-york",
+  "name": "New York City",
+  "country": "United States",
+  "urban_centre_id": 8099,
+  "boundary_year": 2025,
+  "bounds": [
+    -74.65607522538154,
+    40.44429692538962,
+    -73.16274710856086,
+    41.01920409932211
+  ],
+  "centroid": [
+    -73.94017082108283,
+    40.736897735176946
+  ],
+  "reference_point": [
+    -73.9857,
+    40.7484
+  ],
+  "population": {
+    "value": 14197658.75,
+    "year": 2025,
+    "field": "GC_POP_TOT_2025"
+  },
+  "area_km2": {
+    "value": 3031.0,
+    "year": 2025,
+    "field": "GC_UCA_KM2_2025"
+  },
+  "population_series_fixed_boundary": [
+    {
+      "year": 1975,
+      "value": 12061023.09,
+      "field": "GH_POP_TOT_1975"
+    },
+    {
+      "year": 1980,
+      "value": 11833382.14,
+      "field": "GH_POP_TOT_1980"
+    },
+    {
+      "year": 1985,
+      "value": 11990084.42,
+      "field": "GH_POP_TOT_1985"
+    },
+    {
+      "year": 1990,
+      "value": 12169705.06,
+      "field": "GH_POP_TOT_1990"
+    },
+    {
+      "year": 1995,
+      "value": 12798457.78,
+      "field": "GH_POP_TOT_1995"
+    },
+    {
+      "year": 2000,
+      "value": 13422930.74,
+      "field": "GH_POP_TOT_2000"
+    },
+    {
+      "year": 2005,
+      "value": 13580698.8,
+      "field": "GH_POP_TOT_2005"
+    },
+    {
+      "year": 2010,
+      "value": 13739937.5,
+      "field": "GH_POP_TOT_2010"
+    },
+    {
+      "year": 2015,
+      "value": 13917733.54,
+      "field": "GH_POP_TOT_2015"
+    },
+    {
+      "year": 2020,
+      "value": 14113883.81,
+      "field": "GH_POP_TOT_2020"
+    },
+    {
+      "year": 2025,
+      "value": 14197658.75,
+      "field": "GH_POP_TOT_2025"
+    },
+    {
+      "year": 2030,
+      "value": 14687535.77,
+      "field": "GH_POP_TOT_2030"
+    }
+  ],
+  "source": {
+    "dataset": "GHS-UCDB",
+    "release": "R2024A",
+    "version": "1.2",
+    "catalog_url": "https://human-settlement.emergency.copernicus.eu/download.php?ds=ucdb",
+    "doi": "10.2905/1a338be6-7eaf-480c-9664-3a8ade88cbcd",
+    "archive_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_UCDB_GLOBE_R2024A/GHS_UCDB_REGION_R2024A/GHS_UCDB_REGION_NORTHERN_AMERICA_R2024A/V1-2/GHS_UCDB_REGION_NORTHERN_AMERICA_R2024A_V1_2.zip",
+    "archive_sha256": "5e2ddee41dfde1c6be644824966fc017aa72ac61b1b1a1c347c12998a35115f9",
+    "geopackage": "GHS_UCDB_REGION_NORTHERN_AMERICA_R2024A.gpkg",
+    "geopackage_sha256": "7dbcb049ab06307bfd6545ed33314a183425ca825c2dfd84eb2a203b8e979bb8",
+    "boundary_layer": "GHSL_UCDB_THEME_GENERAL_CHARACTERISTICS_GLOBE_R2024A",
+    "population_series_layer": "GHSL_UCDB_THEME_GHSL_GLOBE_R2024A",
+    "centroid_layer": "UC_centroids",
+    "record_id_field": "ID_UC_G0",
+    "boundary_fid": 365,
+    "centroid_fid": 7874,
+    "crs": "ESRI:54009",
+    "license": "CC BY 4.0",
+    "credit": "European Commission, Joint Research Centre"
+  },
+  "methodology": "Select the fixed 2025 boundary by ID_UC_G0. Verify name, country and city reference point. Validate source geometry and, if needed, repair only when boundary linework, area and bounds are preserved. Reproject to EPSG:4326 and normalize GeoJSON ring winding without simplification. Read population and area from the official attributes and reproject the matching source centroid geometry.",
+  "validation": {
+    "source_valid": false,
+    "source_validity_reason": "Ring Self-intersection[-6238000 4859000]",
+    "source_geometry": {
+      "parts": 1,
+      "interior_rings": 1
+    },
+    "repair": "Shapely make_valid (linework) in source CRS",
+    "repair_preserved_linework": true,
+    "repair_area_delta_m2": 0.0,
+    "reference_point_covered": true,
+    "official_centroid_covered": true,
+    "centroid_attribute_coordinates_match_source_geometry": true,
+    "source_area_km2": 3031.0,
+    "export_crs": "EPSG:4326",
+    "export_geometry": "MultiPolygon",
+    "export_valid": true,
+    "parts": 2,
+    "interior_rings": 1
+  }
+}
