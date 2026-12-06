@@ -3,8 +3,7 @@
   import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
   import { onMount } from 'svelte';
   import { initialCity, loadCity } from './city.js';
-
-  const BASEMAP = 'https://tiles.openfreemap.org/styles/dark';
+  import { BASEMAP, styleBasemap } from './basemap.js';
   const SOURCE = 'urban-centre';
   const FILL = 'urban-centre-fill';
   const OUTLINE = 'urban-centre-outline';
@@ -15,6 +14,8 @@
   let mapElement;
   /** @type {HTMLElement} */
   let panel;
+  /** @type {HTMLElement} */
+  let toolbar;
   /** @type {Map | undefined} */
   let map;
   /** @type {import('./city.js').CityMetadata | undefined} */
@@ -35,6 +36,7 @@
       const activeMap = new Map({
         container: mapElement,
         style: BASEMAP,
+        transformStyle: styleBasemap,
         center: initialCity.center,
         zoom: matchMedia(compactViewport).matches ? initialCity.mobileZoom : initialCity.zoom,
         minZoom: 2,
@@ -52,16 +54,13 @@
         error = 'Some map resources could not be loaded.';
       });
       activeMap.once('load', () => {
-        for (const label of ['place_suburb', 'place_town', 'place_city', 'place_city_large', 'water_name']) {
-          if (activeMap.getLayer(label)) activeMap.setPaintProperty(label, 'text-color', '#8c9a9b');
-        }
         const firstLabel = activeMap.getStyle().layers.find((layer) => layer.type === 'symbol')?.id;
         activeMap.addSource(SOURCE, { type: 'geojson', data: data.boundary, tolerance: 0 });
         activeMap.addLayer({
           id: FILL,
           type: 'fill',
           source: SOURCE,
-          paint: { 'fill-color': '#4dd9bc', 'fill-opacity': 0.12, 'fill-antialias': false },
+          paint: { 'fill-color': '#447bfc', 'fill-opacity': 0.14, 'fill-antialias': false },
         }, firstLabel);
         activeMap.addLayer({
           id: OUTLINE,
@@ -69,7 +68,7 @@
           source: SOURCE,
           layout: { 'line-join': 'round' },
           paint: {
-            'line-color': '#79ebcf',
+            'line-color': '#9abaff',
             'line-opacity': 0.94,
             'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1.25, 12, 2.15],
           },
@@ -101,10 +100,11 @@
     if (!map || !metadata || !boundaryReady) return;
     const canvas = mapElement.getBoundingClientRect();
     const overlay = panel.getBoundingClientRect();
+    const toolbarBottom = toolbar.getBoundingClientRect().bottom - canvas.top;
     const compact = matchMedia(compactViewport).matches;
     const padding = {
-      top: compact ? Math.min(overlay.bottom - canvas.top + 20, canvas.height * 0.65) : 32,
-      left: compact ? 24 : overlay.right - canvas.left + 28,
+      top: compact ? Math.min(overlay.bottom - canvas.top + 18, canvas.height * 0.65) : toolbarBottom + 24,
+      left: compact ? 24 : overlay.right - canvas.left + 24,
       right: 58,
       bottom: 48,
     };
@@ -115,36 +115,43 @@
 <main class="map-page">
   <div class="map" bind:this={mapElement} aria-label="Interactive urban centre map"></div>
 
+  <header class="app-toolbar" bind:this={toolbar}>
+    <div class="titlebar"><span class="app-icon" aria-hidden="true"></span>Interchange</div>
+    <div class="boundary-controls" role="group" aria-label="Boundary controls">
+      <button
+        type="button"
+        class="boundary-toggle"
+        aria-pressed={boundaryVisible}
+        disabled={!boundaryReady}
+        onclick={() => boundaryVisible = !boundaryVisible}
+      >
+        <span class="swatch" aria-hidden="true"></span>
+        Boundary
+      </button>
+      <button type="button" disabled={!boundaryReady} onclick={fitBoundary}>
+        <span class="fit-icon" aria-hidden="true"></span>
+        Fit boundary
+      </button>
+    </div>
+  </header>
+
   <section class="city-panel" bind:this={panel} aria-label="Urban centre information">
-    <p class="brand">Interchange</p>
     {#if metadata}
-      <h1>{metadata.name}</h1>
-      <p class="subtitle">{metadata.country} · {metadata.boundary_year} urban centre</p>
+      <div class="city-heading">
+        <h1>{metadata.name}</h1>
+        <p class="subtitle">{metadata.country} · {metadata.boundary_year} urban centre</p>
+      </div>
 
       <dl class="statistics">
         <div>
-          <dt>Population estimate · {metadata.population.year}</dt>
+          <dt>Population · {metadata.population.year}</dt>
           <dd>{numberFormat.format(metadata.population.value)}</dd>
         </div>
         <div>
           <dt>Area · {metadata.area_km2.year}</dt>
-          <dd>{numberFormat.format(metadata.area_km2.value)} <span>km²</span></dd>
+          <dd>{numberFormat.format(metadata.area_km2.value)} km²</dd>
         </div>
       </dl>
-
-      <div class="boundary-controls">
-        <button
-          type="button"
-          class="boundary-toggle"
-          aria-pressed={boundaryVisible}
-          disabled={!boundaryReady}
-          onclick={() => boundaryVisible = !boundaryVisible}
-        >
-          <span class="swatch" aria-hidden="true"></span>
-          Boundary
-        </button>
-        <button type="button" disabled={!boundaryReady} onclick={fitBoundary}>Fit boundary</button>
-      </div>
 
       <p class="source">
         <a href={metadata.source.catalog_url} target="_blank" rel="noreferrer">
@@ -153,7 +160,7 @@
         <span>UC ID {metadata.urban_centre_id}</span>
       </p>
     {:else}
-      <p class="subtitle" role="status">{error || 'Loading urban centre data…'}</p>
+      <p class="map-status" role="status">{error || 'Loading urban centre data…'}</p>
     {/if}
     {#if metadata && error}
       <p class="map-status" role="status">{error}</p>
