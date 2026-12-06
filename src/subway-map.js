@@ -171,34 +171,14 @@ export function updateStationHighlight(map, station) {
   map.setFilter(ACTIVE_STATION, ['==', ['id'], id]);
 }
 
-/** @param {MapLibreMap} map @param {(station?: StationHit) => void} select */
-export function bindStationClicks(map, select) {
-  const layers = [DOTS, PLATFORMS, LABELS];
-  map.on('mousemove', (event) => {
-    const target = event.point;
-    const features = map.queryRenderedFeatures(target, { layers });
-    map.getCanvas().style.cursor = features.length ? 'pointer' : '';
-  });
-  map.on('click', ({ point }) => {
-    const markers = map.queryRenderedFeatures(
-      [[point.x - 4, point.y - 4], [point.x + 4, point.y + 4]], { layers: [DOTS, PLATFORMS] },
-    );
-    // A label can overlap a dot from another station. Prefer the nearest visible marker.
-    const nearest = markers.flatMap((marker) => {
-      if (marker.geometry.type !== 'Point') return [];
-      const [lng, lat] = marker.geometry.coordinates;
-      return [{ marker, distance: map.project([lng, lat]).dist(point) }];
-    }).sort((a, b) => a.distance - b.distance);
-    const hit = nearest[0]?.marker.properties ??
-      map.queryRenderedFeatures(point, { layers: [LABELS] })[0]?.properties;
-    if (!hit) {
-      select();
-      return;
-    }
-    const ids = typeof hit.route_ids === 'string' ? JSON.parse(hit.route_ids) : hit.route_ids;
-    select({
-      name: hit.name, kind: hit.kind, complex_id: hit.complex_id, station_id: hit.station_id,
-      network_id: hit.network_id, route_ids: Array.isArray(ids) ? ids : [],
-    });
-  });
+export const subwayMarkers = [DOTS, PLATFORMS];
+export const subwayLabels = [LABELS];
+
+/** @param {import('maplibre-gl').MapGeoJSONFeature} feature @returns {StationHit} */
+export function readStationHit({ properties }) {
+  const ids = typeof properties.route_ids === 'string' ? JSON.parse(properties.route_ids) : properties.route_ids;
+  return {
+    name: properties.name, kind: properties.kind, complex_id: properties.complex_id,
+    station_id: properties.station_id, network_id: properties.network_id, route_ids: Array.isArray(ids) ? ids : [],
+  };
 }

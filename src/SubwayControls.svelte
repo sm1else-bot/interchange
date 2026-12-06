@@ -5,24 +5,21 @@
    * metadata?: import('./subway-map.js').SubwayMetadata,
    * visible: boolean,
    * ready: boolean,
+   * expanded: boolean,
+   * setExpanded: (expanded: boolean) => void,
    * selectedId: string,
    * toggle: () => void,
    * select: (routeId: string) => void,
    * }} */
-  let { metadata, visible, ready, selectedId, toggle, select } = $props();
-  let expanded = $state(false);
+  let { metadata, visible, ready, selectedId, expanded, setExpanded, toggle, select } = $props();
   /** @type {HTMLButtonElement} */
   let trigger;
   const selected = $derived(metadata?.routes.find((route) => route.id === selectedId));
 
-  $effect(() => {
-    if (!visible) expanded = false;
-  });
-
   /** @param {string} id */
   function choose(id) {
     select(id);
-    expanded = false;
+    setExpanded(false);
     trigger.focus();
   }
 
@@ -30,7 +27,7 @@
   function dismiss(event) {
     if (expanded && event.key === 'Escape') {
       event.preventDefault();
-      expanded = false;
+      setExpanded(false);
       trigger.focus();
     }
   }
@@ -48,7 +45,7 @@
   aria-expanded={expanded}
   disabled={!ready || !visible}
   bind:this={trigger}
-  onclick={() => expanded = !expanded}
+  onclick={() => setExpanded(!expanded)}
 >
   {#if selected}<RouteBullet route={selected} />{/if}
   Routes <span aria-hidden="true">▾</span>

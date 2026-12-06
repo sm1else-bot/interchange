@@ -17,6 +17,15 @@ def collection(features):
     return {"type": "FeatureCollection", "features": features}
 
 
+def canonical_shape(coordinates):
+    coordinates = tuple(point for point, _ in groupby(coordinates))
+    if len(coordinates) < 2:
+        raise ValueError("A shape needs at least two distinct positions.")
+    canonical = min(coordinates, coordinates[::-1])
+    identifier = sha256(json.dumps(canonical, separators=(",", ":")).encode()).hexdigest()[:20]
+    return identifier, canonical, coordinates != canonical
+
+
 def shape_catalog(rows, used):
     points = defaultdict(list)
     for row in rows:
@@ -32,14 +41,9 @@ def shape_catalog(rows, used):
     for source_id, vertices in sorted(points.items()):
         if len({sequence for sequence, _ in vertices}) != len(vertices):
             raise ValueError(f"Duplicate point sequence in GTFS shape {source_id}.")
-        coordinates = tuple(point for point, _ in groupby(point for _, point in sorted(vertices)))
-        if len(coordinates) < 2:
-            raise ValueError(f"GTFS shape {source_id} has fewer than two distinct points.")
-        reversed_shape = coordinates[::-1]
-        canonical = min(coordinates, reversed_shape)
-        identifier = sha256(json.dumps(canonical, separators=(",", ":")).encode()).hexdigest()[:20]
+        identifier, canonical, reversed_shape = canonical_shape(point for _, point in sorted(vertices))
         shapes.setdefault(identifier, canonical)
-        references[source_id] = (identifier, coordinates != canonical)
+        references[source_id] = (identifier, reversed_shape)
     return references, shapes
 
 

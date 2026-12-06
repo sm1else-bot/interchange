@@ -56,42 +56,55 @@ def open_data_version(dataset_id):
     return datetime.fromtimestamp(record["rowsUpdatedAt"], timezone.utc).isoformat()
 
 
-def acquire(refresh=False):
-    current = CACHE / "current"
-    if current.is_file() and not refresh:
-        return CACHE / current.read_text(encoding="utf-8").strip()
+def download_open_data(snapshot, key, dataset_id, name):
+    version = open_data_version(dataset_id)
+    source = {
+        **download(f"{OPEN_DATA}/resource/{dataset_id}.csv?$limit=5000&$order=:id", snapshot / f"{key}.csv"),
+        "catalog_url": f"{OPEN_DATA}/d/{dataset_id}",
+        "dataset_id": dataset_id,
+        "dataset": name,
+        "publisher_data_updated_utc": version,
+    }
+    if open_data_version(dataset_id) != version:
+        raise ValueError(f"{name} changed during acquisition. Retry with --refresh.")
+    return source
 
-    CACHE.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=CACHE) as temporary:
+
+def acquire_snapshot(cache, refresh, collect):
+    current = cache / "current"
+    if current.is_file() and not refresh:
+        return cache / current.read_text(encoding="utf-8").strip()
+
+    cache.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=cache) as temporary:
         working = Path(temporary)
         snapshot = working / "snapshot"
         snapshot.mkdir()
-        sources = {
-            "gtfs": {
-                **download(GTFS, snapshot / "gtfs_subway.zip"),
-                "catalog_url": MTA_DEVELOPERS,
-                "dataset": "MTA Regular Subway GTFS",
-            }
-        }
-        for key, (dataset_id, name) in OPEN_DATASETS.items():
-            version = open_data_version(dataset_id)
-            sources[key] = {
-                **download(f"{OPEN_DATA}/resource/{dataset_id}.csv?$limit=5000&$order=:id", snapshot / f"{key}.csv"),
-                "catalog_url": f"{OPEN_DATA}/d/{dataset_id}",
-                "dataset_id": dataset_id,
-                "dataset": name,
-                "publisher_data_updated_utc": version,
-            }
-            if open_data_version(dataset_id) != version:
-                raise ValueError(f"{name} changed during acquisition. Retry with --refresh.")
+        sources = collect(snapshot)
         (snapshot / "sources.json").write_text(json.dumps(sources, indent=2) + "\n", encoding="utf-8")
         name = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-        destination = CACHE / name
+        destination = cache / name
         snapshot.rename(destination)
         pointer = working / "current"
         pointer.write_text(name + "\n", encoding="utf-8")
         pointer.replace(current)
     return destination
+
+
+def collect_subway_sources(snapshot):
+    return {
+        "gtfs": {
+            **download(GTFS, snapshot / "gtfs_subway.zip"),
+            "catalog_url": MTA_DEVELOPERS,
+            "dataset": "MTA Regular Subway GTFS",
+        },
+        **{key: download_open_data(snapshot, key, dataset_id, name)
+           for key, (dataset_id, name) in OPEN_DATASETS.items()},
+    }
+
+
+def acquire(refresh=False):
+    return acquire_snapshot(CACHE, refresh, collect_subway_sources)
 
 
 def verify_snapshot(snapshot):

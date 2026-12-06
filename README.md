@@ -1,6 +1,6 @@
 # Interchange
 
-Interchange maps New York City's standardized 2025 urban centre and scheduled MTA subway service. The app opens over central New York. Use **Boundary** to toggle GHSL, **Fit boundary** to frame its full extent, **Subway** to toggle transit, and **Routes** to highlight an individual service. Click a station marker or label to see its official name and serving routes.
+Interchange maps New York City's standardized 2025 urban centre and scheduled subway and commuter rail service. The app opens over central New York. Use **Boundary** to toggle GHSL, **Fit boundary** to frame its full extent, **Subway** to toggle transit, and **Routes** to highlight an individual service. Use **Commuter Rail** and **Rail lines** to control the four rail networks. Click a station marker or label to see its official name and serving routes. Amber arrows mark rail service continuing outside the urban centre.
 
 ## Run locally
 
@@ -61,7 +61,7 @@ Data from the European Commission Joint Research Centre, GHS-UCDB R2024A v1.2, [
 
 Each city has a stable `city_id` and a versioned analytical boundary identified by the dataset, release, version, epoch and publisher record ID. Camera position and layer visibility are view state. Each city can have multiple networks, with a mode per network. A route belongs to a network and carries line geometry. Stations have their own point geometry and can serve multiple routes through route–station associations.
 
-The subway extractor clips shapes to the city’s versioned boundary and keeps those shapes linked to their service patterns. A future gateway is a derived point on that boundary where a route transitions between inside and outside. Store its boundary and parent-route references separately from station identity. Tangencies and travel along the boundary require a transition check before creating a gateway.
+The subway extractor clips shapes to the city’s versioned boundary and keeps those shapes linked to their service patterns. Commuter rail gateways identify genuine transitions across that boundary and retain parent geometry and route references separately from station identity.
 
 
 ## NYC subway snapshot
@@ -105,3 +105,51 @@ The extractor verified station and complex membership, matched all route colors 
 | Coney Island-Stillwell Av | 58 | D, F, FX, N, Q |
 
 For example, the regular GTFS snapshot includes five weekday W trips at Atlantic Av–Barclays Ctr even though W is absent from the complexes dataset's daytime list. The data also retains the A service's Lefferts Boulevard, Far Rockaway, and Rockaway Park branches and the F’s different routings. [Full source and validation metadata](public/data/new-york/subway/metadata.json)
+
+
+## New York commuter rail snapshot
+
+```sh
+uv sync --locked
+uv run --locked python data/extract_commuter_rail.py
+uv run --locked python -m unittest discover -s data -v
+npm run check
+npm run build
+```
+
+The extractor uses the existing New York GHSL boundary (`8099`) and subway complex identifiers. It caches official inputs under `data/.cache/commuter-rail/snapshots/`. Use `--refresh` for new official files, `--snapshot /path/to/snapshot` for an offline rebuild, and `--output /path/to/directory` to review a new export separately. Keep the snapshot folder when an exact future rebuild is needed. The web app loads the clipped render layers and metadata, while the separate shape and normalized relationship files are available for subsequent analysis.
+
+### Official inputs
+
+All sources were retrieved on 2026-12-06 at about 22:55 UTC. The metadata records exact retrieval timestamps, URLs, version or archive identifiers, HTTP metadata, and full SHA-256 digests. Three feeds omit a publisher version field. Their immutable identifiers are the archive digests.
+
+| Source | Publisher version or archive ID prefix | Service dates |
+| --- | --- | --- |
+| [Long Island Rail Road GTFS](https://rrgtfsfeeds.s3.amazonaws.com/gtfslirr.zip) | `GO203_26` | 2026-11-30 to 2027-02-28 |
+| [Metro-North Railroad GTFS](https://rrgtfsfeeds.s3.amazonaws.com/gtfsmnr.zip) | SHA-256 `eb0128cb3d6e` | 2026-11-30 to 2027-05-23 |
+| [NJ Transit Rail GTFS](https://www.njtransit.com/rail_data.zip) | SHA-256 `3ed516914746` | 2026-12-02 to 2027-05-30 |
+| [Port Authority PATH GTFS](https://www.panynj.gov/content/dam/path/gtfs/PATH_GTFS.zip) | SHA-256 `fd608cf41165` | 2026-11-19 to 2027-01-01 |
+
+MTA station records supplement GTFS by official station code. The rail station table was last updated on December 6, 2026. The MTA Colors table was last updated on November 13, 2026. Route colors come from each official feed, with MTA Colors used when a feed color is unavailable. All published routes have official colors. For a future missing color, the fallback palette is LIRR `#56A6D8`, Metro-North `#42B89A`, NJ Transit `#B68CE3`, and PATH `#EF695F`. The metadata keeps the difference between the New Haven GTFS color (`#EE0034`) and its MTA Colors entry (`#E00034`). [MTA developer catalog](https://www.mta.info/developers) · [MTA Rail Stations](https://data.ny.gov/d/wxmd-5cpm) · [MTA Colors](https://data.ny.gov/d/3uhz-sej2)
+
+### Network and boundary validation
+
+| Network | Lines | Physical stations | Service patterns | Clipped geometries | Gateways |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Long Island Rail Road | 11 | 83 | 445 | 72 | 14 |
+| Metro-North Railroad | 5 | 33 | 297 | 26 | 7 |
+| NJ Transit commuter rail | 10 | 78 | 345 | 253 | 14 |
+| PATH | 5 | 13 | 15 | 5 | 0 |
+| **Total** | **31** | **207** | **1,102** | **356** | **35** |
+
+Interchange groups these four networks in its commuter rail category. PATH retains its rapid transit classification and GTFS route type 1. The other networks retain GTFS rail type 2. The NJ Transit archive also contains three light-rail lines, which are filtered by route type. Metro-North marks 2,066 replacement bus trips in stop-time notes. Those trips are excluded. The Port Jervis and Pascack Valley services are represented once under their operator NJ Transit, with Metro-North recorded as a partner. NJ Transit feed variants with separately coded Montclair-Boonton or North Jersey Coast entries retain their source IDs under the respective official line names. [MTA Port Jervis schedule](https://www.mta.info/schedules/metro-north/port-jervis) · [NJ Transit service descriptions](https://www.njtransit.com/getting-new-york-train)
+
+Geometries are deduplicated by ordered coordinates in both directions. Metro-North's source shapes cover full lines, so the extractor trims each to its first and last passenger calls before clipping. PATH's GTFS has blank trip shape IDs and no `shapes.txt`. Its five service lines follow the official NJ Transit GIS centerlines between successive scheduled PATH places. The reconstruction uses a sub-decimetre junction grid and projects station locations onto the lines for routing. Published stations retain their GTFS coordinates. The largest station-to-centerline projection was 114.1 m. The GIS layer was last edited in 2022 and represents centerlines, so precise platform tracks and direction-specific track use are unresolved. [Port Authority schedules and maps](https://www.panynj.gov/path/en/schedules-maps.html) · [NJ Transit PATH centerline layer](https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/NJRailRoadNetworkOpenData/FeatureServer/7)
+
+The Meadowlands Rail Line GTFS shapes have only two or three points. The extractor replaces those sparse shapes with the official NJ Transit rail centerlines along the scheduled Hoboken–Secaucus–Meadowlands itinerary. The largest Meadowlands station-to-centerline projection was 13.7 m. [NJ Transit rail centerline layer](https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/NJRailRoadNetworkOpenData/FeatureServer/10)
+
+The exporter retains in-bound physical stations. Directional PATH platforms map to the publisher's `place_*` rows by matching the exact official name and position. Secaucus Upper and Lower are retained as source stops under one physical station. Seven documented interchange relationships link station identities, including links to existing subway complexes. They use official facility documentation with explicit member IDs. Nearby stations retain separate identities.
+
+The 35 gateway points hold 693 route and parent-geometry crossing associations. The algorithm keeps repeated transitions through multipart geometry and holes, ignores tangencies, and places a transition adjacent to a boundary-following section at its inside-facing end. Transitions within one metre share a marker with all source associations retained. Some outside sections re-enter the boundary, so external stop names are context from source patterns. Gateways are kept outside station counts. Static schedules provide service patterns and carry no physical track-length measure.
+
+Browser validation covered Penn Station, both Grand Central facilities, Jamaica, Atlantic Terminal, Newark Penn, Secaucus, Hoboken Terminal, Journal Square, World Trade Center, Yonkers and Hicksville. The map was also checked with every rail network toggled independently, an individual line selected, and several gateways from the same repeatedly crossing LIRR shape. [Full provenance and network counts](public/data/new-york/commuter-rail/metadata.json)

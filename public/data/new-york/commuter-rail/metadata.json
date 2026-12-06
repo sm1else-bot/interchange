@@ -1,0 +1,879 @@
+{
+  "schema_version": 1,
+  "city_id": "new-york",
+  "boundary": {
+    "urban_centre_id": 8099,
+    "sha256": "fd2290cde89962ca3526a06d8fd6d5e77f9b52e065cf41c75097abaa505451cf"
+  },
+  "networks": [
+    {
+      "id": "lirr",
+      "name": "Long Island Rail Road",
+      "label": "LIRR",
+      "original_mode": "rail",
+      "category": "commuter_rail"
+    },
+    {
+      "id": "metro-north",
+      "name": "Metro-North Railroad",
+      "label": "Metro-North",
+      "original_mode": "rail",
+      "category": "commuter_rail"
+    },
+    {
+      "id": "nj-transit",
+      "name": "NJ Transit commuter rail",
+      "label": "NJ Transit",
+      "original_mode": "rail",
+      "category": "commuter_rail"
+    },
+    {
+      "id": "path",
+      "name": "PATH",
+      "label": "PATH",
+      "original_mode": "rapid_transit",
+      "category": "commuter_rail"
+    }
+  ],
+  "routes": [
+    {
+      "id": "lirr:1",
+      "network_id": "lirr",
+      "gtfs_id": "1",
+      "name": "Babylon Branch",
+      "gtfs_short_name": "",
+      "short_name": "BAB",
+      "bullet": "BAB",
+      "express_bullet": false,
+      "color": "#00985F",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#00985F",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "lirr:1"
+      ]
+    },
+    {
+      "id": "lirr:10",
+      "network_id": "lirr",
+      "gtfs_id": "10",
+      "name": "Port Jefferson Branch",
+      "gtfs_short_name": "",
+      "short_name": "PJ",
+      "bullet": "PJ",
+      "express_bullet": false,
+      "color": "#006EC7",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#006EC7",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "lirr:10"
+      ]
+    },
+    {
+      "id": "lirr:12",
+      "network_id": "lirr",
+      "gtfs_id": "12",
+      "name": "City Terminal Zone",
+      "gtfs_short_name": "",
+      "short_name": "CTZ",
+      "bullet": "CTZ",
+      "express_bullet": false,
+      "color": "#4D5357",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#4D5357",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "lirr:12"
+      ]
+    },
+    {
+      "id": "lirr:2",
+      "network_id": "lirr",
+      "gtfs_id": "2",
+      "name": "Hempstead Branch",
+      "gtfs_short_name": "",
+      "short_name": "HEM",
+      "bullet": "HEM",
+      "express_bullet": false,
+      "color": "#CE8E00",
+      "text_color": "#121212",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#CE8E00",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "lirr:2"
+      ]
+    },
+    {
+      "id": "lirr:3",
+      "network_id": "lirr",
+      "gtfs_id": "3",
+      "name": "Oyster Bay Branch",
+      "gtfs_short_name": "",
+      "short_name": "OYS",
+      "bullet": "OYS",
+      "express_bullet": false,
+      "color": "#00AF3F",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#00AF3F",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "lirr:3"
+      ]
+    },
+    {
+      "id": "lirr:4",
+      "network_id": "lirr",
+      "gtfs_id": "4",
+      "name": "Ronkonkoma Branch",
+      "gtfs_short_name": "",
+      "short_name": "RON",
+      "bullet": "RON",
+      "express_bullet": false,
+      "color": "#A626AA",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#A626AA",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "lirr:4"
+      ]
+    },
+    {
+      "id": "lirr:5",
+      "network_id": "lirr",
+      "gtfs_id": "5",
+      "name": "Montauk Branch",
+      "gtfs_short_name": "",
+      "short_name": "MON",
+      "bullet": "MON",
+      "express_bullet": false,
+      "color": "#00B2A9",
+      "text_color": "#121212",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#00B2A9",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "lirr:5"
+      ]
+    },
+    {
+      "id": "lirr:6",
+      "network_id": "lirr",
+      "gtfs_id": "6",
+      "name": "Long Beach Branch",
+      "gtfs_short_name": "",
+      "short_name": "LB",
+      "bullet": "LB",
+      "express_bullet": false,
+      "color": "#FF6319",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#FF6319",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "lirr:6"
+      ]
+    },
+    {
+      "id": "lirr:7",
+      "network_id": "lirr",
+      "gtfs_id": "7",
+      "name": "Far Rockaway Branch",
+      "gtfs_short_name": "",
+      "short_name": "FR",
+      "bullet": "FR",
+      "express_bullet": false,
+      "color": "#6E3219",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#6E3219",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "lirr:7"
+      ]
+    },
+    {
+      "id": "lirr:8",
+      "network_id": "lirr",
+      "gtfs_id": "8",
+      "name": "West Hempstead Branch",
+      "gtfs_short_name": "",
+      "short_name": "WH",
+      "bullet": "WH",
+      "express_bullet": false,
+      "color": "#00A1DE",
+      "text_color": "#121212",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#00A1DE",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "lirr:8"
+      ]
+    },
+    {
+      "id": "lirr:9",
+      "network_id": "lirr",
+      "gtfs_id": "9",
+      "name": "Port Washington Branch",
+      "gtfs_short_name": "",
+      "short_name": "PW",
+      "bullet": "PW",
+      "express_bullet": false,
+      "color": "#C60C30",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#C60C30",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "lirr:9"
+      ]
+    },
+    {
+      "id": "metro-north:1",
+      "network_id": "metro-north",
+      "gtfs_id": "1",
+      "name": "Hudson",
+      "gtfs_short_name": "",
+      "short_name": "HUD",
+      "bullet": "HUD",
+      "express_bullet": false,
+      "color": "#009B3A",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#009B3A",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "metro-north:1"
+      ]
+    },
+    {
+      "id": "metro-north:2",
+      "network_id": "metro-north",
+      "gtfs_id": "2",
+      "name": "Harlem",
+      "gtfs_short_name": "",
+      "short_name": "HAR",
+      "bullet": "HAR",
+      "express_bullet": false,
+      "color": "#0039A6",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#0039A6",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "metro-north:2"
+      ]
+    },
+    {
+      "id": "metro-north:3",
+      "network_id": "metro-north",
+      "gtfs_id": "3",
+      "name": "New Haven",
+      "gtfs_short_name": "",
+      "short_name": "NH",
+      "bullet": "NH",
+      "express_bullet": false,
+      "color": "#EE0034",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": "#E00034",
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "metro-north:3"
+      ]
+    },
+    {
+      "id": "metro-north:4",
+      "network_id": "metro-north",
+      "gtfs_id": "4",
+      "name": "New Canaan",
+      "gtfs_short_name": "",
+      "short_name": "NC",
+      "bullet": "NC",
+      "express_bullet": false,
+      "color": "#EE0034",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "metro-north:4"
+      ]
+    },
+    {
+      "id": "metro-north:5",
+      "network_id": "metro-north",
+      "gtfs_id": "5",
+      "name": "Danbury",
+      "gtfs_short_name": "",
+      "short_name": "DAN",
+      "bullet": "DAN",
+      "express_bullet": false,
+      "color": "#EE0034",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "metro-north:5"
+      ]
+    },
+    {
+      "id": "nj-transit:10",
+      "network_id": "nj-transit",
+      "gtfs_id": "10",
+      "name": "Northeast Corridor",
+      "gtfs_short_name": "NEC",
+      "short_name": "NEC",
+      "bullet": "NEC",
+      "express_bullet": false,
+      "color": "#DD3439",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "nj-transit:10"
+      ]
+    },
+    {
+      "id": "nj-transit:11",
+      "network_id": "nj-transit",
+      "gtfs_id": "11",
+      "name": "North Jersey Coast Line",
+      "gtfs_short_name": "NJCL",
+      "short_name": "NC",
+      "bullet": "NC",
+      "express_bullet": false,
+      "color": "#03A3DF",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "nj-transit:11",
+        "nj-transit:12"
+      ]
+    },
+    {
+      "id": "nj-transit:14",
+      "network_id": "nj-transit",
+      "gtfs_id": "14",
+      "name": "Pascack Valley Line",
+      "gtfs_short_name": "PASC",
+      "short_name": "PV",
+      "bullet": "PV",
+      "express_bullet": false,
+      "color": "#94219A",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "nj-transit:14"
+      ],
+      "partner_network_ids": [
+        "metro-north"
+      ]
+    },
+    {
+      "id": "nj-transit:16",
+      "network_id": "nj-transit",
+      "gtfs_id": "16",
+      "name": "Raritan Valley Line",
+      "gtfs_short_name": "RARV",
+      "short_name": "RV",
+      "bullet": "RV",
+      "express_bullet": false,
+      "color": "#F2A537",
+      "text_color": "#101827",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "nj-transit:16"
+      ]
+    },
+    {
+      "id": "nj-transit:2",
+      "network_id": "nj-transit",
+      "gtfs_id": "2",
+      "name": "Montclair-Boonton Line",
+      "gtfs_short_name": "BNTN",
+      "short_name": "MBO",
+      "bullet": "MBO",
+      "express_bullet": false,
+      "color": "#E66859",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "nj-transit:2",
+        "nj-transit:3"
+      ]
+    },
+    {
+      "id": "nj-transit:5",
+      "network_id": "nj-transit",
+      "gtfs_id": "5",
+      "name": "Main/Bergen County Line",
+      "gtfs_short_name": "MNBN",
+      "short_name": "M/B",
+      "bullet": "M/B",
+      "express_bullet": false,
+      "color": "#FFD411",
+      "text_color": "#101827",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "nj-transit:5"
+      ]
+    },
+    {
+      "id": "nj-transit:6",
+      "network_id": "nj-transit",
+      "gtfs_id": "6",
+      "name": "Port Jervis Line",
+      "gtfs_short_name": "MNBNP",
+      "short_name": "PJ",
+      "bullet": "PJ",
+      "express_bullet": false,
+      "color": "#FFD411",
+      "text_color": "#101827",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "nj-transit:6"
+      ],
+      "partner_network_ids": [
+        "metro-north"
+      ]
+    },
+    {
+      "id": "nj-transit:7",
+      "network_id": "nj-transit",
+      "gtfs_id": "7",
+      "name": "Morris & Essex Line",
+      "gtfs_short_name": "MNE",
+      "short_name": "M&E",
+      "bullet": "M&E",
+      "express_bullet": false,
+      "color": "#08A652",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "nj-transit:7"
+      ]
+    },
+    {
+      "id": "nj-transit:8",
+      "network_id": "nj-transit",
+      "gtfs_id": "8",
+      "name": "Gladstone Branch",
+      "gtfs_short_name": "MNEG",
+      "short_name": "GL",
+      "bullet": "GL",
+      "express_bullet": false,
+      "color": "#A4C9AA",
+      "text_color": "#101827",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "nj-transit:8"
+      ]
+    },
+    {
+      "id": "nj-transit:9",
+      "network_id": "nj-transit",
+      "gtfs_id": "9",
+      "name": "Meadowlands Rail Line",
+      "gtfs_short_name": "MRL",
+      "short_name": "MDW",
+      "bullet": "MDW",
+      "express_bullet": false,
+      "color": "#C1AA72",
+      "text_color": "#101827",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 2,
+      "source_route_ids": [
+        "nj-transit:9"
+      ]
+    },
+    {
+      "id": "path:ATW",
+      "network_id": "path",
+      "gtfs_id": "ATW",
+      "name": "Journal Square - 33rd Street via Hoboken",
+      "gtfs_short_name": "ATW",
+      "short_name": "JSQ",
+      "bullet": "JSQ",
+      "express_bullet": false,
+      "color": "#FF9900",
+      "text_color": "#000000",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 1,
+      "source_route_ids": [
+        "path:ATW"
+      ]
+    },
+    {
+      "id": "path:BLU",
+      "network_id": "path",
+      "gtfs_id": "BLU",
+      "name": "Hoboken - 33rd Street",
+      "gtfs_short_name": "BLU",
+      "short_name": "HOB",
+      "bullet": "HOB",
+      "express_bullet": false,
+      "color": "#4D92FB",
+      "text_color": "#000000",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 1,
+      "source_route_ids": [
+        "path:BLU"
+      ]
+    },
+    {
+      "id": "path:GRE",
+      "network_id": "path",
+      "gtfs_id": "GRE",
+      "name": "Hoboken - World Trade Center",
+      "gtfs_short_name": "GRE",
+      "short_name": "HOB",
+      "bullet": "HOB",
+      "express_bullet": false,
+      "color": "#65C100",
+      "text_color": "#000000",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 1,
+      "source_route_ids": [
+        "path:GRE"
+      ]
+    },
+    {
+      "id": "path:RED",
+      "network_id": "path",
+      "gtfs_id": "RED",
+      "name": "Newark - World Trade Center",
+      "gtfs_short_name": "RED",
+      "short_name": "NWK",
+      "bullet": "NWK",
+      "express_bullet": false,
+      "color": "#D93A30",
+      "text_color": "#FFFFFF",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 1,
+      "source_route_ids": [
+        "path:RED"
+      ]
+    },
+    {
+      "id": "path:YEL",
+      "network_id": "path",
+      "gtfs_id": "YEL",
+      "name": "Journal Square - 33rd Street",
+      "gtfs_short_name": "YEL",
+      "short_name": "JSQ",
+      "bullet": "JSQ",
+      "express_bullet": false,
+      "color": "#FF9900",
+      "text_color": "#000000",
+      "color_source": "GTFS routes.txt",
+      "published_palette_color": null,
+      "original_gtfs_route_type": 1,
+      "source_route_ids": [
+        "path:YEL"
+      ]
+    }
+  ],
+  "sources": {
+    "lirr": {
+      "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfslirr.zip",
+      "file": "lirr.zip",
+      "retrieved_at_utc": "2026-12-06T22:54:54+00:00",
+      "last_modified": "Mon, 30 Nov 2026 13:16:42 GMT",
+      "etag": "\"e5adf117454372ebb879334cabc861cd\"",
+      "sha256": "e0945a4485d9f25b06ff40ad74a5d212f766eb5061cdd6988a77091757034bfe",
+      "dataset": "Long Island Rail Road static GTFS",
+      "catalog_url": "https://www.mta.info/developers"
+    },
+    "metro-north": {
+      "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfsmnr.zip",
+      "file": "metro-north.zip",
+      "retrieved_at_utc": "2026-12-06T22:54:54+00:00",
+      "last_modified": "Sat, 05 Dec 2026 23:20:32 GMT",
+      "etag": "\"1c762500469e5d69469516ed71820ab7\"",
+      "sha256": "eb0128cb3d6e51fc330755af91770ba257d19dea2dda581b7f5416802beb93d6",
+      "dataset": "Metro-North Railroad static GTFS",
+      "catalog_url": "https://www.mta.info/developers"
+    },
+    "nj-transit": {
+      "url": "https://www.njtransit.com/rail_data.zip",
+      "file": "nj-transit.zip",
+      "retrieved_at_utc": "2026-12-06T22:54:55+00:00",
+      "last_modified": "Thu, 03 Dec 2026 19:25:09 GMT",
+      "etag": "\"6b11c215-317771\"",
+      "sha256": "3ed51691474674ebcc9f643607cb48ea3e817f777514d7fb3734fe363bf54928",
+      "dataset": "NJ Transit commuter rail static GTFS",
+      "catalog_url": "https://www.njtransit.com/developer-tools"
+    },
+    "path": {
+      "url": "https://www.panynj.gov/content/dam/path/gtfs/PATH_GTFS.zip",
+      "file": "path.zip",
+      "retrieved_at_utc": "2026-12-06T22:54:55+00:00",
+      "last_modified": "Thu, 19 Nov 2026 19:57:51 GMT",
+      "etag": "W/\"40071-660a68adf6dc0-gzip\"",
+      "sha256": "fd608cf41165d92e8d77aefc26d29e26334e9db432dc39969246c28a15339ffa",
+      "dataset": "PATH static GTFS",
+      "catalog_url": "https://www.panynj.gov/path/en/schedules-maps.html"
+    },
+    "path_centerlines": {
+      "url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/NJRailRoadNetworkOpenData/FeatureServer/7/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+      "file": "path_centerlines.geojson",
+      "retrieved_at_utc": "2026-12-06T22:54:55+00:00",
+      "last_modified": "Tue, 15 Feb 2022 14:10:54 GMT",
+      "etag": "sd754_-233941620",
+      "sha256": "f6e5c8b843aa9e0a01fd7e8c41cfdd62f227706000a2dd9f1c4a3e3322c73288",
+      "dataset": "NJ TRANSIT Path Rail Line (NJ Rail Road Network Open Data)",
+      "catalog_url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/NJRailRoadNetworkOpenData/FeatureServer/7",
+      "publisher_data_updated_utc": "2022-02-15T14:10:54.416000+00:00"
+    },
+    "njt_centerlines": {
+      "url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/NJRailRoadNetworkOpenData/FeatureServer/10/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+      "file": "njt_centerlines.geojson",
+      "retrieved_at_utc": "2026-12-06T22:54:56+00:00",
+      "last_modified": "Tue, 15 Feb 2022 14:10:50 GMT",
+      "etag": "sd757_-267363300",
+      "sha256": "021ec50f1bc30c87d3da5a5ca51041a147ac65269ed00f05fd1ff2669c13da96",
+      "dataset": "NJ TRANSIT Rail Lines (NJ Rail Road Network Open Data)",
+      "catalog_url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/NJRailRoadNetworkOpenData/FeatureServer/10",
+      "publisher_data_updated_utc": "2022-02-15T14:10:50.969000+00:00"
+    },
+    "mta_stations": {
+      "url": "https://data.ny.gov/resource/wxmd-5cpm.csv?$limit=5000&$order=:id",
+      "file": "mta-stations.csv",
+      "retrieved_at_utc": "2026-12-06T22:54:59+00:00",
+      "last_modified": "Sun, 06 Dec 2026 11:15:39 GMT",
+      "etag": "W/\"Zm94dHJvdC40MDU0NF8yXzkwOXdZZDAyZ0JKUWt6RmIwME5DX1B3TDBfdEpyVQ---gziqdL1Rs0KzY6UaU3_QGgTpYlRi9---gzip--gzip\"",
+      "sha256": "58cc442525c2c3167b3ee688cbe5a99019cd033745a3c78e04f49c108c98710c",
+      "catalog_url": "https://data.ny.gov/d/wxmd-5cpm",
+      "dataset_id": "wxmd-5cpm",
+      "dataset": "MTA Rail Stations",
+      "publisher_data_updated_utc": "2026-12-06T11:15:29+00:00"
+    },
+    "mta_colors": {
+      "url": "https://data.ny.gov/resource/3uhz-sej2.csv?$limit=5000&$order=:id",
+      "file": "mta-colors.csv",
+      "retrieved_at_utc": "2026-12-06T22:55:03+00:00",
+      "last_modified": "Fri, 13 Nov 2026 16:07:38 GMT",
+      "etag": "W/\"aW5kaWEuMjMwNzNfMV8yOGh6NWtyZUtGdF92Ym9OSXQ1cHZhQndTNkFqRQ---gzij5OvmR7w6cBrybn_ScSNX0dTAjb--gzip--gzip\"",
+      "sha256": "3a856bd6135d0ad0789f4237cac65d61c0f58d4583cddd8c05a7565dc945cf05",
+      "catalog_url": "https://data.ny.gov/d/3uhz-sej2",
+      "dataset_id": "3uhz-sej2",
+      "dataset": "MTA Colors",
+      "publisher_data_updated_utc": "2026-11-13T16:07:38+00:00"
+    }
+  },
+  "feeds": {
+    "lirr": {
+      "service_start": "20261130",
+      "service_end": "20270228",
+      "feed_info": {
+        "feed_publisher_name": "Long Island Rail Road",
+        "feed_publisher_url": "http://web.mta.info/lirr",
+        "feed_timezone": "America/New York",
+        "feed_lang": "en",
+        "feed_version": "GO203_26"
+      },
+      "agency": [
+        {
+          "agency_id": "LI",
+          "agency_name": "Long Island Rail Road",
+          "agency_url": "https://new.mta.info/agency/long-island-rail-road",
+          "agency_timezone": "America/New_York",
+          "agency_lang": "en",
+          "agency_phone": "718-217-5477"
+        }
+      ],
+      "excluded_routes": [],
+      "removed_bus_trips": 0,
+      "scheduled_rail_trips": 1757,
+      "used_source_shape_ids": 131,
+      "version": "GO203_26",
+      "version_source": "GTFS feed_info.txt"
+    },
+    "metro-north": {
+      "service_start": "20261130",
+      "service_end": "20270523",
+      "feed_info": {},
+      "agency": [
+        {
+          "agency_id": "1",
+          "agency_name": "Metro-North Railroad",
+          "agency_url": "http://www.mta.info/mnr",
+          "agency_timezone": "America/New_York",
+          "agency_phone": "212-532-4900",
+          "agency_lang": "EN"
+        }
+      ],
+      "excluded_routes": [],
+      "removed_bus_trips": 2066,
+      "scheduled_rail_trips": 24865,
+      "used_source_shape_ids": 10,
+      "version": "sha256:eb0128cb3d6e51fc330755af91770ba257d19dea2dda581b7f5416802beb93d6",
+      "version_source": "archive digest"
+    },
+    "nj-transit": {
+      "service_start": "20261202",
+      "service_end": "20270530",
+      "feed_info": {},
+      "agency": [
+        {
+          "agency_id": "NJB",
+          "agency_name": "NJ TRANSIT BUS",
+          "agency_url": "http://www.njtransit.com/",
+          "agency_timezone": "America/New_York",
+          "agency_lang": "en",
+          "agency_phone": ""
+        },
+        {
+          "agency_id": "NJT",
+          "agency_name": "NJ TRANSIT RAIL",
+          "agency_url": "http://www.njtransit.com/",
+          "agency_timezone": "America/New_York",
+          "agency_lang": "en",
+          "agency_phone": ""
+        }
+      ],
+      "excluded_routes": [
+        {
+          "source_id": "nj-transit:4",
+          "name": "Hudson-Bergen Light Rail",
+          "reason": "Outside milestone modes"
+        },
+        {
+          "source_id": "nj-transit:13",
+          "name": "Newark Light Rail",
+          "reason": "Outside milestone modes"
+        },
+        {
+          "source_id": "nj-transit:17",
+          "name": "Riverline Light Rail",
+          "reason": "Outside milestone modes"
+        }
+      ],
+      "removed_bus_trips": 0,
+      "scheduled_rail_trips": 1471,
+      "used_source_shape_ids": 1471,
+      "meadowlands_max_gtfs_station_to_centerline_m": 13.7,
+      "version": "sha256:3ed51691474674ebcc9f643607cb48ea3e817f777514d7fb3734fe363bf54928",
+      "version_source": "archive digest"
+    },
+    "path": {
+      "service_start": "20261119",
+      "service_end": "20270101",
+      "feed_info": {},
+      "agency": [
+        {
+          "agency_id": "151",
+          "agency_name": "PATH",
+          "agency_url": "http://www.panynj.gov/path/",
+          "agency_timezone": "America/New_York",
+          "agency_lang": "en",
+          "agency_phone": "(800) 234-7284",
+          "agency_fare_url": "http://www.panynj.gov/path/fares.html"
+        }
+      ],
+      "excluded_routes": [],
+      "removed_bus_trips": 0,
+      "scheduled_rail_trips": 5082,
+      "used_source_shape_ids": 0,
+      "max_gtfs_station_to_centerline_m": 114.1,
+      "version": "sha256:fd608cf41165d92e8d77aefc26d29e26334e9db432dc39969246c28a15339ffa",
+      "version_source": "archive digest"
+    }
+  },
+  "counts": {
+    "gateway_points": 35,
+    "gateway_associations": 693,
+    "verified_interchanges": 7,
+    "by_network": {
+      "lirr": {
+        "routes": 11,
+        "stations": 83,
+        "stops": 83,
+        "patterns": 445,
+        "geometries": 72,
+        "unique_source_geometries": 80,
+        "source_routes": 13,
+        "stations_outside_boundary": 42,
+        "boundary_crossing_geometries": 37,
+        "multiple_crossing_geometries": 12,
+        "gateways": 14
+      },
+      "metro-north": {
+        "routes": 5,
+        "stations": 33,
+        "stops": 33,
+        "patterns": 297,
+        "geometries": 26,
+        "unique_source_geometries": 34,
+        "source_routes": 6,
+        "stations_outside_boundary": 72,
+        "boundary_crossing_geometries": 22,
+        "multiple_crossing_geometries": 16,
+        "gateways": 7
+      },
+      "nj-transit": {
+        "routes": 10,
+        "stations": 78,
+        "stops": 79,
+        "patterns": 345,
+        "geometries": 253,
+        "unique_source_geometries": 258,
+        "source_routes": 12,
+        "stations_outside_boundary": 86,
+        "boundary_crossing_geometries": 200,
+        "multiple_crossing_geometries": 104,
+        "gateways": 14
+      },
+      "path": {
+        "routes": 5,
+        "stations": 13,
+        "stops": 41,
+        "patterns": 15,
+        "geometries": 5,
+        "unique_source_geometries": 5,
+        "source_routes": 5,
+        "stations_outside_boundary": 0,
+        "boundary_crossing_geometries": 0,
+        "multiple_crossing_geometries": 0,
+        "gateways": 0
+      }
+    }
+  },
+  "method": {
+    "geometry": "Official route shapes or PATH centerlines clipped to the GHSL urban centre.",
+    "path": "PATH GTFS stop order on NJ TRANSIT PATH centerlines, with 1e-6 degree junction grid.",
+    "meadowlands": "Two- and three-point GTFS shapes replaced with NJ TRANSIT centerlines following scheduled stop order.",
+    "gateway": "True inside/outside transitions, excluding tangencies, coalesced within one metre.",
+    "west_of_hudson": "NJT is the operator and geometry source for the Port Jervis and Pascack Valley lines."
+  }
+}

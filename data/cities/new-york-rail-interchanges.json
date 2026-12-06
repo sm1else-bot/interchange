@@ -1,0 +1,44 @@
+[
+  {
+    "id": "new-york-penn",
+    "name": "New York Penn Station",
+    "members": ["lirr:237", "nj-transit:105", "subway:complex:164", "subway:complex:318"],
+    "source_url": "https://content.njtransit.com/sites/default/files/opra/Rail%20Ops%20regs%20governing%20conductors%20and%20asst%20conductors%201-15-2018.pdf#page=115"
+  },
+  {
+    "id": "grand-central",
+    "name": "Grand Central",
+    "members": ["lirr:349", "metro-north:1", "subway:complex:610"],
+    "source_url": "https://www.mta.info/document/115231#page=11"
+  },
+  {
+    "id": "jamaica",
+    "name": "Jamaica",
+    "members": ["lirr:102", "subway:complex:279"],
+    "source_url": "https://www.mta.info/stations/jamaica"
+  },
+  {
+    "id": "atlantic-terminal",
+    "name": "Atlantic Terminal / Barclays Center",
+    "members": ["lirr:241", "subway:complex:617"],
+    "source_url": "https://www.mta.info/stations/atlantic-terminal"
+  },
+  {
+    "id": "newark-penn",
+    "name": "Newark Penn Station",
+    "members": ["nj-transit:107", "path:place_NWK"],
+    "source_url": "https://www.njtransit.com/services/connecting-services/"
+  },
+  {
+    "id": "hoboken-terminal",
+    "name": "Hoboken Terminal",
+    "members": ["nj-transit:63", "path:place_HOB"],
+    "source_url": "https://www.njtransit.com/hoboken"
+  },
+  {
+    "id": "world-trade-center",
+    "name": "World Trade Center / Oculus",
+    "members": ["path:place_WTC", "subway:complex:328", "subway:complex:624", "subway:complex:628"],
+    "source_url": "https://www.panynj.gov/wtc/en/local/plan-your-visit/getting-here.html"
+  }
+]

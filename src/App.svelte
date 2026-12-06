@@ -4,7 +4,11 @@
   import { onMount } from 'svelte';
   import SubwayControls from './SubwayControls.svelte';
   import RouteBullet from './RouteBullet.svelte';
-  import { addSubwayLayers, bindStationClicks, loadSubway, updateStationHighlight, updateSubwayLayers } from './subway-map.js';
+  import CommuterControls from './CommuterControls.svelte';
+  import RailDetails from './RailDetails.svelte';
+  import { bindTransitClicks } from './transit-points.js';
+  import { addRailLayers, loadCommuterRail, readRailPlace, updateRailLayers, updateRailSelection } from './commuter-map.js';
+  import { addSubwayLayers, loadSubway, readStationHit, updateStationHighlight, updateSubwayLayers } from './subway-map.js';
   import { initialCity, loadCity } from './city.js';
   import { BASEMAP, styleBasemap } from './basemap.js';
   const SOURCE = 'urban-centre';
@@ -34,6 +38,17 @@
   let subwayVisible = $state(true);
   let selectedRoute = $state('');
   let subwayError = $state('');
+  /** @type {import('./commuter-map.js').RailMetadata | undefined} */
+  let rail = $state();
+  /** @type {import('./commuter-map.js').RailPlace | undefined} */
+  let railPlace = $state();
+  let railReady = $state(false);
+  let railVisible = $state(true);
+  /** @type {string[]} */
+  let railNetworks = $state([]);
+  let selectedRail = $state('');
+  let railError = $state('');
+  let openPicker = $state('');
   const stationRoutes = $derived(subway?.routes.filter((route) => station?.route_ids.includes(route.id)) ?? []);
   const stationNetwork = $derived(subway?.networks.find((network) => network.id === station?.network_id));
 
@@ -87,13 +102,18 @@
           },
         }, firstLabel);
         boundaryReady = true;
+        const placeLabels = activeMap.getStyle().layers.find((layer) =>
+          layer.type === 'symbol' && layer.id.startsWith('place_'))?.id;
+        bindTransitClicks(activeMap, (hit) => {
+          if (hit) openPicker = '';
+          const railroad = hit?.source === 'rail-places';
+          railPlace = hit && railroad ? readRailPlace(hit) : undefined;
+          station = hit && !railroad ? readStationHit(hit) : undefined;
+        });
         loadSubway(initialCity.id, data.metadata.urban_centre_id, controller.signal)
           .then((transit) => {
             if (controller.signal.aborted) return;
-            const placeLabels = activeMap.getStyle().layers.find((layer) =>
-              layer.type === 'symbol' && layer.id.startsWith('place_'))?.id;
             addSubwayLayers(activeMap, initialCity.id, placeLabels);
-            bindStationClicks(activeMap, (hit) => { station = hit; });
             subway = transit;
             subwayReady = true;
           })
@@ -101,6 +121,19 @@
             if (controller.signal.aborted) return;
             console.error(cause);
             subwayError = 'Could not load the subway data.';
+          });
+        loadCommuterRail(initialCity.id, data.metadata.urban_centre_id, controller.signal)
+          .then((transit) => {
+            if (controller.signal.aborted) return;
+            addRailLayers(activeMap, initialCity.id, placeLabels);
+            railNetworks = transit.networks.map((network) => network.id);
+            rail = transit;
+            railReady = true;
+          })
+          .catch((cause) => {
+            if (controller.signal.aborted) return;
+            console.error(cause);
+            railError = 'Could not load the commuter rail data.';
           });
       });
     }
@@ -136,12 +169,49 @@
 
   function toggleSubway() {
     subwayVisible = !subwayVisible;
-    if (!subwayVisible) station = undefined;
+    if (!subwayVisible) {
+      station = undefined;
+      if (openPicker === 'subway') openPicker = '';
+    }
   }
 
   /** @param {string} id */
   function selectRoute(id) {
     selectedRoute = id;
+  }
+
+  $effect(() => {
+    if (railReady && map) updateRailLayers(map, railVisible, railNetworks, selectedRail);
+  });
+
+  $effect(() => {
+    if (railReady && map) updateRailSelection(map, railPlace);
+  });
+
+  function toggleRail() {
+    railVisible = !railVisible;
+    if (!railVisible) {
+      railPlace = undefined;
+      if (openPicker === 'rail') openPicker = '';
+    }
+  }
+
+  /** @param {string} id */
+  function toggleRailNetwork(id) {
+    if (railNetworks.includes(id)) {
+      railNetworks = railNetworks.filter((network) => network !== id);
+      if (rail?.routes.find((route) => route.id === selectedRail)?.network_id === id) selectedRail = '';
+      if (!railPlace?.networkIds.some((network) => railNetworks.includes(network))) railPlace = undefined;
+    } else {
+      railNetworks = [...railNetworks, id];
+    }
+  }
+
+  /** @param {string} id */
+  function selectRail(id) {
+    const route = rail?.routes.find((candidate) => candidate.id === id);
+    if (route && !railNetworks.includes(route.network_id)) railNetworks = [...railNetworks, route.network_id];
+    selectedRail = id;
   }
 
   function fitBoundary() {
@@ -161,7 +231,7 @@
 </script>
 
 <main class="map-page">
-  <div class="map" bind:this={mapElement} aria-label="Interactive urban centre and subway map"></div>
+  <div class="map" bind:this={mapElement} aria-label="Interactive urban centre and transit map"></div>
 
   <header class="app-toolbar" bind:this={toolbar}>
     <div class="titlebar"><span class="app-icon" aria-hidden="true"></span>Interchange</div>
@@ -182,11 +252,25 @@
       </button>
       <SubwayControls
         metadata={subway}
+        expanded={openPicker === 'subway'}
+        setExpanded={(expanded) => openPicker = expanded ? 'subway' : ''}
         visible={subwayVisible}
         ready={subwayReady}
         selectedId={selectedRoute}
         toggle={toggleSubway}
         select={selectRoute}
+      />
+      <CommuterControls
+        metadata={rail}
+        ready={railReady}
+        visible={railVisible}
+        enabled={railNetworks}
+        selectedId={selectedRail}
+        expanded={openPicker === 'rail'}
+        setExpanded={(expanded) => openPicker = expanded ? 'rail' : ''}
+        toggle={toggleRail}
+        toggleNetwork={toggleRailNetwork}
+        select={selectRail}
       />
     </div>
   </header>
@@ -218,8 +302,8 @@
     {:else}
       <p class="map-status" role="status">{error || 'Loading urban centre data…'}</p>
     {/if}
-    {#if metadata && (error || subwayError)}
-      <p class="map-status" role="status">{error || subwayError}</p>
+    {#if metadata && (error || subwayError || railError)}
+      <p class="map-status" role="status">{error || subwayError || railError}</p>
     {/if}
   </section>
   {#if station && subwayVisible}
@@ -242,5 +326,9 @@
       </div>
       <p class="station-schedule">Scheduled service · MTA</p>
     </section>
+  {/if}
+  {#if railPlace && railVisible && rail}
+    <RailDetails place={railPlace} metadata={rail} selectedId={selectedRail}
+      close={() => railPlace = undefined} select={selectRail} />
   {/if}
 </main>
