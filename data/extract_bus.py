@@ -2,10 +2,8 @@
 
 import argparse
 from collections import defaultdict
-import csv
 import json
 from datetime import date, timedelta
-from io import TextIOWrapper
 from itertools import groupby
 from math import isfinite
 from pathlib import Path
@@ -18,8 +16,10 @@ from pyproj import Geod
 from shapely import line_merge, prepare, set_precision, union_all
 from shapely.geometry import LineString, MultiLineString, Point, shape
 
+from bus_patterns import alignment_audit, service_patterns
 from extract_boundary import cache_file, verify_file
 from extract_subway import gtfs_rows, write_json
+from rail_gateways import Gateways, crossings
 from subway_geometry import collection, feature, lines_only
 from subway_sources import sha256
 from summarize_rail import mapped_km, read_json
@@ -83,7 +83,8 @@ def source_routes(bundle, source):
         color = row.get("route_color", "").strip()
         routes[raw] = {
             "id": f"{source['route_namespace']}:{raw}", "number": number or name, "name": name,
-            "operator": operator, "color": f"#{color}" if re.fullmatch(r"[\da-fA-F]{6}", color) else None,
+            "operator": operator, "gtfs_id": raw, "agency_id": row.get("agency_id", ""),
+            "description": row.get("route_desc", "").strip(), "color": f"#{color}" if re.fullmatch(r"[\da-fA-F]{6}", color) else None,
         }
     return routes
 
@@ -96,13 +97,16 @@ def coordinate(row, lon, lat):
     return (x, y) if isfinite(x) and isfinite(y) and -180 <= x <= 180 and -90 <= y <= 90 else None
 
 
-def in_boundary_stops(bundle, boundary):
-    stops = {}
+def source_stops(bundle, boundary):
+    stops, inside = {}, set()
     for row in gtfs_rows(bundle, "stops"):
         point = coordinate(row, "stop_lon", "stop_lat")
-        if (row.get("location_type") or "0") == "0" and point and boundary.covers(Point(point)):
-            stops[row["stop_id"]] = (point, row["stop_name"].strip() or row["stop_id"])
-    return stops
+        if (row.get("location_type") or "0") == "0" and point:
+            key = row["stop_id"]
+            stops[key] = (point, row["stop_name"].strip() or key)
+            if boundary.covers(Point(point)):
+                inside.add(key)
+    return stops, inside
 
 
 def clipped_shape(coordinates, bounds):
@@ -140,12 +144,12 @@ def ungrouped_shapes(bundle, used):
     return groups.items()
 
 
-def clipped_shapes(bundle, used, boundary):
+def clipped_shapes(bundle, used, boundary, full_shapes=None):
     if "shapes.txt" not in bundle.namelist():
         return {}, set(), 0
     bounds = (boundary.bounds, boundary)
     for method in (grouped_shapes, ungrouped_shapes):
-        shapes, seen = {}, set()
+        shapes, originals, seen = {}, {}, set()
         invalid = 0
         for key, points in method(bundle, used):
             if key in seen:
@@ -160,27 +164,13 @@ def clipped_shapes(bundle, used, boundary):
             parts = clipped_shape(coordinates, bounds)
             if parts:
                 shapes[key] = parts[0] if len(parts) == 1 else MultiLineString(parts)
+                if full_shapes is not None:
+                    originals[key] = LineString(coordinates)
         else:
+            if full_shapes is not None:
+                full_shapes.update(originals)
             return shapes, seen, invalid
     raise ValueError(f"Could not group shape positions in {bundle.filename}.")
-
-
-def served_stops(bundle, trip_routes, stops):
-    calls = defaultdict(set)
-    with bundle.open("stop_times.txt") as member, TextIOWrapper(member, encoding="utf-8-sig", newline="") as stream:
-        reader = csv.reader(stream)
-        fields = next(reader)
-        trip, stop = fields.index("trip_id"), fields.index("stop_id")
-        pickup = fields.index("pickup_type") if "pickup_type" in fields else None
-        dropoff = fields.index("drop_off_type") if "drop_off_type" in fields else None
-        for row in reader:
-            key = row[stop]
-            if key not in stops or not (route := trip_routes.get(row[trip])):
-                continue
-            if pickup is not None and dropoff is not None and row[pickup] == row[dropoff] == "1":
-                continue
-            calls[key].add(route)
-    return calls
 
 
 def read_feed(path, source, boundary, first, last):
@@ -194,27 +184,34 @@ def read_feed(path, source, boundary, first, last):
         for trip in gtfs_rows(bundle, "trips"):
             route = routes.get(trip["route_id"])
             if route and trip["service_id"] in services:
-                trips[trip["trip_id"]] = route["id"]
-                if key := trip.get("shape_id", "").strip():
+                key = trip.get("shape_id", "").strip()
+                trips[trip["trip_id"]] = (route["id"], key, trip.get("direction_id", ""), trip.get("trip_headsign", "").strip())
+                if key:
                     shape_routes[key].add(route["id"])
                 else:
                     without_shape += 1
-        shapes, seen, invalid = clipped_shapes(bundle, shape_routes, boundary)
+        full_shapes = {}
+        shapes, seen, invalid = clipped_shapes(bundle, shape_routes, boundary, full_shapes)
         by_route = defaultdict(list)
         for key, geom in shapes.items():
             for route_id in shape_routes[key]:
                 by_route[route_id].append(geom)
-        locations = in_boundary_stops(bundle, boundary)
-        calls = served_stops(bundle, trips, locations)
+        locations, inside = source_stops(bundle, boundary)
+        patterns, calls, stop_audit = service_patterns(bundle, trips, inside, shapes, locations)
         related = {route_id for route_ids in calls.values() for route_id in route_ids}
-        active_routes = set(trips.values())
+        active_routes = {route[0] for route in trips.values()}
         feed_info = next(gtfs_rows(bundle, "feed_info"), {}) if "feed_info.txt" in bundle.namelist() else {}
+        audit = alignment_audit(full_shapes, locations, patterns, boundary.centroid.coords[0])
+        transitions = [(key, point, outside) for key, line in sorted(full_shapes.items())
+                       for point, outside in crossings(line, boundary, boundary.boundary)]
         return {
             "routes": {row["id"]: row for row in routes.values() if row["id"] in active_routes},
-            "shapes": by_route, "calls": calls, "locations": locations, "related": related,
+            "shapes": by_route, "calls": calls, "locations": locations, "related": related, "inside": inside,
+            "patterns": patterns, "shape_routes": shape_routes, "transitions": transitions,
+            "seen_shapes": seen, "mapped_shapes": shapes.keys(),
             "audit": {"active_bus_trips": len(trips), "trips_without_shape_id": without_shape,
                       "unreferenced_shape_ids": len(shape_routes.keys() - seen), "invalid_shapes": invalid,
-                      "clipped_shapes": len(shapes), "feed_info": feed_info},
+                      "clipped_shapes": len(shapes), "feed_info": feed_info, **stop_audit, **audit},
         }
 
 
