@@ -1,0 +1,30 @@
+{
+  "snapshot_date": "2026-12-07",
+  "operator_references": {
+    "metro_timetable": "https://chennaimetrorail.org/wp-content/uploads/2026/11/First-and-last-train-timings_terminal_w.e.f.-24.11.2026.pdf",
+    "suburban_timetable": "https://sr.indianrailways.gov.in/offerings/schemes-and-services/preview/757",
+    "mrts_extension": "https://sr.indianrailways.gov.in/sr-view/HQ/Head%20Quarter/1773409244655-No.PUB-MAS-2026-03-11.pdf"
+  },
+  "feeds": {
+    "metro_and_mrts": {
+      "publisher": "Reclaim Chennai / India Metro",
+      "file": "metro-india-metro.zip",
+      "revision": "df2f27cbdbf68344bf1379c55a6de05aafd56feb",
+      "url": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/df2f27cbdbf68344bf1379c55a6de05aafd56feb/tamil-nadu/chennai/metro-india-metro.zip",
+      "catalog_url": "https://github.com/reclaimchennai/India_GTFS",
+      "sha256": "ff6be66e4d16eb45b0f4b4087542702907f7632cf084f2d8b03525c94137835d",
+      "license": "ODbL-1.0",
+      "geometry_source": "OpenStreetMap rail geometry via India Metro"
+    },
+    "suburban": {
+      "publisher": "Reclaim Chennai",
+      "file": "chennai-one-suburban-gtfs.zip",
+      "revision": "bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874",
+      "url": "https://raw.githubusercontent.com/reclaimchennai/ChennaiGTFS/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/data/chennai-one-suburban-gtfs.zip",
+      "catalog_url": "https://github.com/reclaimchennai/ChennaiGTFS/blob/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/README.md",
+      "sha256": "99d072ecb83dab4695f2b910f1c0e8bc3625e6d9da1a06942f9fad33cf3a6bc0",
+      "license": "ODbL-1.0",
+      "geometry_source": "OpenStreetMap rail geometry matched to Chennai One suburban service patterns"
+    }
+  }
+}
