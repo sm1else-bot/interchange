@@ -49,14 +49,22 @@
     pair = undefined;
     error = false;
     Promise.all([load(leftId, controller.signal), load(rightId, controller.signal)])
-      .then((data) => { if (!controller.signal.aborted) pair = data; })
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        if (data[0].service_week.join() !== data[1].service_week.join()) throw new Error('Bus snapshots have different service weeks.');
+        pair = data;
+      })
       .catch(() => { if (!controller.signal.aborted) error = true; });
     return () => controller.abort();
   });
 
-  const metrics = $derived(pair ? (normalized ? rates : totals).map(({ key, label, unit }) => ({
-    label, unit, a: pair?.[0].metrics[key] ?? 0, b: pair?.[1].metrics[key] ?? 0,
-  })) : []);
+  const metrics = $derived.by(() => {
+    if (!pair) return [];
+    const [left, right] = pair;
+    return (normalized ? rates : totals).map(({ key, label, unit }) => ({
+      label, unit, a: left.metrics[key], b: right.metrics[key],
+    }));
+  });
   const formatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 </script>
 

@@ -1,0 +1,47 @@
+{
+  "city_id": "chennai",
+  "name": "Chennai",
+  "boundary_id": 10300,
+  "boundary_sha256": "e4af6840aa7fc4cd3f890866e3f452b058befeb89add7348bda7e4ec97fa43f5",
+  "service_week": [
+    "2026-12-07",
+    "2026-12-13"
+  ],
+  "metrics": {
+    "routes": 1118,
+    "boarding_points": 2599,
+    "mapped_km": 10078.957197,
+    "boarding_points_per_100_km2": 247.053232,
+    "boarding_points_per_100k": 22.666224,
+    "mapped_km_per_100_km2": 958.075779,
+    "mapped_km_per_100k": 87.899924
+  },
+  "scheduled_routes_with_in_boundary_stops_but_no_mapped_geometry": [],
+  "feeds": [
+    {
+      "file": "chennai-mtc-upstream.zip",
+      "url": "https://raw.githubusercontent.com/reclaimchennai/ChennaiGTFS/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/data/chennai-one-mtc-gtfs.zip",
+      "catalog_url": "https://github.com/reclaimchennai/ChennaiGTFS/blob/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/README.md",
+      "license": "ODbL-1.0",
+      "retrieved_date": "2026-12-07",
+      "sha256": "81cd55b015a583dbce02686fa2493b3562b38a4a7317c3d693d87a6dd6ba4810",
+      "route_namespace": "mtc",
+      "stop_namespace": "mtc",
+      "geometry_source": "OpenStreetMap road geometry matched by Reclaim Chennai to Chennai One MTC service patterns",
+      "active_bus_trips": 52605,
+      "trips_without_shape_id": 0,
+      "unreferenced_shape_ids": 0,
+      "invalid_shapes": 0,
+      "clipped_shapes": 4616,
+      "feed_info": {
+        "feed_publisher_name": "Reclaim Chennai",
+        "feed_publisher_url": "https://maps.reclaimchennai.city",
+        "feed_lang": "en",
+        "feed_start_date": "20260101",
+        "feed_end_date": "20271231",
+        "feed_version": "chennai-one-2026-10-17+mtcbusits-2026-11-22"
+      },
+      "split_conflicting_stop_ids": 0
+    }
+  ]
+}

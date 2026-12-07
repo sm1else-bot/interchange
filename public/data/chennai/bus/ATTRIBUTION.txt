@@ -1,0 +1,13 @@
+Chennai MTC bus data and mapped road alignments
+----------------------------------------------
+The derived catalog, geometry, stops and analysis in this directory are
+available under the Open Database License 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Road geometry © OpenStreetMap contributors:
+https://www.openstreetmap.org/copyright
+
+Chennai One MTC source snapshot and road matching by Reclaim Chennai:
+https://github.com/reclaimchennai/ChennaiGTFS/blob/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/README.md
+
+The exact archive URL, revision and checksum are recorded in analysis.json.
