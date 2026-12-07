@@ -92,8 +92,8 @@ export function addBusLayers(map, cityId) {
       'circle-color': '#f6d0a6', 'circle-stroke-color': '#3b3028', 'circle-stroke-width': 1.1 },
   });
   map.addLayer({
-    id: busGateways, source: busGatewayPlaces, type: 'symbol', minzoom: 9.2,
-    layout: { ...gatewayLayout, visibility: 'none' },
+    id: busGateways, source: busGatewayPlaces, type: 'symbol', minzoom: 7.5,
+    layout: { ...gatewayLayout, 'icon-allow-overlap': false, 'icon-ignore-placement': false, visibility: 'none' },
   });
   map.addLayer({
     id: busLabels, source: busStops, type: 'symbol', minzoom: 15.5,

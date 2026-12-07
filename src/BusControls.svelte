@@ -20,7 +20,7 @@
   /** @param {string} value */
   const normalized = (value) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
   const index = $derived((catalog?.routes ?? []).map((route) => ({
-    route, text: normalized(`${route.number} ${route.name} ${route.operator}`),
+    route, text: normalized(`${route.number} ${route.name} ${route.operator} ${route.gtfs_id}`),
   })));
   const matches = $derived.by(() => {
     const terms = normalized(query).split(/\s+/).filter(Boolean);
@@ -79,7 +79,7 @@
         <label class="bus-stop-toggle"><input type="checkbox" checked={gateways} onchange={(event) => setGateways?.(event.currentTarget.checked)} /> Gateways</label>
       </div>
     {/if}
-    <input type="search" aria-label="Search bus routes" placeholder="Route, destination or operator" bind:value={query} />
+    <input type="search" aria-label="Search bus routes" placeholder="Route number, name or operator" bind:value={query} />
     <p class="bus-search-status" aria-live="polite">{matches.length} {matches.length === 1 ? 'route' : 'routes'}{matches.length > 40 ? ' · showing first 40' : ''}</p>
     <div class="bus-results">
       {#each matches.slice(0, 40) as { route } (route.id)}

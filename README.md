@@ -96,7 +96,9 @@ The summary uses each city's committed `metadata.json`, `boundary.geojson`, and 
 
 ## Bus networks
 
-Turn on **Buses** in Single City or in Compare’s shared layers. **Bus lines** searches route numbers, names and operators independently in each map. Zoom in to see and click boarding points. Compare has a shared **Bus stops** control, and Single City has **Show bus stops** inside its bus route picker. Bus layers load on demand and are off when a map first opens.
+Turn on **Buses** in Single City or in Compare’s shared layers. **Bus lines** searches route numbers, GTFS identifiers, names and operators independently in each pane. Choose a route to highlight its geometry and open its details. The service pattern picker shows GTFS stop order, including repeated calls and stops outside GHSL. The bus layer distinguishes regional alignments, neighborhood boarding markers, and street-level stop names. Selected routes show names from zoom 14. The full network shows names from zoom 15.5.
+
+Bus lines share the application’s boundary gateway symbol. Click a gateway to see the routes associated with that crossing. Compare’s **Bus stops**, **Stop and station labels**, and **Gateways** controls apply to both panes. Single City has the corresponding bus controls inside **Bus lines**. Bus layers load on demand and are off when a map first opens.
 
 In **Compare → Transit analysis → Bus network**, use **Totals** or **Normalized** to compare buses for the selected pair of cities. These figures cover the whole GHSL area represented in the published feeds for December 7–13, 2026. The existing Overview, Normalized metrics and Modal composition tabs cover rail.
 
@@ -104,19 +106,23 @@ In **Compare → Transit analysis → Bus network**, use **Totals** or **Normali
 uv run --locked python data/extract_bus.py new-york paris chennai
 ```
 
-Use `--snapshot /path/to/archives` with the manifest filenames to rebuild offline. The manifest pins the download URLs and SHA-256 digests. Raw GTFS files are cached under `data/.cache/bus/`. Build outputs contain the route catalog, clipped route and boarding-point GeoJSON, and source and metric metadata. [Bus source manifest](data/cities/bus-sources.json)
+Use `--snapshot /path/to/archives` with the manifest filenames to rebuild offline. The manifest pins the download URLs and SHA-256 digests. Raw GTFS files are cached under `data/.cache/bus/`. Build outputs contain the route catalog, clipped route and boarding-point GeoJSON, gateway coordinates and associations, and source and metric metadata. The on-demand route detail files group ordered calls by source feed, shape, direction and headsign. Each pattern retains its source shape identifier and boarding sequence. [Bus source manifest](data/cities/bus-sources.json)
 
-| GHSL urban centre | Mapped bus routes | Boarding points | Mapped route km |
-| --- | ---: | ---: | ---: |
-| New York | 632 | 26,756 | 8,381.73 |
-| Paris | 1,040 | 18,787 | 7,651.04 |
-| Chennai | 1,118 | 2,599 | 10,078.96 |
+| GHSL urban centre | Mapped routes | Boarding points | Service patterns | Boundary gateways | Mapped route km |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| New York | 632 | 26,756 | 4,832 | 319 | 8,381.73 |
+| Paris | 1,040 | 18,787 | 3,970 | 547 | 7,651.04 |
+| Chennai | 1,118 | 2,599 | 4,620 | 302 | 10,078.96 |
 
 - **New York.** The mapped sources include MTA New York City Transit, MTA Bus Company, NJ Transit, Bee-Line, NICE, Suffolk County Transit and Hudson Rail Link. The audited Transport of Rockland, Hudson Link and CTtransit snapshots had no mapped shapes inside this GHSL extent in the reference week. Smaller services and private carriers without a verified included feed are outside the snapshot. [MTA developer data](https://www.mta.info/developers) · [NY bus data and audit](public/data/new-york/bus/analysis.json)
-- **Paris.** IDFM regional GTFS covers the bus operators in the published feed. One Cœur d’Essonne evening route serving in-boundary stops lacked geometry in the chosen week. [IDFM data and license](https://transport.data.gouv.fr/datasets/reseau-urbain-et-interurbain-dile-de-france-mobilites) · [Paris bus data and audit](public/data/paris/bus/analysis.json)
+- **Paris.** IDFM regional GTFS covers the bus operators in the published feed. The Cœur d’Essonne route Soir Brétigny is searchable as a stop-only service. The feed has its calls, and the separately published OSM-based trace covers only about 31 m near the station. It is excluded from mapped-route totals. [IDFM data and license](https://transport.data.gouv.fr/datasets/reseau-urbain-et-interurbain-dile-de-france-mobilites) · [Paris bus data and audit](public/data/paris/bus/analysis.json)
 - **Chennai.** The pinned Reclaim Chennai / Chennai One MTC community feed uses road matches derived from OpenStreetMap and is published under ODbL. Its service calendar is an aggregate and does not independently confirm every daily run. [Chennai bus data and audit](public/data/chennai/bus/analysis.json) · [Attribution and ODbL](public/data/chennai/bus/ATTRIBUTION.txt)
 
 The extractor uses calendar rules and date exceptions to select trips operating at least once during the reference week. Bus routes use source IDs, so local and limited-stop services with distinct IDs can count separately. Identified demand-responsive routes and rail replacement routes flagged by GTFS type are excluded. A route is mapped when a published shape intersects the boundary. Boarding points count in-boundary GTFS stop IDs served by mapped routes. Opposite-direction stops and stops with separate operator IDs count independently. MTA IDs shared across feeds are joined when positions agree within 12 m. The snapshot kept 414 conflicting MTA Bus Company positions separately.
+
+Gateways use the same transition detection and one-metre merge as rail. They come from ordered source alignments before clipping, so tangencies do not create gateways and repeated crossings retain separate source associations. A gateway is a boundary event and contributes zero to the boarding-point count.
+
+The geometry audit checks ordered source vertices, segment length, boarding-point resolution, and nearest stop-to-shape distance in a local metric CRS. All published patterns have resolvable boarding points and unambiguous stop sequences. Stops more than 150 m from their associated shapes were found on one New York pattern, 21 Paris patterns and 445 Chennai patterns. Maximum offsets were 305.1 m, 189.5 m and 1,140.0 m respectively. These patterns remain visible with the source discrepancies recorded. The audit also counts backward nearest-point projections, which can occur on loops and overlapping segments. Stop order always comes from GTFS. Four Paris shapes contained segments longer than 3 km and remain traceable in the source audit. [GTFS Schedule Reference](https://gtfs.org/documentation/schedule/reference/)
 
 Mapped route length unions exact overlaps from the original clipped shapes, then measures the result on WGS84. Different directions, road-matching discrepancies and nearby alignments can still inflate the length, particularly for Chennai. These figures describe mapped bus service geometry and should not be read as the length of distinct streets, dedicated bus lanes, or service frequency. Rendering uses simplified copies of the geometries. Normalized metrics use the whole GHSL urban population and area.
 

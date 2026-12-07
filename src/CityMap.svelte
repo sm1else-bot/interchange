@@ -253,8 +253,8 @@
   /** @param {string} id */
   function selectBusRoute(id) {
     selectedBusId = id;
-    showBusRoute = Boolean(id);
-    busPlace = undefined;
+    if (id) openBusDetails();
+    else showBusRoute = false;
   }
 
   function openBusDetails() {
