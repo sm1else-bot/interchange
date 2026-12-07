@@ -38,7 +38,7 @@
   /** @type {[keyof typeof layers, string][]} */
   const controls = [
     ['boundary', 'Urban centre boundary'], ['subway', 'Subway'], ['rail', 'Commuter rail'],
-    ['bus', 'Buses'], ['stations', 'Stations'], ['busStops', 'Bus stops'], ['gateways', 'Gateways'], ['labels', 'Station labels'],
+    ['bus', 'Buses'], ['stations', 'Stations'], ['busStops', 'Bus stops'], ['gateways', 'Gateways'], ['labels', 'Stop and station labels'],
   ];
 
   /** @param {import('./comparison.js').ComparisonMode} next */

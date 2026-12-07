@@ -8,7 +8,7 @@ import { addGatewayIcon, gatewayLayout } from './commuter-map.js';
 /** @typedef {{name: string, routeIds: string[], gateway: boolean}} BusPlace */
 /** @typedef {{name: string, inside: boolean, source_stop_id: string}} PatternStop */
 /** @typedef {{source: string, shape_id: string | null, direction_id: string | null, headsign: string,
- * trips: number, geometry: 'mapped' | 'unmapped' | 'missing', stops: [number, number][]}} BusPattern */
+ * trips: number, geometry: 'mapped' | 'unmapped' | 'missing', max_stop_offset_m?: number, stops: [number, number][]}} BusPattern */
 /** @typedef {{routes: Record<string, BusPattern[]>, stops: PatternStop[]}} BusDetails */
 
 export const busStops = 'bus-stops';

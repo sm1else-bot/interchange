@@ -47,6 +47,9 @@
         {/each}
       </select>
     </label>
+    {#if variant.max_stop_offset_m && variant.max_stop_offset_m > 150}
+      <p class="station-schedule">Source stop-to-shape offset reaches {Math.round(variant.max_stop_offset_m)} m on this pattern.</p>
+    {/if}
     <ol class="bus-pattern-stops" aria-label="Ordered bus stops">
       {#each variant.stops as [sequence, stop] (sequence)}
         {@const place = data.stops[stop]}

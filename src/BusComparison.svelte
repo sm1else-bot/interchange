@@ -6,6 +6,7 @@
    * @property {number} routes
    * @property {number} boarding_points
    * @property {number} mapped_km
+   * @property {number} gateways
    * @property {number} boarding_points_per_100_km2
    * @property {number} boarding_points_per_100k
    * @property {number} mapped_km_per_100_km2
@@ -26,6 +27,7 @@
     { key: 'routes', label: 'Mapped bus routes', unit: 'routes' },
     { key: 'boarding_points', label: 'Boarding points', unit: 'stops' },
     { key: 'mapped_km', label: 'Mapped bus route length', unit: 'km' },
+    { key: 'gateways', label: 'Boundary gateways', unit: 'gateways' },
   ];
   /** @type {{key: keyof BusMetrics, label: string, unit: string}[]} */
   const rates = [

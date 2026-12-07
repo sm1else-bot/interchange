@@ -831,3 +831,18 @@ a:focus-visible,
 }
 
 .bus-analysis-controls { margin-bottom: 6px; color: #344761; }
+
+.bus-layer-options,
+.bus-picker-actions { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.bus-results .route-bullet { justify-self: start; }
+.bus-route-panel h2 .route-bullet { vertical-align: middle; }
+.bus-pattern-picker {
+  display: grid;
+  gap: 3px;
+  margin-block: 8px 4px;
+  font: 11px Tahoma, Verdana, sans-serif;
+}
+.bus-pattern-picker select { width: 100%; color: #172431; }
+.bus-pattern-stops { padding-inline-start: 24px; margin: 3px 0 0; font-size: 11px; }
+.bus-pattern-stops li { padding-block: 3px; border-top: 1px solid #c9d1dc; }
+.bus-pattern-stops small { color: #4f5c70; margin-inline-start: 5px; }
