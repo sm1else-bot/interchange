@@ -11,6 +11,7 @@
     "routes": 1040,
     "boarding_points": 18787,
     "mapped_km": 7651.040575,
+    "gateways": 547,
     "boarding_points_per_100_km2": 1322.097115,
     "boarding_points_per_100k": 201.396068,
     "mapped_km_per_100_km2": 538.426501,
@@ -23,6 +24,9 @@
       "operator": "Cœur d’Essonne"
     }
   ],
+  "published_routes": 1041,
+  "published_boarding_points": 18787,
+  "patterns": 3970,
   "feeds": [
     {
       "file": "idfm.zip",
@@ -39,6 +43,20 @@
       "invalid_shapes": 0,
       "clipped_shapes": 3968,
       "feed_info": {},
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 3969,
+      "patterns_with_stop_offset_over_150_m": 21,
+      "patterns_with_backward_projection_over_150_m": 339,
+      "max_stop_offset_m": 189.5,
+      "max_shape_segment_m": 3937.2,
+      "source_shapes_with_segment_over_3000_m": [
+        "IDFM:shp_3_5659",
+        "IDFM:shp_3_5842",
+        "IDFM:shp_3_6282",
+        "IDFM:shp_3_8135"
+      ],
       "split_conflicting_stop_ids": 0
     }
   ]

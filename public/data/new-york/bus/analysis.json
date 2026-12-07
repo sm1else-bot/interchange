@@ -11,12 +11,16 @@
     "routes": 632,
     "boarding_points": 26756,
     "mapped_km": 8381.726615,
+    "gateways": 319,
     "boarding_points_per_100_km2": 882.744969,
     "boarding_points_per_100k": 188.453607,
     "mapped_km_per_100_km2": 276.533376,
     "mapped_km_per_100k": 59.035977
   },
   "scheduled_routes_with_in_boundary_stops_but_no_mapped_geometry": [],
+  "published_routes": 632,
+  "published_boarding_points": 26756,
+  "patterns": 4832,
   "feeds": [
     {
       "file": "mta-bx.zip",
@@ -41,6 +45,15 @@
         "feed_version": "20261009",
         "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
       },
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 236,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 2,
+      "max_stop_offset_m": 16.2,
+      "max_shape_segment_m": 938.4,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     },
     {
@@ -66,6 +79,15 @@
         "feed_version": "20261009",
         "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
       },
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 338,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 2,
+      "max_stop_offset_m": 18.7,
+      "max_shape_segment_m": 1106.3,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     },
     {
@@ -91,6 +113,15 @@
         "feed_version": "20261009",
         "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
       },
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 155,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 2,
+      "max_stop_offset_m": 20.8,
+      "max_shape_segment_m": 959.0,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     },
     {
@@ -116,6 +147,15 @@
         "feed_version": "20261009",
         "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
       },
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 187,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 1,
+      "max_stop_offset_m": 17.5,
+      "max_shape_segment_m": 591.9,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     },
     {
@@ -141,6 +181,15 @@
         "feed_version": "20261009",
         "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
       },
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 274,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 0,
+      "max_stop_offset_m": 24.3,
+      "max_shape_segment_m": 677.5,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     },
     {
@@ -166,6 +215,15 @@
         "feed_version": "20261012",
         "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
       },
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 317,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 4,
+      "max_stop_offset_m": 23.2,
+      "max_shape_segment_m": 658.2,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 414
     },
     {
@@ -183,6 +241,15 @@
       "invalid_shapes": 0,
       "clipped_shapes": 2733,
       "feed_info": {},
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 2733,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 194,
+      "max_stop_offset_m": 50.8,
+      "max_shape_segment_m": 866.9,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     },
     {
@@ -209,6 +276,15 @@
         "feed_contact_email": "",
         "feed_contact_url": ""
       },
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 168,
+      "patterns_with_stop_offset_over_150_m": 1,
+      "patterns_with_backward_projection_over_150_m": 10,
+      "max_stop_offset_m": 305.1,
+      "max_shape_segment_m": 471.6,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     },
     {
@@ -226,6 +302,15 @@
       "invalid_shapes": 0,
       "clipped_shapes": 381,
       "feed_info": {},
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 381,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 4,
+      "max_stop_offset_m": 0,
+      "max_shape_segment_m": 1819.4,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     },
     {
@@ -253,6 +338,15 @@
         "feed_contact_email": "support@gmvsync.com",
         "feed_contact_url": "https://gmvsyncromatics.com/contact"
       },
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 34,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 0,
+      "max_stop_offset_m": 0,
+      "max_shape_segment_m": 874.3,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     },
     {
@@ -281,6 +375,15 @@
         "feed_contact_email": "",
         "feed_contact_url": ""
       },
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 0,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 0,
+      "max_stop_offset_m": 0,
+      "max_shape_segment_m": 0,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     },
     {
@@ -305,6 +408,15 @@
         "feed_end_date": "20270628",
         "feed_version": "S1000138"
       },
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 0,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 0,
+      "max_stop_offset_m": 0,
+      "max_shape_segment_m": 0,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     },
     {
@@ -333,6 +445,15 @@
         "feed_contact_email": "",
         "feed_contact_url": ""
       },
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 9,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 0,
+      "max_stop_offset_m": 28.0,
+      "max_shape_segment_m": 311.0,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     },
     {
@@ -350,6 +471,15 @@
       "invalid_shapes": 0,
       "clipped_shapes": 0,
       "feed_info": {},
+      "active_trips_without_passenger_calls": 1,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 0,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 0,
+      "max_stop_offset_m": 0,
+      "max_shape_segment_m": 0,
+      "source_shapes_with_segment_over_3000_m": [],
       "split_conflicting_stop_ids": 0
     }
   ]
