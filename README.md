@@ -1,6 +1,6 @@
 # Interchange
 
-Interchange maps the standardized 2025 urban centres and scheduled subway and commuter rail services of New York City and Paris. Use **City** to switch locations, **Boundary** to toggle GHSL, and **Fit boundary** to frame its full extent. Use **Subway**, **Routes**, **Commuter Rail** and **Rail lines** to control transit layers and individual networks. Click a station marker or label to see its official name and serving routes. Amber arrows mark rail service continuing outside the urban centre.
+Interchange maps the standardized 2025 urban centres and scheduled subway and commuter rail services of New York City, Paris and Chennai. Use **City** to switch locations, **Boundary** to toggle GHSL, and **Fit boundary** to frame its full extent. Use **Subway**, **Routes**, **Commuter Rail** and **Rail lines** to control transit layers and individual networks. Click a station marker or label to see its official name and serving routes. Amber arrows mark rail service continuing outside the urban centre.
 
 ## Run locally
 
@@ -21,9 +21,9 @@ npm run preview
 
 Deploy `dist/` to a static host. Svelte 5 keeps interaction state in runes, MapLibre renders the map, and D3 renders the comparative rail charts. The app source is JavaScript. Svelte Check uses the TypeScript compiler to check JavaScript and Svelte types.
 
-## Compare New York and Paris
+## Compare cities
 
-Choose **Compare** in the title bar to open New York on the left and Paris on the right. The city selectors, route pickers, network controls, and station details are local to each pane. Drag the divider to resize both maps, or focus it and use the left and right arrow keys. Use **Single City** to return to the full-width map.
+Choose **Compare** in the title bar to open New York on the left and Paris on the right. Choose any of the three cities in either pane. Route pickers, network controls, and station details are local to each pane. Drag the divider to resize both maps, or focus it and use the left and right arrow keys. Use **Single City** to return to the full-width map.
 
 - **Fit to boundaries** frames both GHSL extents independently. The maps can show different physical scales.
 - **Equal physical scale** starts with the left pane's scale. Zooming on either map updates the other map's zoom and keeps its geographic center. Panning stays local. After a north–south pan, the moved pane adjusts its zoom to preserve the shared scale.
@@ -46,7 +46,7 @@ Hover or focus a composition segment to emphasize that mode on its city's map. A
 ### Reproduce the rail metrics
 
 ```sh
-uv run --locked python data/summarize_rail.py public/data/new-york public/data/paris
+uv run --locked python data/summarize_rail.py public/data/new-york public/data/paris public/data/chennai
 uv run --locked python -m unittest discover -s data -q
 ```
 
@@ -66,6 +66,7 @@ The summary uses each city's committed `metadata.json`, `boundary.geojson`, and 
 | --- | ---: | ---: | ---: | ---: |
 | New York City | 2025 | 14,197,659 | 3,031 | 4,684.15 |
 | Paris | 2025 | 9,328,385 | 1,421 | 6,564.66 |
+| Chennai | 2025 | 11,466,400 | 1,052 | 10,899.62 |
 
 | City | Scope | Lines | Physical stations | Gateways | Mapped route km |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -75,6 +76,9 @@ The summary uses each city's committed `metadata.json`, `boundary.geojson`, and 
 | Paris | Subway | 16 | 321 | 0 | 428.19 |
 | Paris | Commuter rail | 14 | 238 | 87 | 1,302.79 |
 | Paris | Combined rail | 30 | 559 | 87 | 1,730.99 |
+| Chennai | Subway | 3 | 51 | 0 | 74.08 |
+| Chennai | Commuter rail | 4 | 73 | 8 | 245.30 |
+| Chennai | Combined rail | 7 | 124 | 8 | 319.38 |
 
 | City | Scope | Stations / 100 km² | Stations / 100,000 residents | Mapped km / 100 km² | Mapped km / 100,000 residents |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -84,8 +88,11 @@ The summary uses each city's committed `metadata.json`, `boundary.geojson`, and 
 | Paris | Subway | 22.59 | 3.44 | 30.13 | 4.59 |
 | Paris | Commuter rail | 16.75 | 2.55 | 91.68 | 13.97 |
 | Paris | Combined rail | 39.34 | 5.99 | 121.81 | 18.56 |
+| Chennai | Subway | 4.85 | 0.44 | 7.04 | 0.65 |
+| Chennai | Commuter rail | 6.94 | 0.64 | 23.32 | 2.14 |
+| Chennai | Combined rail | 11.79 | 1.08 | 30.36 | 2.79 |
 
-[New York metrics](public/data/new-york/rail-analysis.json) · [Paris metrics](public/data/paris/rail-analysis.json)
+[New York metrics](public/data/new-york/rail-analysis.json) · [Paris metrics](public/data/paris/rail-analysis.json) · [Chennai metrics](public/data/chennai/rail-analysis.json)
 
 ## Reproduce the boundary
 
@@ -258,3 +265,22 @@ All 96,385 selected trips have official GTFS shapes. Ordered shape coordinates d
 Only in-boundary stations and clipped rail shapes are published. The 87 gateway markers preserve 381 route and parent-shape crossing associations, including repeated crossings and eight markers shared by RER and Transilien. Counts describe schedule coverage. Shared corridors can overlap on screen, and selecting a line highlights its geometry. Published stop-area points can sit away from an individual track or platform at large terminals. The static snapshot includes scheduled service variants and does not model turn-by-turn passenger access.
 
 Browser checks covered Châtelet–Les Halles, Gare du Nord, Gare de Lyon, Gare Saint-Lazare, Montparnasse, La Défense, Nation, Saint-Denis Pleyel and Saint-Michel–Notre-Dame, plus a live New York → Paris → New York switch. [Métro provenance](public/data/paris/subway/metadata.json) · [Commuter rail provenance](public/data/paris/commuter-rail/metadata.json)
+
+
+## Chennai snapshot
+
+```sh
+uv sync --locked
+uv run --locked python data/extract_boundary.py --city data/cities/chennai.json
+uv run --locked python data/extract_chennai.py
+uv run --locked python data/summarize_rail.py public/data/chennai
+```
+
+Use `--snapshot /path/to/zips` to rebuild Chennai transit offline from ZIPs with the filenames and SHA-256 digests in the source manifest. The default command caches the two pinned feeds locally. [Source manifest](data/cities/chennai-rail-sources.json) · [Rail and boundary attribution](public/data/chennai/ATTRIBUTION.txt)
+
+The official GHS-UCDB R2024A v1.2 Central and Southern Asia archive identifies Chennai as record **10300**. Its 2025 urban centre covers **1,052 km²** with a modelled population of **11,466,400.34**. Its WGS84 bounds are **79.98466–80.35341° E, 12.74608–13.27704° N**. The published geometry has one polygon and zero interior rings. It passed source and export validation without repair. [Chennai boundary metadata](public/data/chennai/metadata.json)
+
+- **Metro.** The December 7 India Metro feed provides OpenStreetMap-derived geometry for Blue, Green and the operating Yellow Line. The Yellow service calls at 11 stops between Poonamallee Bypass and Vadapalani. Open lines can pass future station sites without counting those sites as boarding stops. [CMRL current snapshot timetable](https://chennaimetrorail.org/wp-content/uploads/2026/11/First-and-last-train-timings_terminal_w.e.f.-24.11.2026.pdf) · [India Metro feed](https://github.com/reclaimchennai/India_GTFS)
+- **Suburban rail.** The pinned Reclaim Chennai feed provides track-matched geometry for the North, West and South corridors. Train-number families assign individual services to corridors while preserving their patterns, including cross-corridor runs. The standalone Arakkonam–Chengalpattu services in the 44 series stay outside the GHSL boundary. The snapshot does not establish coverage of every subsequent schedule change or working. [Suburban timetable](https://sr.indianrailways.gov.in/offerings/schemes-and-services/preview/757) · [Reclaim Chennai feed methodology](https://github.com/reclaimchennai/ChennaiGTFS/blob/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/README.md)
+- **MRTS.** The separately validated India Metro patterns replace the overlapping 41-series suburban feed entries. They include the Chennai Beach–St. Thomas Mount extension through Puzhuthivakkam and count 20 stations. Southern Railway station codes deduplicate shared facilities between MRTS and the suburban lines. Metro and railway station IDs stay separate at interchanges. [Southern Railway MRTS extension notice](https://sr.indianrailways.gov.in/sr-view/HQ/Head%20Quarter/1773409244655-No.PUB-MAS-2026-03-11.pdf)
+- **Geometry checks.** The extractor checks that boarding stations project in order to the rail lines using UTM zone 44N. Suburban source sites were at most 115.96 m from the line in the checked patterns. Mapped route kilometres include distinct nearby alignments where the snapshot geometry cannot resolve shared tracks. The eight boundary gateways count mapped crossings, so parallel alignments more than a metre apart can produce separate gateways. The app compares scheduled coverage and does not display departure times. [Metro metadata](public/data/chennai/subway/metadata.json) · [Suburban and MRTS metadata](public/data/chennai/commuter-rail/metadata.json)
