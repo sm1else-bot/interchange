@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "city_id": "chennai",
+  "name": "Chennai",
+  "urban_centre_id": 10300,
+  "boundary_year": 2025,
+  "population": {
+    "value": 11466400.34,
+    "year": 2025,
+    "field": "GC_POP_TOT_2025"
+  },
+  "area_km2": {
+    "value": 1052.0,
+    "year": 2025,
+    "field": "GC_UCA_KM2_2025"
+  },
+  "people_per_km2": 10899.620095,
+  "length_method": "geodesic_wgs84_exact_geometry_union",
+  "modes": {
+    "subway": {
+      "lines": 3,
+      "stations": 51,
+      "gateways": 0,
+      "mapped_km": 74.080911,
+      "stations_per_100_km2": 4.847909,
+      "stations_per_100k": 0.444778,
+      "mapped_km_per_100_km2": 7.041912,
+      "mapped_km_per_100k": 0.646069
+    },
+    "commuter-rail": {
+      "lines": 4,
+      "stations": 73,
+      "gateways": 8,
+      "mapped_km": 245.300359,
+      "stations_per_100_km2": 6.939163,
+      "stations_per_100k": 0.636643,
+      "mapped_km_per_100_km2": 23.317525,
+      "mapped_km_per_100k": 2.139297
+    }
+  },
+  "combined": {
+    "lines": 7,
+    "stations": 124,
+    "gateways": 8,
+    "mapped_km": 319.38127,
+    "stations_per_100_km2": 11.787072,
+    "stations_per_100k": 1.08142,
+    "mapped_km_per_100_km2": 30.359436,
+    "mapped_km_per_100k": 2.785366
+  },
+  "input_sha256": {
+    "metadata.json": "7b0a69ab3c7406f300eacdad05b233de274d513526a5d488de0045fcbf9de8af",
+    "boundary.geojson": "e4af6840aa7fc4cd3f890866e3f452b058befeb89add7348bda7e4ec97fa43f5",
+    "subway/network.json": "2fdcfe96f737df98b8cd25f811844e83f5bfe3551622a7ac79a298e03bd1f0e2",
+    "subway/shapes.geojson": "f1c56bc30cc879246ac5c8d8809dabe001de449738fc2fb81f5fe4dcdda45cde",
+    "commuter-rail/network.json": "28605ede3a93112a6cc79e5c9f58b025ea29e47b4ac2bf69e1480d6497a08236",
+    "commuter-rail/shapes.geojson": "c7c98fee7f076dfe3d2ea2f52367bd87e628ef4358cf9ad4feb4f1ba87e54a58"
+  }
+}

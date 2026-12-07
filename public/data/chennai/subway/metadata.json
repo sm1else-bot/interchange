@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "city_id": "chennai",
+  "boundary": {
+    "urban_centre_id": 10300,
+    "sha256": "e4af6840aa7fc4cd3f890866e3f452b058befeb89add7348bda7e4ec97fa43f5"
+  },
+  "networks": [
+    {
+      "id": "chennai:metro",
+      "name": "Chennai Metro Rail",
+      "label": "Chennai Metro",
+      "mode": "subway",
+      "original_mode": "metro"
+    }
+  ],
+  "routes": [
+    {
+      "id": "chennai:metro:line:blue",
+      "network_id": "chennai:metro",
+      "gtfs_id": "blue",
+      "name": "Blue Line",
+      "short_name": "1",
+      "bullet": "1",
+      "express_bullet": false,
+      "color": "#1565C0",
+      "text_color": "#FFFFFF",
+      "color_source": "India Metro feed palette",
+      "source_route_ids": [
+        "blue"
+      ]
+    },
+    {
+      "id": "chennai:metro:line:green",
+      "network_id": "chennai:metro",
+      "gtfs_id": "green",
+      "name": "Green Line",
+      "short_name": "2",
+      "bullet": "2",
+      "express_bullet": false,
+      "color": "#2E9D4F",
+      "text_color": "#FFFFFF",
+      "color_source": "India Metro feed palette",
+      "source_route_ids": [
+        "green"
+      ]
+    },
+    {
+      "id": "chennai:metro:line:yellow",
+      "network_id": "chennai:metro",
+      "gtfs_id": "yellow",
+      "name": "Yellow Line",
+      "short_name": "4",
+      "bullet": "4",
+      "express_bullet": false,
+      "color": "#E2B100",
+      "text_color": "#172431",
+      "color_source": "India Metro feed palette",
+      "source_route_ids": [
+        "yellow"
+      ]
+    }
+  ],
+  "sources": {
+    "snapshot_date": "2026-12-07",
+    "operator_references": {
+      "metro_timetable": "https://chennaimetrorail.org/wp-content/uploads/2026/11/First-and-last-train-timings_terminal_w.e.f.-24.11.2026.pdf",
+      "suburban_timetable": "https://sr.indianrailways.gov.in/offerings/schemes-and-services/preview/757",
+      "mrts_extension": "https://sr.indianrailways.gov.in/sr-view/HQ/Head%20Quarter/1773409244655-No.PUB-MAS-2026-03-11.pdf"
+    },
+    "feeds": {
+      "metro_and_mrts": {
+        "publisher": "Reclaim Chennai / India Metro",
+        "file": "metro-india-metro.zip",
+        "revision": "df2f27cbdbf68344bf1379c55a6de05aafd56feb",
+        "url": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/df2f27cbdbf68344bf1379c55a6de05aafd56feb/tamil-nadu/chennai/metro-india-metro.zip",
+        "catalog_url": "https://github.com/reclaimchennai/India_GTFS",
+        "sha256": "ff6be66e4d16eb45b0f4b4087542702907f7632cf084f2d8b03525c94137835d",
+        "license": "ODbL-1.0",
+        "geometry_source": "OpenStreetMap rail geometry via India Metro"
+      }
+    }
+  },
+  "validation": {
+    "metro_and_mrts": {
+      "feed_info": {
+        "feed_publisher_name": "India Metro (reclaim.city)",
+        "feed_publisher_url": "https://metro.reclaim.city/",
+        "feed_lang": "en",
+        "feed_start_date": "20261207",
+        "feed_end_date": "20271207",
+        "feed_version": "2026-12-07-5276f57",
+        "feed_contact_url": "https://github.com/reclaimchennai/India_GTFS/issues"
+      },
+      "alignment_checks": 39,
+      "max_stop_offset_m": 0.0
+    }
+  },
+  "counts": {
+    "lines": 3,
+    "physical_stations": 51,
+    "gateways": 0,
+    "mapped_shapes": 28,
+    "shapes_touched_by_boundary": 0,
+    "mapped_service_patterns": 33,
+    "trips_on_mapped_patterns": 1169,
+    "unmapped_outside_only_lines": []
+  }
+}

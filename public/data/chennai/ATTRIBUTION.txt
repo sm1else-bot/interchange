@@ -1,0 +1,25 @@
+Chennai rail data
+-----------------
+The derived subway and commuter-rail databases and the rail-analysis summary are
+available under the Open Database License (ODbL) v1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Rail geometry © OpenStreetMap contributors:
+https://www.openstreetmap.org/copyright
+
+Metro and MRTS feed: Reclaim Chennai / India Metro:
+https://github.com/reclaimchennai/India_GTFS
+Suburban feed: Reclaim Chennai, Chennai One and CUMTA-derived data:
+https://github.com/reclaimchennai/ChennaiGTFS/tree/chennai-one-feeds
+
+The mode metadata files identify the exact feed revisions, checksums and
+operator references. The full derived city data are available from:
+https://github.com/sm1else-bot/interchange/tree/main/public/data/chennai
+
+GHSL boundary
+-------------
+The boundary and GHSL population and area values are from the European
+Commission, Joint Research Centre, Global Human Settlement Layer Urban Centre
+Database R2024A v1.2, 2025 reference epoch, Chennai record 10300.
+https://human-settlement.emergency.copernicus.eu/download.php?ds=ucdb
+https://doi.org/10.2905/1A338BE6-7EAF-480C-9664-3A8ADE88CBCD
