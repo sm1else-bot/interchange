@@ -13,6 +13,7 @@ import unicodedata
 from urllib.request import urlopen
 from zipfile import ZipFile
 
+from pyproj import Geod
 from shapely import line_merge, prepare, set_precision, union_all
 from shapely.geometry import LineString, MultiLineString, Point, shape
 
@@ -25,6 +26,7 @@ from summarize_rail import mapped_km, read_json
 DATA = Path(__file__).resolve().parent
 CITIES = DATA.parent / "public" / "data"
 MANIFEST = DATA / "cities" / "bus-sources.json"
+GEOD = Geod(ellps="WGS84")
 WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 # Approximately four metres in latitude. Keep full source precision for the metrics.
 RENDER_TOLERANCE = 0.000035
@@ -116,28 +118,50 @@ def clipped_shape(coordinates, bounds):
     return [line] if boundary.covers(line) else lines_only(boundary.intersection(line))
 
 
+def sorted_shape_points(rows):
+    return [(int(row["shape_pt_sequence"]), coordinate(row, "shape_pt_lon", "shape_pt_lat")) for row in rows]
+
+
+def grouped_shapes(bundle, used):
+    groups = groupby(gtfs_rows(bundle, "shapes"), key=lambda row: row["shape_id"])
+    for key, group in groups:
+        if key in used:
+            yield key, sorted_shape_points(group)
+
+
+def ungrouped_shapes(bundle, used):
+    # Some providers interleave shapes. Retain only positions referenced by active trips.
+    groups = defaultdict(list)
+    for row in gtfs_rows(bundle, "shapes"):
+        key = row["shape_id"]
+        if key in used:
+            groups[key].append((int(row["shape_pt_sequence"]), coordinate(row, "shape_pt_lon", "shape_pt_lat")))
+    return groups.items()
+
+
 def clipped_shapes(bundle, used, boundary):
-    shapes = {}
-    seen = set()
-    invalid = 0
-    bounds = (boundary.bounds, boundary)
     if "shapes.txt" not in bundle.namelist():
-        return shapes, seen, invalid
-    for key, group in groupby(gtfs_rows(bundle, "shapes"), key=lambda row: row["shape_id"]):
-        if key not in used:
-            continue
-        if key in seen:
-            raise ValueError(f"Shape {key} is not contiguous in {bundle.filename}.")
-        seen.add(key)
-        points = [(int(row["shape_pt_sequence"]), coordinate(row, "shape_pt_lon", "shape_pt_lat")) for row in group]
-        if len(points) < 2 or any(point is None for _, point in points) or len({index for index, _ in points}) != len(points):
-            invalid += 1
-            continue
-        coordinates = tuple(point for _, point in sorted(points))
-        parts = clipped_shape(coordinates, bounds)
-        if parts:
-            shapes[key] = parts[0] if len(parts) == 1 else MultiLineString(parts)
-    return shapes, seen, invalid
+        return {}, set(), 0
+    bounds = (boundary.bounds, boundary)
+    for method in (grouped_shapes, ungrouped_shapes):
+        shapes, seen = {}, set()
+        invalid = 0
+        for key, points in method(bundle, used):
+            if key in seen:
+                break
+            seen.add(key)
+            # Exact duplicate rows are harmless. Different coordinates at one index are ambiguous.
+            points = set(points)
+            if len(points) < 2 or any(point is None for _, point in points) or len({index for index, _ in points}) != len(points):
+                invalid += 1
+                continue
+            coordinates = tuple(point for _, point in sorted(points))
+            parts = clipped_shape(coordinates, bounds)
+            if parts:
+                shapes[key] = parts[0] if len(parts) == 1 else MultiLineString(parts)
+        else:
+            return shapes, seen, invalid
+    raise ValueError(f"Could not group shape positions in {bundle.filename}.")
 
 
 def served_stops(bundle, trip_routes, stops):
@@ -206,7 +230,7 @@ def acquire(source, snapshot):
 def display_geometry(geometry, boundary):
     simplified = set_precision(geometry.simplify(RENDER_TOLERANCE, preserve_topology=False), 0.000001)
     parts = lines_only(boundary.intersection(simplified))
-    # Round intersections only when writing coordinates. Stored topology stays inside GHSL.
+    # Clip again because simplification and rounding can move segments across the edge.
     return parts[0] if len(parts) == 1 else MultiLineString(parts)
 
 
@@ -247,13 +271,19 @@ def build(city, manifest, snapshot=None, output=None):
         for route, lines in result["shapes"].items():
             shapes[route].extend(lines)
         related.update(result["related"])
+        separate = 0
         for stop, ids in result["calls"].items():
             key = f"{source['stop_namespace']}:{stop}"
-            locations.setdefault(key, result["locations"][stop])
-            if locations[key][0] != result["locations"][stop][0]:
-                raise ValueError(f"Conflicting coordinates for shared boarding point {key}.")
+            position = result["locations"][stop]
+            if key in locations and locations[key][0] != position[0]:
+                distance = GEOD.inv(*locations[key][0], *position[0])[2]
+                if distance > 12:
+                    # One shared agency ID can describe different boarding points across snapshots.
+                    key = f"{key}:{Path(source['file']).stem}"
+                    separate += 1
+            locations.setdefault(key, position)
             calls[key].update(ids)
-        audits.append({**source, **result["audit"]})
+        audits.append({**source, **result["audit"], "split_conflicting_stop_ids": separate})
         print(f"{city} / {source['file']}: {len(result['shapes'])} routes intersect the boundary", flush=True)
     if not shapes:
         raise ValueError(f"No clipped shapes for {city}.")
@@ -283,7 +313,7 @@ def build(city, manifest, snapshot=None, output=None):
     }
     target = (output or directory) / "bus"
     target.mkdir(parents=True, exist_ok=True)
-    write_json(target / "catalog.json", {"city_id": city, "routes": catalog})
+    write_json(target / "catalog.json", {"city_id": city, "boundary_id": boundary_feature["id"], "routes": catalog})
     write_json(target / "routes.geojson", route_features)
     write_json(target / "stops.geojson", stops)
     write_json(target / "analysis.json", summary, pretty=True)
