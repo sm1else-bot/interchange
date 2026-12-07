@@ -1,0 +1,305 @@
+"""Build static bus map layers and metrics from pinned GTFS snapshots."""
+
+import argparse
+from collections import defaultdict
+import csv
+from datetime import date, timedelta
+from io import TextIOWrapper
+from itertools import groupby
+from math import isfinite
+from pathlib import Path
+import re
+import unicodedata
+from urllib.request import urlopen
+from zipfile import ZipFile
+
+from shapely import line_merge, prepare, set_precision, union_all
+from shapely.geometry import LineString, MultiLineString, Point, shape
+
+from extract_boundary import cache_file, verify_file
+from extract_subway import gtfs_rows, write_json
+from subway_geometry import collection, feature, lines_only
+from subway_sources import sha256
+from summarize_rail import mapped_km, read_json
+
+DATA = Path(__file__).resolve().parent
+CITIES = DATA.parent / "public" / "data"
+MANIFEST = DATA / "cities" / "bus-sources.json"
+WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+# Approximately four metres in latitude. Keep full source precision for the metrics.
+RENDER_TOLERANCE = 0.000035
+
+
+def enabled_services(bundle, first, last):
+    days = [(first + timedelta(days=index)).strftime("%Y%m%d") for index in range((last - first).days + 1)]
+    active = defaultdict(set)
+    if "calendar.txt" in bundle.namelist():
+        for row in gtfs_rows(bundle, "calendar"):
+            for index, day in enumerate(days):
+                if row["start_date"] <= day <= row["end_date"] and row[WEEKDAYS[(first.weekday() + index) % 7]] == "1":
+                    active[row["service_id"]].add(day)
+    if "calendar_dates.txt" in bundle.namelist():
+        for row in gtfs_rows(bundle, "calendar_dates"):
+            day = row["date"]
+            if day not in days:
+                continue
+            dates = active[row["service_id"]]
+            if row["exception_type"] == "1":
+                dates.add(day)
+            elif row["exception_type"] == "2":
+                dates.discard(day)
+    return {key for key, dates in active.items() if dates}
+
+
+def normalized_words(text):
+    clean = "".join(letter for letter in unicodedata.normalize("NFKD", text.lower()) if not unicodedata.combining(letter))
+    return " ".join(re.findall(r"[a-z0-9]+", clean))
+
+
+def scheduled_bus(row, operator):
+    mode = int(row["route_type"])
+    if mode != 3 and not (700 <= mode < 800 and mode not in {714, 715}):
+        return False
+    name = normalized_words(f"{row['route_short_name']} {row['route_long_name']} {operator}")
+    return not re.search(r"\b(tad|t a d|transport a la demande|pam francilien)\b", name)
+
+
+def source_routes(bundle, source):
+    agencies = {row.get("agency_id", ""): row["agency_name"].strip() for row in gtfs_rows(bundle, "agency")}
+    only_agency = next(iter(agencies.values())) if len(agencies) == 1 else None
+    routes = {}
+    for row in gtfs_rows(bundle, "routes"):
+        operator = agencies.get(row.get("agency_id", ""), only_agency)
+        if not operator:
+            raise ValueError(f"Unknown bus agency for {row['route_id']} in {source['file']}")
+        if not scheduled_bus(row, operator):
+            continue
+        raw = row["route_id"]
+        number = row["route_short_name"].strip()
+        name = row["route_long_name"].strip() or row.get("route_desc", "").strip() or number or raw
+        color = row.get("route_color", "").strip()
+        routes[raw] = {
+            "id": f"{source['route_namespace']}:{raw}", "number": number or name, "name": name,
+            "operator": operator, "color": f"#{color}" if re.fullmatch(r"[\da-fA-F]{6}", color) else None,
+        }
+    return routes
+
+
+def coordinate(row, lon, lat):
+    try:
+        x, y = float(row[lon]), float(row[lat])
+    except (TypeError, ValueError):
+        return None
+    return (x, y) if isfinite(x) and isfinite(y) and -180 <= x <= 180 and -90 <= y <= 90 else None
+
+
+def in_boundary_stops(bundle, boundary):
+    stops = {}
+    for row in gtfs_rows(bundle, "stops"):
+        point = coordinate(row, "stop_lon", "stop_lat")
+        if (row.get("location_type") or "0") == "0" and point and boundary.covers(Point(point)):
+            stops[row["stop_id"]] = (point, row["stop_name"].strip() or row["stop_id"])
+    return stops
+
+
+def clipped_shape(coordinates, bounds):
+    outer, boundary = bounds
+    if len(coordinates) < 2:
+        return []
+    x, y = zip(*coordinates)
+    west, south, east, north = outer
+    if max(x) < west or min(x) > east or max(y) < south or min(y) > north:
+        return []
+    line = LineString(coordinates)
+    if line.is_empty or not line.is_valid or line.length == 0:
+        return []
+    return [line] if boundary.covers(line) else lines_only(boundary.intersection(line))
+
+
+def clipped_shapes(bundle, used, boundary):
+    shapes = {}
+    seen = set()
+    invalid = 0
+    bounds = (boundary.bounds, boundary)
+    if "shapes.txt" not in bundle.namelist():
+        return shapes, seen, invalid
+    for key, group in groupby(gtfs_rows(bundle, "shapes"), key=lambda row: row["shape_id"]):
+        if key not in used:
+            continue
+        if key in seen:
+            raise ValueError(f"Shape {key} is not contiguous in {bundle.filename}.")
+        seen.add(key)
+        points = [(int(row["shape_pt_sequence"]), coordinate(row, "shape_pt_lon", "shape_pt_lat")) for row in group]
+        if len(points) < 2 or any(point is None for _, point in points) or len({index for index, _ in points}) != len(points):
+            invalid += 1
+            continue
+        coordinates = tuple(point for _, point in sorted(points))
+        parts = clipped_shape(coordinates, bounds)
+        if parts:
+            shapes[key] = parts[0] if len(parts) == 1 else MultiLineString(parts)
+    return shapes, seen, invalid
+
+
+def served_stops(bundle, trip_routes, stops):
+    calls = defaultdict(set)
+    with bundle.open("stop_times.txt") as member, TextIOWrapper(member, encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream)
+        fields = next(reader)
+        trip, stop = fields.index("trip_id"), fields.index("stop_id")
+        pickup = fields.index("pickup_type") if "pickup_type" in fields else None
+        dropoff = fields.index("drop_off_type") if "drop_off_type" in fields else None
+        for row in reader:
+            key = row[stop]
+            if key not in stops or not (route := trip_routes.get(row[trip])):
+                continue
+            if pickup is not None and dropoff is not None and row[pickup] == row[dropoff] == "1":
+                continue
+            calls[key].add(route)
+    return calls
+
+
+def read_feed(path, source, boundary, first, last):
+    with ZipFile(path) as bundle:
+        routes = source_routes(bundle, source)
+        services = enabled_services(bundle, first, last)
+        if not services:
+            raise ValueError(f"{source['file']} has no service in the analysis week.")
+        trips, shape_routes = {}, defaultdict(set)
+        without_shape = 0
+        for trip in gtfs_rows(bundle, "trips"):
+            route = routes.get(trip["route_id"])
+            if route and trip["service_id"] in services:
+                trips[trip["trip_id"]] = route["id"]
+                if key := trip.get("shape_id", "").strip():
+                    shape_routes[key].add(route["id"])
+                else:
+                    without_shape += 1
+        shapes, seen, invalid = clipped_shapes(bundle, shape_routes, boundary)
+        by_route = defaultdict(list)
+        for key, geom in shapes.items():
+            for route_id in shape_routes[key]:
+                by_route[route_id].append(geom)
+        locations = in_boundary_stops(bundle, boundary)
+        calls = served_stops(bundle, trips, locations)
+        related = {route_id for route_ids in calls.values() for route_id in route_ids}
+        active_routes = set(trips.values())
+        feed_info = next(gtfs_rows(bundle, "feed_info"), {}) if "feed_info.txt" in bundle.namelist() else {}
+        return {
+            "routes": {row["id"]: row for row in routes.values() if row["id"] in active_routes},
+            "shapes": by_route, "calls": calls, "locations": locations, "related": related,
+            "audit": {"active_bus_trips": len(trips), "trips_without_shape_id": without_shape,
+                      "unreferenced_shape_ids": len(shape_routes.keys() - seen), "invalid_shapes": invalid,
+                      "clipped_shapes": len(shapes), "feed_info": feed_info},
+        }
+
+
+def acquire(source, snapshot):
+    if snapshot:
+        path = snapshot / source["file"]
+        verify_file(path, source["sha256"])
+        return path
+    directory = DATA / ".cache" / "bus"
+    directory.mkdir(parents=True, exist_ok=True)
+    return cache_file(directory / source["file"], source["sha256"], lambda: urlopen(source["url"], timeout=90))
+
+
+def display_geometry(geometry, boundary):
+    simplified = set_precision(geometry.simplify(RENDER_TOLERANCE, preserve_topology=False), 0.000001)
+    parts = lines_only(boundary.intersection(simplified))
+    # Round intersections only when writing coordinates. Stored topology stays inside GHSL.
+    return parts[0] if len(parts) == 1 else MultiLineString(parts)
+
+
+def route_outputs(routes, geometries, stop_routes, boundary):
+    catalog, route_features, exact = [], [], []
+    assigned = defaultdict(int)
+    for route_ids in stop_routes.values():
+        for key in route_ids:
+            assigned[key] += 1
+    for key in sorted(geometries):
+        variants = {g.normalize().wkb: g for g in geometries[key]}
+        merged = line_merge(union_all(list(variants.values())))
+        exact.append(merged)
+        display = display_geometry(merged, boundary)
+        row = routes[key]
+        catalog.append({**row, "stops": assigned[key]})
+        if not display.is_empty:
+            route_features.append(feature(key, display, route_id=key))
+    return catalog, collection(route_features), exact
+
+
+def build(city, manifest, snapshot=None, output=None):
+    directory = CITIES / city
+    input_boundary = directory / "boundary.geojson"
+    metadata = read_json(directory / "metadata.json")
+    boundary_feature = read_json(input_boundary)
+    boundary = shape(boundary_feature["geometry"])
+    if metadata["urban_centre_id"] != boundary_feature["id"] or not boundary.is_valid:
+        raise ValueError(f"Invalid or inconsistent GHSL boundary for {city}.")
+    prepare(boundary)
+    first, last = map(date.fromisoformat, manifest["service_week"])
+    routes, related, locations = {}, set(), {}
+    shapes, calls = defaultdict(list), defaultdict(set)
+    audits = []
+    for source in manifest["cities"][city]:
+        result = read_feed(acquire(source, snapshot), source, boundary, first, last)
+        routes.update(result["routes"])
+        for route, lines in result["shapes"].items():
+            shapes[route].extend(lines)
+        related.update(result["related"])
+        for stop, ids in result["calls"].items():
+            key = f"{source['stop_namespace']}:{stop}"
+            locations.setdefault(key, result["locations"][stop])
+            if locations[key][0] != result["locations"][stop][0]:
+                raise ValueError(f"Conflicting coordinates for shared boarding point {key}.")
+            calls[key].update(ids)
+        audits.append({**source, **result["audit"]})
+        print(f"{city} / {source['file']}: {len(result['shapes'])} routes intersect the boundary", flush=True)
+    if not shapes:
+        raise ValueError(f"No clipped shapes for {city}.")
+    stop_routes = {stop: mapped for stop, served in calls.items() if (mapped := served & shapes.keys())}
+    catalog, route_features, exact = route_outputs(routes, shapes, stop_routes, boundary)
+    stops = collection([
+        feature(key, Point(locations[key][0]), name=locations[key][1], route_ids=sorted(stop_routes[key]))
+        for key in sorted(stop_routes)
+    ])
+    length = mapped_km(exact)
+    population, area = metadata["population"]["value"], metadata["area_km2"]["value"]
+    summary = {
+        "city_id": city, "name": metadata["name"], "boundary_id": boundary_feature["id"],
+        "boundary_sha256": sha256(input_boundary), "service_week": manifest["service_week"],
+        "metrics": {
+            "routes": len(catalog), "boarding_points": len(stop_routes), "mapped_km": round(length, 6),
+            "boarding_points_per_100_km2": round(len(stop_routes) * 100 / area, 6),
+            "boarding_points_per_100k": round(len(stop_routes) * 100_000 / population, 6),
+            "mapped_km_per_100_km2": round(length * 100 / area, 6),
+            "mapped_km_per_100k": round(length * 100_000 / population, 6),
+        },
+        "scheduled_routes_with_in_boundary_stops_but_no_mapped_geometry": [
+            {"id": key, "number": routes[key]["number"], "operator": routes[key]["operator"]}
+            for key in sorted(related - shapes.keys())
+        ],
+        "feeds": audits,
+    }
+    target = (output or directory) / "bus"
+    target.mkdir(parents=True, exist_ok=True)
+    write_json(target / "catalog.json", {"city_id": city, "routes": catalog})
+    write_json(target / "routes.geojson", route_features)
+    write_json(target / "stops.geojson", stops)
+    write_json(target / "analysis.json", summary, pretty=True)
+    print(f"{city}: {summary['metrics']}", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cities", nargs="*", choices=("new-york", "paris", "chennai"))
+    parser.add_argument("--snapshot", type=Path, help="Directory of pinned archives using the manifest filenames.")
+    parser.add_argument("--output", type=Path, help="Base directory under which to write each city.")
+    args = parser.parse_args()
+    manifest = read_json(MANIFEST)
+    for city in args.cities or manifest["cities"]:
+        build(city, manifest, args.snapshot, args.output / city if args.output else None)
+
+
+if __name__ == "__main__":
+    main()
