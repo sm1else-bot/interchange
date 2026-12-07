@@ -70,10 +70,10 @@ class Gateways:
             self.groups.append({"coordinates": coordinates, "associations": []})
         self.groups[match]["associations"].append({**association, "coordinates": coordinates})
 
-    def records(self, boundary_id):
+    def records(self, boundary_id, mode="rail"):
         for index, group in enumerate(self.groups, 1):
             yield {
-                "id": f"ghsl:{boundary_id}:rail-gateway:{index:03}",
+                "id": f"ghsl:{boundary_id}:{mode}-gateway:{index:03}",
                 "boundary_id": boundary_id,
                 "coordinates": group["coordinates"],
                 "associations": group["associations"],

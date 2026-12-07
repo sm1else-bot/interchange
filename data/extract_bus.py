@@ -250,6 +250,65 @@ def route_outputs(routes, geometries, stop_routes, boundary):
     return catalog, collection(route_features), exact
 
 
+def route_patterns(result, feed, marker_ids):
+    """Normalize detail records without changing the published boarding-point identities."""
+    for route, entries in sorted(result["patterns"].items()):
+        for (shape_id, direction, headsign, sequence), count in sorted(entries.items()):
+            stops = []
+            for order, raw in sequence:
+                stop = result["locations"].get(raw)
+                stops.append({
+                    "sequence": order, "source_stop_id": raw, "name": stop[1] if stop else raw,
+                    "coordinates": stop[0] if stop else None, "inside": raw in result["inside"],
+                    "marker_id": marker_ids.get(raw),
+                })
+            yield route, {
+                "source": feed, "shape_id": shape_id or None, "direction_id": direction or None,
+                "headsign": headsign, "trips": count,
+                "geometry": ("mapped" if shape_id in result["mapped_shapes"] else
+                             "unmapped" if shape_id in result["seen_shapes"] else "missing"),
+                "stops": stops,
+            }
+
+
+def route_details(target, catalog, patterns):
+    """Write bounded route index files so a selection need not load a city's entire timetable."""
+    details = target / "details"
+    details.mkdir(parents=True, exist_ok=True)
+    # Shard by catalogue position. Stop entries shared across patterns are stored once per shard.
+    for offset in range(0, len(catalog), 40):
+        bucket = catalog[offset:offset + 40]
+        filename = f"{offset // 40:02}.json"
+        records, stops, stop_index = {}, [], {}
+        for row in bucket:
+            route_id = row["id"]
+            row["details_file"] = filename
+            row["patterns"] = len(patterns[route_id])
+            variants = sorted(patterns[route_id], key=lambda item: (-item["trips"], item["headsign"]))
+            packed = []
+            for variant in variants:
+                calls = []
+                for stop in variant["stops"]:
+                    key = variant["source"], stop["source_stop_id"]
+                    if key not in stop_index:
+                        stop_index[key] = len(stops)
+                        stops.append({**{field: value for field, value in stop.items() if field != "sequence"},
+                                      "source": variant["source"]})
+                    calls.append([stop["sequence"], stop_index[key]])
+                packed.append({**variant, "stops": calls})
+            records[route_id] = packed
+        write_json(details / filename, {"routes": records, "stops": stops})
+
+
+def gateway_features(groups, boundary_id):
+    return collection([
+        feature(record["id"], Point(record["coordinates"]), stop_id=record["id"],
+                name="Bus boundary gateway", kind="gateway",
+                route_ids=json.dumps(sorted({link["route_id"] for link in record["associations"]}), separators=(",", ":")))
+        for record in groups.records(boundary_id, mode="bus")
+    ])
+
+
 def build(city, manifest, snapshot=None, output=None):
     directory = CITIES / city
     input_boundary = directory / "boundary.geojson"
@@ -261,7 +320,8 @@ def build(city, manifest, snapshot=None, output=None):
     prepare(boundary)
     first, last = map(date.fromisoformat, manifest["service_week"])
     routes, related, locations = {}, set(), {}
-    shapes, calls = defaultdict(list), defaultdict(set)
+    shapes, calls, patterns = defaultdict(list), defaultdict(set), defaultdict(list)
+    groups = Gateways()
     audits = []
     for source in manifest["cities"][city]:
         result = read_feed(acquire(source, snapshot), source, boundary, first, last)
@@ -269,7 +329,7 @@ def build(city, manifest, snapshot=None, output=None):
         for route, lines in result["shapes"].items():
             shapes[route].extend(lines)
         related.update(result["related"])
-        separate = 0
+        separate, marker_ids = 0, {}
         for stop, ids in result["calls"].items():
             key = f"{source['stop_namespace']}:{stop}"
             position = result["locations"][stop]
@@ -281,16 +341,34 @@ def build(city, manifest, snapshot=None, output=None):
                     separate += 1
             locations.setdefault(key, position)
             calls[key].update(ids)
+            marker_ids[stop] = key
+        for route, pattern in route_patterns(result, source["file"], marker_ids):
+            patterns[route].append(pattern)
+        for shape_id, point, outside in result["transitions"]:
+            for route_id in sorted(result["shape_routes"][shape_id]):
+                groups.add(point, {"route_id": route_id, "source": source["file"],
+                                   "shape_id": shape_id, "outside_toward": outside})
         audits.append({**source, **result["audit"], "split_conflicting_stop_ids": separate})
         print(f"{city} / {source['file']}: {len(result['shapes'])} routes intersect the boundary", flush=True)
     if not shapes:
         raise ValueError(f"No clipped shapes for {city}.")
     stop_routes = {stop: mapped for stop, served in calls.items() if (mapped := served & shapes.keys())}
-    catalog, route_features, exact = route_outputs(routes, shapes, stop_routes, boundary)
+    catalog, route_features, exact = route_outputs(routes, shapes, calls, boundary)
+    for key in sorted(related - shapes.keys()):
+        catalog.append({**routes[key], "geometry": "unmapped", "stops": sum(key in ids for ids in calls.values())})
+    gateways = gateway_features(groups, boundary_feature["id"])
+    route_gateways = defaultdict(int)
+    for item in gateways["features"]:
+        for route_id in json.loads(item["properties"]["route_ids"]):
+            route_gateways[route_id] += 1
+    for row in catalog:
+        row.setdefault("geometry", "mapped")
+        row["gateways"] = route_gateways[row["id"]]
+    catalog.sort(key=lambda row: row["id"])
     stops = collection([
-        feature(key, Point(locations[key][0]), stop_id=key, name=locations[key][1],
-                route_ids=json.dumps(sorted(stop_routes[key]), ensure_ascii=False, separators=(",", ":")))
-        for key in sorted(stop_routes)
+        feature(key, Point(locations[key][0]), stop_id=key, name=locations[key][1], kind="stop",
+                route_ids=json.dumps(sorted(calls[key]), ensure_ascii=False, separators=(",", ":")))
+        for key in sorted(calls)
     ])
     length = mapped_km(exact)
     population, area = metadata["population"]["value"], metadata["area_km2"]["value"]
@@ -298,7 +376,8 @@ def build(city, manifest, snapshot=None, output=None):
         "city_id": city, "name": metadata["name"], "boundary_id": boundary_feature["id"],
         "boundary_sha256": sha256(input_boundary), "service_week": manifest["service_week"],
         "metrics": {
-            "routes": len(catalog), "boarding_points": len(stop_routes), "mapped_km": round(length, 6),
+            "routes": len(shapes), "boarding_points": len(stop_routes), "mapped_km": round(length, 6),
+            "gateways": len(gateways["features"]),
             "boarding_points_per_100_km2": round(len(stop_routes) * 100 / area, 6),
             "boarding_points_per_100k": round(len(stop_routes) * 100_000 / population, 6),
             "mapped_km_per_100_km2": round(length * 100 / area, 6),
@@ -308,13 +387,19 @@ def build(city, manifest, snapshot=None, output=None):
             {"id": key, "number": routes[key]["number"], "operator": routes[key]["operator"]}
             for key in sorted(related - shapes.keys())
         ],
+        "published_routes": len(catalog),
+        "published_boarding_points": len(calls),
+        "patterns": sum(len(patterns[row["id"]]) for row in catalog),
         "feeds": audits,
     }
     target = (output or directory) / "bus"
     target.mkdir(parents=True, exist_ok=True)
+    route_details(target, catalog, patterns)
     write_json(target / "catalog.json", {"city_id": city, "boundary_id": boundary_feature["id"], "routes": catalog})
     write_json(target / "routes.geojson", route_features)
     write_json(target / "stops.geojson", stops)
+    write_json(target / "gateways.geojson", gateways)
+    write_json(target / "gateways.json", list(groups.records(boundary_feature["id"], mode="bus")))
     write_json(target / "analysis.json", summary, pretty=True)
     print(f"{city}: {summary['metrics']}", flush=True)
 
