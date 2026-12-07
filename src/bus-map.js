@@ -35,7 +35,7 @@ export function addBusLayers(map, cityId) {
     ['rail-casing', 'subway-casing'].includes(layer.id) || layer.type === 'symbol' && layer.id.startsWith('place_'))?.id;
   const attribution = `<a href="${path}analysis.json" target="_blank" rel="noreferrer">Bus sources</a>`;
   map.addSource(routes, { type: 'geojson', data: `${path}routes.geojson`, maxzoom: 14, tolerance: 1, attribution });
-  map.addSource(busStops, { type: 'geojson', data: `${path}stops.geojson`, maxzoom: 15 });
+  map.addSource(busStops, { type: 'geojson', data: `${path}stops.geojson`, promoteId: 'stop_id', maxzoom: 15 });
   map.addLayer({
     id: lines, source: routes, type: 'line', minzoom: 8,
     layout: { 'line-join': 'round', 'visibility': 'none' },
@@ -69,7 +69,7 @@ export function updateBusLayers(map, visible, stopsVisible, selected) {
   const color = selected?.color?.toUpperCase();
   map.setPaintProperty(focus, 'line-color', color && !['#000000', '#FFFFFF'].includes(color) ? color : baseColor);
   map.setLayoutProperty(busStops, 'visibility', visible && stopsVisible ? 'visible' : 'none');
-  map.setFilter(busStops, selected ? ['in', selected.id, ['get', 'route_ids']] : undefined);
+  map.setFilter(busStops, selected ? ['in', JSON.stringify(selected.id), ['string', ['get', 'route_ids'], '']] : undefined);
 }
 
 /** @param {import('maplibre-gl').MapGeoJSONFeature} hit @returns {BusStop} */

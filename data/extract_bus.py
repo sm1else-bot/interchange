@@ -3,6 +3,7 @@
 import argparse
 from collections import defaultdict
 import csv
+import json
 from datetime import date, timedelta
 from io import TextIOWrapper
 from itertools import groupby
@@ -290,7 +291,8 @@ def build(city, manifest, snapshot=None, output=None):
     stop_routes = {stop: mapped for stop, served in calls.items() if (mapped := served & shapes.keys())}
     catalog, route_features, exact = route_outputs(routes, shapes, stop_routes, boundary)
     stops = collection([
-        feature(key, Point(locations[key][0]), name=locations[key][1], route_ids=sorted(stop_routes[key]))
+        feature(key, Point(locations[key][0]), stop_id=key, name=locations[key][1],
+                route_ids=json.dumps(sorted(stop_routes[key]), ensure_ascii=False, separators=(",", ":")))
         for key in sorted(stop_routes)
     ])
     length = mapped_km(exact)
@@ -322,12 +324,12 @@ def build(city, manifest, snapshot=None, output=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cities", nargs="*", choices=("new-york", "paris", "chennai"))
+    parser.add_argument("cities", nargs="+", choices=("new-york", "paris", "chennai"))
     parser.add_argument("--snapshot", type=Path, help="Directory of pinned archives using the manifest filenames.")
     parser.add_argument("--output", type=Path, help="Base directory under which to write each city.")
     args = parser.parse_args()
     manifest = read_json(MANIFEST)
-    for city in args.cities or manifest["cities"]:
+    for city in args.cities:
         build(city, manifest, args.snapshot, args.output / city if args.output else None)
 
 
