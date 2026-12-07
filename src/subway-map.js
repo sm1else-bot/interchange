@@ -164,11 +164,22 @@ export function updateSubwayLayers(map, visible, routeId, detail = { stations: t
     map.setLayoutProperty(layer, 'visibility', visible && enabled ? 'visible' : 'none');
   }
   for (const layer of [SELECTED, SELECTED_CASING]) map.setFilter(layer, routeFilter(routeId));
-  map.setPaintProperty(LINES, 'line-opacity', routeId ? 0.3 : 1);
-  map.setPaintProperty(CASING, 'line-opacity', routeId ? 0.4 : 1);
   map.setFilter(DOTS, stationFilter('complex', routeId));
   map.setFilter(LABELS, stationFilter('complex', routeId));
   map.setFilter(PLATFORMS, stationFilter('station', routeId));
+}
+
+/** @param {MapLibreMap} map @param {string} routeId @param {number} opacity */
+export function paintSubwayEmphasis(map, routeId, opacity) {
+  map.setPaintProperty(LINES, 'line-opacity', (routeId ? 0.3 : 1) * opacity);
+  map.setPaintProperty(CASING, 'line-opacity', (routeId ? 0.4 : 1) * opacity);
+  map.setPaintProperty(SELECTED, 'line-opacity', opacity);
+  map.setPaintProperty(SELECTED_CASING, 'line-opacity', 0.9 * opacity);
+  for (const layer of [DOTS, PLATFORMS, ACTIVE_STATION]) {
+    map.setPaintProperty(layer, 'circle-opacity', opacity);
+    map.setPaintProperty(layer, 'circle-stroke-opacity', opacity);
+  }
+  map.setPaintProperty(LABELS, 'text-opacity', opacity);
 }
 
 /** @param {MapLibreMap} map @param {StationHit | undefined} station */

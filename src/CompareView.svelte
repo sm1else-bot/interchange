@@ -1,5 +1,7 @@
 <script>
   import { tick } from 'svelte';
+  import AnalysisPane from './AnalysisPane.svelte';
+  import { railModes } from './analytics.js';
   import CityMap from './CityMap.svelte';
   import { cities } from './city.js';
   import { createComparison } from './comparison.js';
@@ -13,6 +15,16 @@
   let mode = $state('fit');
   /** @type {import('./comparison.js').ComparisonLayers} */
   let layers = $state({ boundary: true, subway: true, rail: true, stations: true, gateways: true, labels: true });
+  /** @type {import('./analytics.js').RailMode | undefined} */
+  let isolated = $state();
+  /** @type {import('./analytics.js').ModeTarget | undefined} */
+  let preview = $state();
+  const mapLayers = $derived({
+    ...layers,
+    subway: layers.subway && (!isolated || isolated === 'subway'),
+    rail: layers.rail && (!isolated || isolated === 'commuter-rail'),
+  });
+  const shownModes = $derived(railModes.filter((item) => item === 'subway' ? mapLayers.subway : mapLayers.rail));
   /** @type {number | undefined} */
   let resolution = $state();
   let split = $state(50);
@@ -38,10 +50,27 @@
   async function selectCity(side, id) {
     const city = cities.find((item) => item.id === id);
     if (!city) return;
+    preview = undefined;
     if (side === 'left') leftCity = city;
     else rightCity = city;
     await tick();
     panes.querySelector(`[data-side="${side}"]`)?.querySelector('select')?.focus();
+  }
+
+  function clearMode() {
+    isolated = undefined;
+    preview = undefined;
+  }
+
+  /** @param {import('./analytics.js').RailMode} mode */
+  function isolateMode(mode) {
+    preview = undefined;
+    isolated = isolated === mode ? undefined : mode;
+  }
+
+  /** @param {keyof typeof layers} key */
+  function changeLayer(key) {
+    if (key === 'subway' || key === 'rail') clearMode();
   }
 
   /** @param {number} next */
@@ -95,7 +124,7 @@
       </div>
       <div class="shared-layers" role="group" aria-label="Shared layers">
         {#each controls as [key, label] (key)}
-          <label><input type="checkbox" bind:checked={layers[key]} />{label}</label>
+          <label><input type="checkbox" bind:checked={layers[key]} onchange={() => changeLayer(key)} />{label}</label>
         {/each}
       </div>
       {#if mode === 'equal' && resolution !== undefined}
@@ -107,7 +136,8 @@
   <div class="compare-panes" bind:this={panes} style:grid-template-columns={`minmax(0, ${split}fr) 9px minmax(0, ${100 - split}fr)`}>
     <section id="comparison-left-map" class="compare-pane" data-side="left" aria-label="Left map">
       {#key leftCity.id}
-        <CityMap city={leftCity} sharedLayers={layers} registerMap={(map, fit) => comparison.attach('left', map, fit)}>
+        <CityMap city={leftCity} sharedLayers={mapLayers} emphasizedMode={preview?.side === 'left' ? preview.mode : undefined}
+          registerMap={(map, fit) => comparison.attach('left', map, fit)}>
           {#snippet citySelector()}
             <label class="city-selector">
               <span>City</span>
@@ -138,7 +168,8 @@
     ></div>
     <section class="compare-pane" data-side="right" aria-label="Right map">
       {#key rightCity.id}
-        <CityMap city={rightCity} sharedLayers={layers} registerMap={(map, fit) => comparison.attach('right', map, fit)}>
+        <CityMap city={rightCity} sharedLayers={mapLayers} emphasizedMode={preview?.side === 'right' ? preview.mode : undefined}
+          registerMap={(map, fit) => comparison.attach('right', map, fit)}>
           {#snippet citySelector()}
             <label class="city-selector">
               <span>City</span>
@@ -151,4 +182,6 @@
       {/key}
     </section>
   </div>
+  <AnalysisPane leftId={leftCity.id} rightId={rightCity.id} modes={shownModes} {isolated}
+    onPreview={(target) => preview = target} onSelect={isolateMode} onClear={clearMode} onResize={comparison.resize} />
 </main>

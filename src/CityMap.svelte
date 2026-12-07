@@ -7,18 +7,19 @@
   import CommuterControls from './CommuterControls.svelte';
   import RailDetails from './RailDetails.svelte';
   import { bindTransitClicks } from './transit-points.js';
-  import { addRailLayers, loadCommuterRail, readRailPlace, updateRailLayers, updateRailSelection } from './commuter-map.js';
-  import { addSubwayLayers, loadSubway, readStationHit, updateStationHighlight, updateSubwayLayers } from './subway-map.js';
+  import { addRailLayers, loadCommuterRail, readRailPlace, paintRailEmphasis, updateRailLayers, updateRailSelection } from './commuter-map.js';
+  import { addSubwayLayers, loadSubway, readStationHit, paintSubwayEmphasis, updateStationHighlight, updateSubwayLayers } from './subway-map.js';
   import { loadCity } from './city.js';
   import { BASEMAP, styleBasemap } from './basemap.js';
   /** @type {{
    * city: import('./city.js').CityConfig,
    * citySelector: import('svelte').Snippet,
    * viewControls?: import('svelte').Snippet,
+   * emphasizedMode?: import('./analytics.js').RailMode,
    * sharedLayers?: import('./comparison.js').ComparisonLayers,
    * registerMap?: (map: Map, fit: () => void) => () => void,
    * }} */
-  let { city, citySelector, viewControls, sharedLayers, registerMap } = $props();
+  let { city, citySelector, viewControls, sharedLayers, emphasizedMode, registerMap } = $props();
   const comparing = $derived(Boolean(registerMap));
 
   const SOURCE = 'urban-centre';
@@ -194,6 +195,11 @@
   $effect(() => {
     if (!subwayReady || !map) return;
     updateStationHighlight(map, station);
+  });
+
+  $effect(() => {
+    if (subwayReady && map) paintSubwayEmphasis(map, selectedRoute, emphasizedMode === 'commuter-rail' ? 0.22 : 1);
+    if (railReady && map) paintRailEmphasis(map, selectedRail, emphasizedMode === 'subway' ? 0.22 : 1);
   });
 
   function toggleSubway() {

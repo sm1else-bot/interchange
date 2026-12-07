@@ -167,8 +167,6 @@ export function updateRailLayers(map, visible, networks, route, detail = { stati
   const networkFilter = ['in', ['get', 'network_id'], ['literal', networks]];
   for (const id of [CASING, LINES]) map.setFilter(id, networkFilter);
   map.setFilter(SELECTED, ['all', networkFilter, ['==', ['get', 'route_id'], route]]);
-  map.setPaintProperty(LINES, 'line-opacity', route ? 0.30 : 1);
-  map.setPaintProperty(CASING, 'line-opacity', route ? 0.42 : 1);
 
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const byMode = ['any', ...networks.map(
@@ -179,6 +177,17 @@ export function updateRailLayers(map, visible, networks, route, detail = { stati
     const byKind = ['==', ['get', 'kind'], kind];
     map.setFilter(id, route ? ['all', byKind, byMode, ['in', route, ['get', 'route_ids']]] : ['all', byKind, byMode]);
   }
+}
+
+/** @param {MapLibreMap} map @param {string} route @param {number} opacity */
+export function paintRailEmphasis(map, route, opacity) {
+  map.setPaintProperty(LINES, 'line-opacity', (route ? 0.3 : 1) * opacity);
+  map.setPaintProperty(CASING, 'line-opacity', (route ? 0.42 : 1) * opacity);
+  map.setPaintProperty(SELECTED, 'line-opacity', opacity);
+  map.setPaintProperty(STATIONS, 'icon-opacity', opacity);
+  map.setPaintProperty(GATEWAYS, 'icon-opacity', opacity);
+  map.setPaintProperty(STATION_LABELS, 'text-opacity', opacity);
+  map.setPaintProperty(ACTIVE, 'circle-stroke-opacity', opacity);
 }
 
 /** @param {MapLibreMap} map @param {RailPlace | undefined} place */
