@@ -158,8 +158,11 @@ export function addSubwayLayers(map, cityId, beforeLabel) {
 }
 
 /** @param {MapLibreMap} map @param {boolean} visible @param {string} routeId */
-export function updateSubwayLayers(map, visible, routeId) {
-  for (const layer of TRAIN_LAYERS) map.setLayoutProperty(layer, 'visibility', visible ? 'visible' : 'none');
+export function updateSubwayLayers(map, visible, routeId, detail = { stations: true, labels: true }) {
+  for (const layer of TRAIN_LAYERS) {
+    const enabled = layer === LABELS ? detail.labels : [DOTS, PLATFORMS, ACTIVE_STATION].includes(layer) ? detail.stations : true;
+    map.setLayoutProperty(layer, 'visibility', visible && enabled ? 'visible' : 'none');
+  }
   for (const layer of [SELECTED, SELECTED_CASING]) map.setFilter(layer, routeFilter(routeId));
   map.setPaintProperty(LINES, 'line-opacity', routeId ? 0.3 : 1);
   map.setPaintProperty(CASING, 'line-opacity', routeId ? 0.4 : 1);

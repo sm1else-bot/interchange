@@ -5,6 +5,7 @@
    * metadata?: import('./commuter-map.js').RailMetadata,
    * visible: boolean,
    * ready: boolean,
+   * showToggle?: boolean,
    * enabled: string[],
    * selectedId: string,
    * expanded: boolean,
@@ -13,7 +14,8 @@
    * toggleNetwork: (id: string) => void,
    * select: (routeId: string) => void,
    * }} */
-  let { metadata, visible, ready, enabled, selectedId, expanded, setExpanded, toggle, toggleNetwork, select } = $props();
+  let { showToggle = true, metadata, visible, ready, enabled, selectedId, expanded, setExpanded, toggle, toggleNetwork, select } = $props();
+  const menuId = $props.id();
   /** @type {HTMLButtonElement} */
   let trigger;
   const selected = $derived(metadata?.routes.find((route) => route.id === selectedId));
@@ -38,13 +40,15 @@
 <svelte:window onkeydown={dismiss} />
 
 <div class="rail-tools">
-  <button type="button" aria-pressed={visible} disabled={!ready} onclick={toggle}>
-    <span class="rail-swatch" aria-hidden="true"></span> Commuter Rail
-  </button>
+  {#if showToggle}
+    <button type="button" aria-pressed={visible} disabled={!ready} onclick={toggle}>
+      <span class="rail-swatch" aria-hidden="true"></span> Commuter Rail
+    </button>
+  {/if}
   <button
     type="button"
     aria-label={selected ? `Rail lines, selected ${selected.name}` : 'Rail lines and networks'}
-    aria-controls="commuter-route-list"
+    aria-controls={menuId}
     aria-expanded={expanded}
     disabled={!ready || !visible}
     bind:this={trigger}
@@ -56,7 +60,7 @@
 </div>
 
 {#if metadata}
-  <section id="commuter-route-list" class="route-picker commuter-picker" aria-label="Commuter rail lines and networks" hidden={!expanded}>
+  <section id={menuId} class="route-picker commuter-picker" aria-label="Commuter rail lines and networks" hidden={!expanded}>
     <div class="route-picker-heading">
       <h2>Commuter rail</h2>
       <button type="button" aria-pressed={!selectedId} onclick={() => choose('')}>All lines</button>

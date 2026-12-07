@@ -158,8 +158,11 @@ export function addRailLayers(map, cityId, before) {
 }
 
 /** @param {MapLibreMap} map @param {boolean} visible @param {string[]} networks @param {string} route */
-export function updateRailLayers(map, visible, networks, route) {
-  for (const id of layers) map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none');
+export function updateRailLayers(map, visible, networks, route, detail = { stations: true, gateways: true, labels: true }) {
+  for (const id of layers) {
+    const enabled = id === STATIONS ? detail.stations : id === GATEWAYS ? detail.gateways : id === STATION_LABELS ? detail.labels : true;
+    map.setLayoutProperty(id, 'visibility', visible && enabled ? 'visible' : 'none');
+  }
   /** @type {Filter} */
   const networkFilter = ['in', ['get', 'network_id'], ['literal', networks]];
   for (const id of [CASING, LINES]) map.setFilter(id, networkFilter);

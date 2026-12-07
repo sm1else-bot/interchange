@@ -5,6 +5,7 @@
    * metadata?: import('./subway-map.js').SubwayMetadata,
    * visible: boolean,
    * ready: boolean,
+   * showToggle?: boolean,
    * expanded: boolean,
    * setExpanded: (expanded: boolean) => void,
    * selectedId: string,
@@ -13,7 +14,8 @@
    * toggleNetwork?: () => void,
    * select: (routeId: string) => void,
    * }} */
-  let { metadata, visible, ready, selectedId, expanded, setExpanded, toggle, select, networkEnabled, toggleNetwork } = $props();
+  let { showToggle = true, metadata, visible, ready, selectedId, expanded, setExpanded, toggle, select, networkEnabled, toggleNetwork } = $props();
+  const menuId = $props.id();
   /** @type {HTMLButtonElement} */
   let trigger;
   const selected = $derived(metadata?.routes.find((route) => route.id === selectedId));
@@ -37,13 +39,15 @@
 
 <svelte:window onkeydown={dismiss} />
 
-<button type="button" aria-pressed={visible} disabled={!ready} onclick={toggle}>
-  <span class="subway-swatch" aria-hidden="true"></span> Subway
-</button>
+{#if showToggle}
+  <button type="button" aria-pressed={visible} disabled={!ready} onclick={toggle}>
+    <span class="subway-swatch" aria-hidden="true"></span> Subway
+  </button>
+{/if}
 <button
   type="button"
   aria-label={selected ? `Routes, selected ${selected.short_name} ${selected.name}` : 'Routes'}
-  aria-controls="subway-route-list"
+  aria-controls={menuId}
   aria-expanded={expanded}
   disabled={!ready || !visible}
   bind:this={trigger}
@@ -54,7 +58,7 @@
 </button>
 
 {#if metadata}
-  <section id="subway-route-list" class="route-picker" aria-label="Select a subway route" hidden={!expanded}>
+  <section id={menuId} class="route-picker" aria-label="Select a subway route" hidden={!expanded}>
     <div class="route-picker-heading">
       <h2>Subway routes</h2>
       <button type="button" aria-pressed={!selectedId} onclick={() => choose('')}>All routes</button>

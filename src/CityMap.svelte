@@ -1,7 +1,7 @@
 <script>
   import { Map, NavigationControl, ScaleControl, setWorkerUrl } from 'maplibre-gl';
   import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import SubwayControls from './SubwayControls.svelte';
   import RouteBullet from './RouteBullet.svelte';
   import CommuterControls from './CommuterControls.svelte';
@@ -11,8 +11,15 @@
   import { addSubwayLayers, loadSubway, readStationHit, updateStationHighlight, updateSubwayLayers } from './subway-map.js';
   import { loadCity } from './city.js';
   import { BASEMAP, styleBasemap } from './basemap.js';
-  /** @type {{city: import('./city.js').CityConfig, citySelector: import('svelte').Snippet}} */
-  let { city, citySelector } = $props();
+  /** @type {{
+   * city: import('./city.js').CityConfig,
+   * citySelector: import('svelte').Snippet,
+   * viewControls?: import('svelte').Snippet,
+   * sharedLayers?: import('./comparison.js').ComparisonLayers,
+   * registerMap?: (map: Map, fit: () => void) => () => void,
+   * }} */
+  let { city, citySelector, viewControls, sharedLayers, registerMap } = $props();
+  const comparing = $derived(Boolean(registerMap));
 
   const SOURCE = 'urban-centre';
   const FILL = 'urban-centre-fill';
@@ -30,7 +37,8 @@
   let map;
   /** @type {import('./city.js').CityMetadata | undefined} */
   let metadata = $state();
-  let boundaryVisible = $state(true);
+  let localBoundary = $state(true);
+  const boundaryVisible = $derived(sharedLayers?.boundary ?? localBoundary);
   let boundaryReady = $state(false);
   let error = $state('');
   /** @type {import('./subway-map.js').SubwayMetadata | undefined} */
@@ -38,7 +46,8 @@
   /** @type {import('./subway-map.js').StationHit | undefined} */
   let station = $state();
   let subwayReady = $state(false);
-  let subwayVisible = $state(true);
+  let localSubway = $state(true);
+  const subwayVisible = $derived(sharedLayers?.subway ?? localSubway);
   let metroEnabled = $state(true);
   let selectedRoute = $state('');
   let subwayError = $state('');
@@ -47,7 +56,13 @@
   /** @type {import('./commuter-map.js').RailPlace | undefined} */
   let railPlace = $state();
   let railReady = $state(false);
-  let railVisible = $state(true);
+  let localRail = $state(true);
+  const railVisible = $derived(sharedLayers?.rail ?? localRail);
+  const detail = $derived({
+    stations: sharedLayers?.stations ?? true,
+    labels: sharedLayers?.labels ?? true,
+    gateways: sharedLayers?.gateways ?? true,
+  });
   /** @type {string[]} */
   let railNetworks = $state([]);
   let selectedRail = $state('');
@@ -60,6 +75,8 @@
 
   onMount(() => {
     const controller = new AbortController();
+    /** @type {(() => void) | undefined} */
+    let detach;
 
     async function start() {
       const data = await loadCity(city.id, controller.signal);
@@ -76,9 +93,11 @@
         renderWorldCopies: false,
         dragRotate: false,
         touchPitch: false,
+        ...(comparing ? { maxPitch: 0, pitchWithRotate: false } : {}),
       });
       map = activeMap;
       activeMap.touchZoomRotate.disableRotation();
+      if (comparing) activeMap.keyboard.disableRotation();
       activeMap.addControl(new NavigationControl({ showCompass: false }), 'top-right');
       activeMap.addControl(new ScaleControl({ unit: 'metric' }), 'bottom-right');
       activeMap.on('error', (event) => {
@@ -106,6 +125,11 @@
           },
         }, firstLabel);
         boundaryReady = true;
+        if (registerMap) {
+          tick().then(() => {
+            if (!controller.signal.aborted) detach = registerMap?.(activeMap, fitBoundary);
+          });
+        }
         const placeLabels = activeMap.getStyle().layers.find((layer) =>
           layer.type === 'symbol' && layer.id.startsWith('place_'))?.id;
         bindTransitClicks(activeMap, (hit) => {
@@ -150,6 +174,7 @@
 
     return () => {
       controller.abort();
+      detach?.();
       map?.remove();
     };
   });
@@ -163,7 +188,7 @@
 
   $effect(() => {
     if (!subwayReady || !map) return;
-    updateSubwayLayers(map, subwayVisible && metroEnabled, selectedRoute);
+    updateSubwayLayers(map, subwayVisible && metroEnabled, selectedRoute, detail);
   });
 
   $effect(() => {
@@ -172,11 +197,7 @@
   });
 
   function toggleSubway() {
-    subwayVisible = !subwayVisible;
-    if (!subwayVisible) {
-      station = undefined;
-      if (openPicker === 'subway') openPicker = '';
-    }
+    localSubway = !localSubway;
   }
 
   function toggleMetro() {
@@ -190,19 +211,18 @@
   }
 
   $effect(() => {
-    if (railReady && map) updateRailLayers(map, railVisible, railNetworks, selectedRail);
+    if (railReady && map) updateRailLayers(map, railVisible, railNetworks, selectedRail, detail);
   });
 
   $effect(() => {
-    if (railReady && map) updateRailSelection(map, railPlace);
+    if (railReady && map) {
+      const show = railPlace?.gateway ? detail.gateways : detail.stations;
+      updateRailSelection(map, show ? railPlace : undefined);
+    }
   });
 
   function toggleRail() {
-    railVisible = !railVisible;
-    if (!railVisible) {
-      railPlace = undefined;
-      if (openPicker === 'rail') openPicker = '';
-    }
+    localRail = !localRail;
   }
 
   /** @param {string} id */
@@ -223,8 +243,19 @@
     selectedRail = id;
   }
 
+  $effect(() => {
+    if (!subwayVisible || (!detail.stations && !detail.labels)) station = undefined;
+    if (!railVisible || (railPlace?.gateway ? !detail.gateways : !detail.stations && !detail.labels)) railPlace = undefined;
+    if ((!subwayVisible && openPicker === 'subway') || (!railVisible && openPicker === 'rail')) openPicker = '';
+  });
+
   function fitBoundary() {
     if (!map || !metadata || !boundaryReady) return;
+    if (comparing) {
+      map.resize();
+      map.fitBounds(metadata.bounds, { padding: { top: 18, bottom: 34, left: 18, right: 34 }, duration: 0, maxZoom: 15 });
+      return;
+    }
     const canvas = mapElement.getBoundingClientRect();
     const overlay = panel.getBoundingClientRect();
     const toolbarBottom = toolbar.getBoundingClientRect().bottom - canvas.top;
@@ -239,30 +270,38 @@
   }
 </script>
 
-<main class="map-page">
+<div class="map-page" class:compare-map={comparing}>
   <div class="map" bind:this={mapElement} aria-label="Interactive urban centre and transit map"></div>
 
   <header class="app-toolbar" bind:this={toolbar}>
-    <div class="titlebar">
-      <span class="app-icon" aria-hidden="true"></span>Interchange
-      {@render citySelector()}
-    </div>
+    {#if !comparing}
+      <div class="titlebar">
+        <span class="app-icon" aria-hidden="true"></span>Interchange
+        {@render viewControls?.()}
+        {@render citySelector()}
+      </div>
+    {/if}
     <div class="boundary-controls" role="group" aria-label="Map layers and routes">
-      <button
-        type="button"
-        class="boundary-toggle"
-        aria-pressed={boundaryVisible}
-        disabled={!boundaryReady}
-        onclick={() => boundaryVisible = !boundaryVisible}
-      >
-        <span class="swatch" aria-hidden="true"></span>
-        Boundary
-      </button>
-      <button type="button" disabled={!boundaryReady} onclick={fitBoundary}>
-        <span class="fit-icon" aria-hidden="true"></span>
-        Fit boundary
-      </button>
+      {#if comparing}
+        {@render citySelector()}
+      {:else}
+        <button
+          type="button"
+          class="boundary-toggle"
+          aria-pressed={boundaryVisible}
+          disabled={!boundaryReady}
+          onclick={() => localBoundary = !localBoundary}
+        >
+          <span class="swatch" aria-hidden="true"></span>
+          Boundary
+        </button>
+        <button type="button" disabled={!boundaryReady} onclick={fitBoundary}>
+          <span class="fit-icon" aria-hidden="true"></span>
+          Fit boundary
+        </button>
+      {/if}
       <SubwayControls
+        showToggle={!comparing}
         metadata={subway}
         networkEnabled={metroEnabled}
         toggleNetwork={city.id === 'paris' ? toggleMetro : undefined}
@@ -275,6 +314,7 @@
         select={selectRoute}
       />
       <CommuterControls
+        showToggle={!comparing}
         metadata={rail}
         ready={railReady}
         visible={railVisible}
@@ -297,6 +337,9 @@
       </div>
 
       <dl class="statistics">
+        {#if comparing}
+          <div><dt>GHSL year</dt><dd>{metadata.boundary_year}</dd></div>
+        {/if}
         <div>
           <dt>Population · {metadata.population.year}</dt>
           <dd>{numberFormat.format(Math.round(metadata.population.value))}</dd>
@@ -305,6 +348,12 @@
           <dt>Area · {metadata.area_km2.year}</dt>
           <dd>{numberFormat.format(metadata.area_km2.value)} km²</dd>
         </div>
+        {#if comparing}
+          <div>
+            <dt>Density</dt>
+            <dd>{numberFormat.format(Math.round(metadata.population.value / metadata.area_km2.value))} people/km²</dd>
+          </div>
+        {/if}
       </dl>
 
       <p class="source">
@@ -348,4 +397,4 @@
     <RailDetails place={railPlace} metadata={rail} selectedId={selectedRail}
       close={() => railPlace = undefined} select={selectRail} />
   {/if}
-</main>
+</div>

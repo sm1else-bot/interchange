@@ -21,6 +21,22 @@ npm run preview
 
 Deploy `dist/` to a static host. Svelte 5 keeps interaction state in runes, MapLibre renders the map, and D3 is available for later visualization work. The app source is JavaScript. Svelte Check uses the TypeScript compiler to check JavaScript and Svelte types.
 
+## Compare New York and Paris
+
+Choose **Compare** in the title bar to open New York on the left and Paris on the right. The city selectors, route pickers, network controls, and station details are local to each pane. Drag the divider to resize both maps, or focus it and use the left and right arrow keys. Use **Single City** to return to the full-width map.
+
+- **Fit to boundaries** frames both GHSL extents independently. The maps can show different physical scales.
+- **Equal physical scale** starts with the left pane's scale. Zooming on either map updates the other map's zoom and keeps its geographic center. Panning stays local. After a north–south pan, the moved pane adjusts its zoom to preserve the shared scale.
+- **Shared layers** control the boundary, subway, commuter rail, station markers, gateways, and station labels on both maps. Each pane shows its own metric scale bar.
+
+Equal scale matches ground distance per CSS pixel at the center of each flat Web Mercator map. At latitude `φ` and zoom `z`, the resolution is `2πR × cos(φ) / (512 × 2^z)`, with Earth's mean radius `R = 6,371,008.8 m`. Scale varies across the map with latitude, so equal scale applies at the pane centers. Each information strip reads the GHSL name, reference year, population and area from the generated metadata. Density uses the source population divided by the source area, then rounds the result to a whole person per square kilometre.
+
+Run the comparison controller tests with:
+
+```sh
+node --test tests/comparison.test.js
+```
+
 ## Reproduce the boundary
 
 Install [uv](https://docs.astral.sh/uv/) and use Python 3.11 or newer. From the repository root:
