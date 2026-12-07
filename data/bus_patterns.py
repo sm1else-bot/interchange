@@ -94,8 +94,10 @@ def alignment_audit(full_shapes, stops, patterns, centre):
             long_shapes.append(key)
 
     maximum_offset, distant_patterns, reversed_patterns, checked_patterns = 0, 0, 0, 0
-    for variants in patterns.values():
-        for shape_id, _, _, itinerary in variants:
+    flags = defaultdict(dict)
+    for route, variants in patterns.items():
+        for variant in variants:
+            shape_id, _, _, itinerary = variant
             if shape_id not in lines:
                 continue
             values = [offset(shape_id, stop) for _, stop in itinerary if stop in stops]
@@ -104,8 +106,11 @@ def alignment_audit(full_shapes, stops, patterns, centre):
             checked_patterns += 1
             farthest = max(distance for distance, _ in values)
             maximum_offset = max(maximum_offset, farthest)
+            backward = any(a - b > 150 for (_, a), (_, b) in pairwise(values))
             distant_patterns += farthest > 150
-            reversed_patterns += any(a - b > 150 for (_, a), (_, b) in pairwise(values))
+            reversed_patterns += backward
+            if farthest > 150 or backward:
+                flags[route][variant] = {"max_stop_offset_m": round(farthest, 1), "backward_projection": backward}
     return {
         "checked_mapped_patterns": checked_patterns,
         "patterns_with_stop_offset_over_150_m": distant_patterns,
@@ -113,4 +118,4 @@ def alignment_audit(full_shapes, stops, patterns, centre):
         "max_stop_offset_m": round(maximum_offset, 1),
         "max_shape_segment_m": round(largest_gap, 1),
         "source_shapes_with_segment_over_3000_m": sorted(long_shapes),
-    }
+    }, flags

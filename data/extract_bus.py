@@ -201,13 +201,14 @@ def read_feed(path, source, boundary, first, last):
         related = {route_id for route_ids in calls.values() for route_id in route_ids}
         active_routes = {route[0] for route in trips.values()}
         feed_info = next(gtfs_rows(bundle, "feed_info"), {}) if "feed_info.txt" in bundle.namelist() else {}
-        audit = alignment_audit(full_shapes, locations, patterns, boundary.centroid.coords[0])
-        transitions = [(key, point, outside) for key, line in sorted(full_shapes.items())
-                       for point, outside in crossings(line, boundary, boundary.boundary)]
+        audit, flags = alignment_audit(full_shapes, locations, patterns, boundary.centroid.coords[0])
+        border = boundary.boundary
+        transitions = [(key, index, point, outside) for key, line in sorted(full_shapes.items())
+                       for index, (point, outside) in enumerate(crossings(line, boundary, border), 1)]
         return {
             "routes": {row["id"]: row for row in routes.values() if row["id"] in active_routes},
             "shapes": by_route, "calls": calls, "locations": locations, "related": related, "inside": inside,
-            "patterns": patterns, "shape_routes": shape_routes, "transitions": transitions,
+            "patterns": patterns, "flags": flags, "shape_routes": shape_routes, "transitions": transitions,
             "seen_shapes": seen, "mapped_shapes": shapes.keys(),
             "audit": {"active_bus_trips": len(trips), "trips_without_shape_id": without_shape,
                       "unreferenced_shape_ids": len(shape_routes.keys() - seen), "invalid_shapes": invalid,
@@ -268,6 +269,7 @@ def route_patterns(result, feed, marker_ids):
                 "geometry": ("mapped" if shape_id in result["mapped_shapes"] else
                              "unmapped" if shape_id in result["seen_shapes"] else "missing"),
                 "stops": stops,
+                **result["flags"].get(route, {}).get((shape_id, direction, headsign, sequence), {}),
             }
 
 
@@ -344,10 +346,10 @@ def build(city, manifest, snapshot=None, output=None):
             marker_ids[stop] = key
         for route, pattern in route_patterns(result, source["file"], marker_ids):
             patterns[route].append(pattern)
-        for shape_id, point, outside in result["transitions"]:
+        for shape_id, index, point, outside in result["transitions"]:
             for route_id in sorted(result["shape_routes"][shape_id]):
                 groups.add(point, {"route_id": route_id, "source": source["file"],
-                                   "shape_id": shape_id, "outside_toward": outside})
+                                   "shape_id": shape_id, "crossing_index": index, "outside_toward": outside})
         audits.append({**source, **result["audit"], "split_conflicting_stop_ids": separate})
         print(f"{city} / {source['file']}: {len(result['shapes'])} routes intersect the boundary", flush=True)
     if not shapes:
