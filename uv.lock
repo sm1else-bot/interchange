@@ -48,6 +48,8 @@ source = { virtual = "." }
 dependencies = [
     { name = "certifi" },
     { name = "geopandas" },
+    { name = "pyproj", version = "3.7.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "pyproj", version = "3.8.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "shapely" },
 ]
 
@@ -55,6 +57,7 @@ dependencies = [
 requires-dist = [
     { name = "certifi" },
     { name = "geopandas", specifier = ">=1.1" },
+    { name = "pyproj", specifier = ">=3.7" },
     { name = "shapely", specifier = ">=2.1" },
 ]
 

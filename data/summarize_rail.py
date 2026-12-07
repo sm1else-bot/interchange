@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 
 from pyproj import Geod
-from shapely import union_all
-from shapely.geometry import shape
+from shapely import prepare, union_all
+from shapely.geometry import Point, shape
 
 MODES = ("subway", "commuter-rail")
 
@@ -16,7 +16,7 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def read_mode(directory):
+def read_mode(directory, boundary):
     network = read_json(directory / "network.json")
     collection = read_json(directory / "shapes.geojson")
     geometries = {}
@@ -47,8 +47,9 @@ def read_mode(directory):
     stations = {
         station.get("physical_station_id") or f"{station['network_id']}:station:{station['id']}"
         for station in network["stations"]
+        if boundary.covers(Point(station["coordinates"]))
     }
-    gateways = {gateway["id"] for gateway in network.get("gateways", [])}
+    gateways = {gateway["id"] for gateway in network["gateways"]}
     return {
         "lines": mapped_routes,
         "stations": stations,
@@ -86,8 +87,13 @@ def build(city_directory):
     area = metadata["area_km2"]["value"]
     if population <= 0 or area <= 0:
         raise ValueError(f"Invalid GHSL denominators in {city_directory}")
-    mode_data = {mode: read_mode(city_directory / mode) for mode in MODES}
-    inputs = ["metadata.json"] + [
+    boundary_feature = read_json(city_directory / "boundary.geojson")
+    boundary = shape(boundary_feature["geometry"])
+    if boundary_feature["id"] != metadata["urban_centre_id"] or boundary.is_empty or not boundary.is_valid:
+        raise ValueError(f"Invalid or mismatched GHSL boundary in {city_directory}")
+    prepare(boundary)
+    mode_data = {mode: read_mode(city_directory / mode, boundary) for mode in MODES}
+    inputs = ["metadata.json", "boundary.geojson"] + [
         f"{mode}/{file}" for mode in MODES for file in ("network.json", "shapes.geojson")
     ]
     return {

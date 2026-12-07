@@ -50,6 +50,7 @@
   },
   "input_sha256": {
     "metadata.json": "a2488051edf1505099be4deee377cfc97dcf07a7700808606703c74552ba02c5",
+    "boundary.geojson": "4e29f3efe2e1172fe604f079f8ca0b087379214bc4e6141a7727d6f359c4c110",
     "subway/network.json": "603a8c80fb4f0f10ed1d263f7bac471ef81a461122b9de22ecc150fea021a014",
     "subway/shapes.geojson": "02a80f32306a9c34e34dd676125a4a944dc1fd22c1cd892e8a29d3ce310e0562",
     "commuter-rail/network.json": "b077aaff3069466c8b505d38f4bcbf28a3125a89d7f095954e49feb77fa235fd",
