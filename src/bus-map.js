@@ -33,7 +33,9 @@ export function addBusLayers(map, cityId) {
   const path = directory(cityId);
   const below = map.getStyle().layers.find((layer) =>
     ['rail-casing', 'subway-casing'].includes(layer.id) || layer.type === 'symbol' && layer.id.startsWith('place_'))?.id;
-  const attribution = `<a href="${path}analysis.json" target="_blank" rel="noreferrer">Bus sources</a>`;
+  const credits = cityId === 'chennai' ? 'Reclaim Chennai · OpenStreetMap bus geometry' : 'Bus sources';
+  const notice = cityId === 'chennai' ? 'ATTRIBUTION.txt' : 'analysis.json';
+  const attribution = `<a href="${path}${notice}" target="_blank" rel="noreferrer">${credits}</a>`;
   map.addSource(routes, { type: 'geojson', data: `${path}routes.geojson`, maxzoom: 14, tolerance: 1, attribution });
   map.addSource(busStops, { type: 'geojson', data: `${path}stops.geojson`, promoteId: 'stop_id', maxzoom: 15 });
   map.addLayer({

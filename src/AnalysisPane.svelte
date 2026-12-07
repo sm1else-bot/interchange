@@ -132,7 +132,7 @@
   {/if}
   <div class="analysis-toolbar">
     <button type="button" aria-expanded={expanded} aria-controls={`${id}-body`} onclick={togglePane}>
-      <span aria-hidden="true">{expanded ? '▾' : '▸'}</span> Rail analysis
+      <span aria-hidden="true">{expanded ? '▾' : '▸'}</span> Transit analysis
     </button>
     {#if expanded}
       <div class="analysis-tabs" role="tablist" aria-label="Transit analysis views" bind:this={tablist}>
