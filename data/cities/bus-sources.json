@@ -1,0 +1,175 @@
+{
+  "service_week": [
+    "2026-12-07",
+    "2026-12-13"
+  ],
+  "cities": {
+    "new-york": [
+      {
+        "file": "mta-bx.zip",
+        "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_bx.zip",
+        "catalog_url": "https://www.mta.info/developers",
+        "license": "https://www.mta.info/developers/terms-and-conditions",
+        "retrieved_date": "2026-12-07",
+        "sha256": "9f6091fe3d8e6c66a195edd6d48c4eb8a7fae7e80317e6df2a91f1c9b90def6e",
+        "route_namespace": "mta-nyct",
+        "stop_namespace": "mta"
+      },
+      {
+        "file": "mta-b.zip",
+        "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_b.zip",
+        "catalog_url": "https://www.mta.info/developers",
+        "license": "https://www.mta.info/developers/terms-and-conditions",
+        "retrieved_date": "2026-12-07",
+        "sha256": "d3d1113cbb4038d89982e97956a3891c748f8611ec7fdc8e22492ed7a9e4ed32",
+        "route_namespace": "mta-nyct",
+        "stop_namespace": "mta"
+      },
+      {
+        "file": "mta-m.zip",
+        "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_m.zip",
+        "catalog_url": "https://www.mta.info/developers",
+        "license": "https://www.mta.info/developers/terms-and-conditions",
+        "retrieved_date": "2026-12-07",
+        "sha256": "90ec42315b57b218cbdc8096e36b2b850db8d20d23e231585c4bf6d6fd1cc16f",
+        "route_namespace": "mta-nyct",
+        "stop_namespace": "mta"
+      },
+      {
+        "file": "mta-q.zip",
+        "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_q.zip",
+        "catalog_url": "https://www.mta.info/developers",
+        "license": "https://www.mta.info/developers/terms-and-conditions",
+        "retrieved_date": "2026-12-07",
+        "sha256": "c0e41b1c74bc71714ed7bc79abc0c2fd5e5fdc0ba7291f695658c1b7896b307f",
+        "route_namespace": "mta-nyct",
+        "stop_namespace": "mta"
+      },
+      {
+        "file": "mta-si.zip",
+        "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_si.zip",
+        "catalog_url": "https://www.mta.info/developers",
+        "license": "https://www.mta.info/developers/terms-and-conditions",
+        "retrieved_date": "2026-12-07",
+        "sha256": "d3cb6e36981f5a496cdd8f11333408a9ff0346e99ec81da5c6e1603b349d10f7",
+        "route_namespace": "mta-nyct",
+        "stop_namespace": "mta"
+      },
+      {
+        "file": "mta-busco.zip",
+        "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_busco.zip",
+        "catalog_url": "https://www.mta.info/developers",
+        "license": "https://www.mta.info/developers/terms-and-conditions",
+        "retrieved_date": "2026-12-07",
+        "sha256": "79c19bca2eb715c9032713c96e16c28a7c922d5916e5c3bd720d5f42ca4d0b87",
+        "route_namespace": "mta-bus",
+        "stop_namespace": "mta"
+      },
+      {
+        "file": "nj-transit.zip",
+        "url": "https://www.njtransit.com/bus_data.zip",
+        "catalog_url": "https://developer.njtransit.com/registration/loginsein",
+        "license": "https://developer.njtransit.com/terms/",
+        "retrieved_date": "2026-12-07",
+        "sha256": "8537cef9584e7119c676cc2aa1df204d0bcbf40916fa85e28a9b934817c4600d",
+        "route_namespace": "nj-transit",
+        "stop_namespace": "nj-transit"
+      },
+      {
+        "file": "nice.zip",
+        "url": "https://www.nicebus.com/NICE/media/nicebus-gtfs/NICE_GTFS.zip",
+        "catalog_url": "https://www.nicebus.com/Passenger-Information/App-showcase",
+        "license": "https://www.nicebus.com/NiceBus/media/NiceBus-Images/131030_Legal-Agreements.pdf",
+        "retrieved_date": "2026-12-07",
+        "sha256": "80c30037bc23871839eabed38edf2d8e19d0b3db43b3d94211a35c2e100fc506",
+        "route_namespace": "nice",
+        "stop_namespace": "nice"
+      },
+      {
+        "file": "bee-line.zip",
+        "url": "https://s3.amazonaws.com/datatools-511ny/public/Westchester_County_Bee-Line_System.zip",
+        "catalog_url": "https://transportation.westchestergov.com/bee-line",
+        "license": "https://data.ny.gov/download/77gx-ii52/application/pdf",
+        "retrieved_date": "2026-12-07",
+        "sha256": "9b8141e45ef03fb5353a15eec5ab3e562b1cfeeba4241619852a6d9e1f448c0b",
+        "route_namespace": "bee-line",
+        "stop_namespace": "bee-line"
+      },
+      {
+        "file": "suffolk.zip",
+        "url": "https://tracksctbus.org/gtfs",
+        "catalog_url": "https://www.suffolkcountyny.gov/Departments/Public-Works/Transportation/Transit",
+        "license": "Publisher download; source terms apply",
+        "retrieved_date": "2026-12-07",
+        "sha256": "17630e8c4163774ea88afb28cd067e51624fc5eaaba59f6d846687344b7ac927",
+        "route_namespace": "suffolk",
+        "stop_namespace": "suffolk"
+      },
+      {
+        "file": "rockland.zip",
+        "url": "https://s3.amazonaws.com/datatools-511ny/public/TOR_Transport_of_Rockland.zip",
+        "catalog_url": "https://www.rocklandcountyny.gov/departments/public-transportation/from-rockland",
+        "license": "https://data.ny.gov/download/77gx-ii52/application/pdf",
+        "retrieved_date": "2026-12-07",
+        "sha256": "fb5a08efba75e229068d19405b837ae81e9ef78269b1274b5ff481ad7086b7d2",
+        "route_namespace": "rockland",
+        "stop_namespace": "rockland"
+      },
+      {
+        "file": "hudson-link.zip",
+        "url": "https://s3.amazonaws.com/datatools-511ny/public/Hudson_Link.zip",
+        "catalog_url": "https://www.ridehudsonlink.com/",
+        "license": "https://data.ny.gov/download/77gx-ii52/application/pdf",
+        "retrieved_date": "2026-12-07",
+        "sha256": "eeb77cd6d22916696afdc1caf825a90eff3414cae66347366357a22ba858e68b",
+        "route_namespace": "hudson-link",
+        "stop_namespace": "hudson-link"
+      },
+      {
+        "file": "hudson-rail-link.zip",
+        "url": "https://s3.amazonaws.com/datatools-511ny/public/Hudson_Rail_Link.zip",
+        "catalog_url": "https://www.mta.info/agency/metro-north-railroad/connecting-services",
+        "license": "https://data.ny.gov/download/77gx-ii52/application/pdf",
+        "retrieved_date": "2026-12-07",
+        "sha256": "50b21d3bbf3a1cfa69a05d29f3190c3f8480855b0ff1a611cc7e0e1dfd3f06a3",
+        "route_namespace": "hudson-rail-link",
+        "stop_namespace": "hudson-rail-link"
+      },
+      {
+        "file": "ct-transit.zip",
+        "url": "https://www.cttransit.com/sites/default/files/gtfs/googlect_transit.zip",
+        "catalog_url": "https://www.cttransit.com/about/developers",
+        "license": "CTtransit developer data terms",
+        "retrieved_date": "2026-12-07",
+        "sha256": "90abd4b2002498bec2d5af9614640ac743c5713b8c1b1004242a7bc167c68631",
+        "route_namespace": "ct-transit",
+        "stop_namespace": "ct-transit"
+      }
+    ],
+    "paris": [
+      {
+        "file": "idfm.zip",
+        "url": "https://eu.ftp.opendatasoft.com/stif/GTFS/IDFM-gtfs.zip",
+        "catalog_url": "https://transport.data.gouv.fr/datasets/reseau-urbain-et-interurbain-dile-de-france-mobilites",
+        "license": "Licence Mobilit\u00e9",
+        "retrieved_date": "2026-12-06",
+        "sha256": "83a4778ca8e1d7ab92e47ee87cb056fecd33b2e1701f8c4a630b13291a3ed17c",
+        "route_namespace": "idfm",
+        "stop_namespace": "idfm"
+      }
+    ],
+    "chennai": [
+      {
+        "file": "chennai-mtc-upstream.zip",
+        "url": "https://raw.githubusercontent.com/reclaimchennai/ChennaiGTFS/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/data/chennai-one-mtc-gtfs.zip",
+        "catalog_url": "https://github.com/reclaimchennai/ChennaiGTFS/blob/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/README.md",
+        "license": "ODbL-1.0",
+        "retrieved_date": "2026-12-07",
+        "sha256": "81cd55b015a583dbce02686fa2493b3562b38a4a7317c3d693d87a6dd6ba4810",
+        "route_namespace": "mtc",
+        "stop_namespace": "mtc",
+        "geometry_source": "OpenStreetMap road geometry matched by Reclaim Chennai to Chennai One MTC service patterns"
+      }
+    ]
+  }
+}
