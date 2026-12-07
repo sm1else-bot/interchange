@@ -1,6 +1,6 @@
 # Interchange
 
-Interchange maps the standardized 2025 urban centres and scheduled subway and commuter rail services of New York City, Paris and Chennai. Use **City** to switch locations, **Boundary** to toggle GHSL, and **Fit boundary** to frame its full extent. Use **Subway**, **Routes**, **Commuter Rail** and **Rail lines** to control transit layers and individual networks. Click a station marker or label to see its official name and serving routes. Amber arrows mark rail service continuing outside the urban centre.
+Interchange maps the standardized 2025 urban centres and scheduled subway, commuter rail and bus services of New York City, Paris and Chennai. Use **City** to switch locations, **Boundary** to toggle GHSL, and **Fit boundary** to frame its full extent. Use **Subway**, **Routes**, **Commuter Rail** and **Rail lines** to control transit layers and individual networks. Click a station marker or label to see its official name and serving routes. Amber arrows mark rail service continuing outside the urban centre.
 
 ## Run locally
 
@@ -39,7 +39,7 @@ node --test tests/comparison.test.js
 
 ## Rail analysis
 
-In **Compare**, open **Rail analysis** below the maps. Drag the horizontal grip or focus it and press the up and down arrow keys to resize the tray. **Overview** compares absolute totals, **Normalized metrics** compares concentrations and per-resident measures, and **Modal composition** compares the two rail modes. The normalized percentage difference is `(right − left) / left`. A zero left value has no percentage difference.
+In **Compare**, open **Transit analysis** below the maps. Drag the horizontal grip or focus it and press the up and down arrow keys to resize the tray. **Overview** compares absolute totals, **Normalized metrics** compares concentrations and per-resident measures, and **Modal composition** compares the two rail modes. The normalized percentage difference is `(right − left) / left`. A zero left value has no percentage difference.
 
 Hover or focus a composition segment to emphasize that mode on its city's map. Activate the segment to isolate the mode across both maps. **Clear mode isolation** restores the shared layer choices. The shared **Subway** and **Commuter rail** controls update all analytical tabs. Whole-city rail totals use both modes. A mode filter uses its citywide totals and the same whole-city denominators. Camera position, zoom, local route selection and other map layers do not affect the figures.
 
@@ -58,7 +58,7 @@ The summary uses each city's committed `metadata.json`, `boundary.geojson`, and 
 - **Gateways.** Count unique normalized IDs for points where routes transition across the boundary, including holes. Nearby repeated crossings are grouped using the extraction pipeline's one-metre rule. A crossing is a boundary event and carries no station count. The archived NYC subway feed yielded two A-train crossings in the Jamaica Bay area.
 - **Mapped route length.** Union the clipped service geometries for each scope and measure the result on the WGS84 ellipsoid. Exact coincident segments count once, including repeats in opposite directions. The combined scope unions both modes from geometry and unions their station, line and gateway IDs. Nearby alignments and segments drawn with slightly different coordinates may still count separately. Conversely, a shared shape can represent multiple tracks. These values measure mapped route geometry rather than inventoried track, and PATH geometry follows reconstructed official GIS centerlines.
 - **Composition.** Length shares divide mode-specific mapped kilometres by the sum across shown modes. Station shares divide the mode's distinct physical station count by the sum of those mode counts. Shared features can contribute to both modes' denominators, so these sums can differ from combined totals.
-- **Interpretation.** The coverage is rail-only and reflects static scheduled snapshots. Infrastructure density does not directly measure accessibility, ridership, service frequency or transportation quality.
+- **Interpretation.** These rail metrics reflect static scheduled snapshots. Infrastructure density does not directly measure accessibility, ridership, service frequency or transportation quality.
 
 ### Published results
 
@@ -93,6 +93,32 @@ The summary uses each city's committed `metadata.json`, `boundary.geojson`, and 
 | Chennai | Combined rail | 11.79 | 1.08 | 30.36 | 2.79 |
 
 [New York metrics](public/data/new-york/rail-analysis.json) · [Paris metrics](public/data/paris/rail-analysis.json) · [Chennai metrics](public/data/chennai/rail-analysis.json)
+
+## Bus networks
+
+Turn on **Buses** in Single City or in Compare’s shared layers. **Bus lines** searches route numbers, names and operators independently in each map. Zoom in to see and click boarding points. Compare has a shared **Bus stops** control, and Single City has **Show bus stops** inside its bus route picker. Bus layers load on demand and are off when a map first opens.
+
+In **Compare → Transit analysis → Bus network**, use **Totals** or **Normalized** to compare buses for the selected pair of cities. These figures cover the whole GHSL area represented in the published feeds for December 7–13, 2026. The existing Overview, Normalized metrics and Modal composition tabs cover rail.
+
+```sh
+uv run --locked python data/extract_bus.py new-york paris chennai
+```
+
+Use `--snapshot /path/to/archives` with the manifest filenames to rebuild offline. The manifest pins the download URLs and SHA-256 digests. Raw GTFS files are cached under `data/.cache/bus/`. Build outputs contain the route catalog, clipped route and boarding-point GeoJSON, and source and metric metadata. [Bus source manifest](data/cities/bus-sources.json)
+
+| GHSL urban centre | Mapped bus routes | Boarding points | Mapped route km |
+| --- | ---: | ---: | ---: |
+| New York | 632 | 26,756 | 8,381.73 |
+| Paris | 1,040 | 18,787 | 7,651.04 |
+| Chennai | 1,118 | 2,599 | 10,078.96 |
+
+- **New York.** The mapped sources include MTA New York City Transit, MTA Bus Company, NJ Transit, Bee-Line, NICE, Suffolk County Transit and Hudson Rail Link. The audited Transport of Rockland, Hudson Link and CTtransit snapshots had no mapped shapes inside this GHSL extent in the reference week. Smaller services and private carriers without a verified included feed are outside the snapshot. [MTA developer data](https://www.mta.info/developers) · [NY bus data and audit](public/data/new-york/bus/analysis.json)
+- **Paris.** IDFM regional GTFS covers the bus operators in the published feed. One Cœur d’Essonne evening route serving in-boundary stops lacked geometry in the chosen week. [IDFM data and license](https://transport.data.gouv.fr/datasets/reseau-urbain-et-interurbain-dile-de-france-mobilites) · [Paris bus data and audit](public/data/paris/bus/analysis.json)
+- **Chennai.** The pinned Reclaim Chennai / Chennai One MTC community feed uses road matches derived from OpenStreetMap and is published under ODbL. Its service calendar is an aggregate and does not independently confirm every daily run. [Chennai bus data and audit](public/data/chennai/bus/analysis.json) · [Attribution and ODbL](public/data/chennai/bus/ATTRIBUTION.txt)
+
+The extractor uses calendar rules and date exceptions to select trips operating at least once during the reference week. Bus routes use source IDs, so local and limited-stop services with distinct IDs can count separately. Identified demand-responsive routes and rail replacement routes flagged by GTFS type are excluded. A route is mapped when a published shape intersects the boundary. Boarding points count in-boundary GTFS stop IDs served by mapped routes. Opposite-direction stops and stops with separate operator IDs count independently. MTA IDs shared across feeds are joined when positions agree within 12 m. The snapshot kept 414 conflicting MTA Bus Company positions separately.
+
+Mapped route length unions exact overlaps from the original clipped shapes, then measures the result on WGS84. Different directions, road-matching discrepancies and nearby alignments can still inflate the length, particularly for Chennai. These figures describe mapped bus service geometry and should not be read as the length of distinct streets, dedicated bus lanes, or service frequency. Rendering uses simplified copies of the geometries. Normalized metrics use the whole GHSL urban population and area.
 
 ## Reproduce the boundary
 
