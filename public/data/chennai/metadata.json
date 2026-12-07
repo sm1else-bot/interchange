@@ -1,0 +1,132 @@
+{
+  "city_id": "chennai",
+  "name": "Chennai",
+  "country": "India",
+  "urban_centre_id": 10300,
+  "boundary_year": 2025,
+  "bounds": [
+    79.98465885441283,
+    12.746083458146847,
+    80.35340987525784,
+    13.277042448395521
+  ],
+  "centroid": [
+    80.19494386734063,
+    13.039884118180266
+  ],
+  "reference_point": [
+    80.2744,
+    13.0828
+  ],
+  "population": {
+    "value": 11466400.34,
+    "year": 2025,
+    "field": "GC_POP_TOT_2025"
+  },
+  "area_km2": {
+    "value": 1052.0,
+    "year": 2025,
+    "field": "GC_UCA_KM2_2025"
+  },
+  "population_series_fixed_boundary": [
+    {
+      "year": 1975,
+      "value": 5083502.851,
+      "field": "GH_POP_TOT_1975"
+    },
+    {
+      "year": 1980,
+      "value": 5746864.633,
+      "field": "GH_POP_TOT_1980"
+    },
+    {
+      "year": 1985,
+      "value": 6300446.113,
+      "field": "GH_POP_TOT_1985"
+    },
+    {
+      "year": 1990,
+      "value": 6846521.476,
+      "field": "GH_POP_TOT_1990"
+    },
+    {
+      "year": 1995,
+      "value": 7404883.29,
+      "field": "GH_POP_TOT_1995"
+    },
+    {
+      "year": 2000,
+      "value": 7951866.359,
+      "field": "GH_POP_TOT_2000"
+    },
+    {
+      "year": 2005,
+      "value": 8645366.999,
+      "field": "GH_POP_TOT_2005"
+    },
+    {
+      "year": 2010,
+      "value": 9400693.645,
+      "field": "GH_POP_TOT_2010"
+    },
+    {
+      "year": 2015,
+      "value": 10169976.09,
+      "field": "GH_POP_TOT_2015"
+    },
+    {
+      "year": 2020,
+      "value": 10934608.79,
+      "field": "GH_POP_TOT_2020"
+    },
+    {
+      "year": 2025,
+      "value": 11466400.34,
+      "field": "GH_POP_TOT_2025"
+    },
+    {
+      "year": 2030,
+      "value": 12054704.1,
+      "field": "GH_POP_TOT_2030"
+    }
+  ],
+  "source": {
+    "dataset": "GHS-UCDB",
+    "release": "R2024A",
+    "version": "1.2",
+    "catalog_url": "https://human-settlement.emergency.copernicus.eu/download.php?ds=ucdb",
+    "doi": "10.2905/1a338be6-7eaf-480c-9664-3a8ade88cbcd",
+    "archive_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_UCDB_GLOBE_R2024A/GHS_UCDB_REGION_R2024A/GHS_UCDB_REGION_CENTRAL_AND_SOUTHERN_ASIA_R2024A/V1-2/GHS_UCDB_REGION_CENTRAL_AND_SOUTHERN_ASIA_R2024A_V1_2.zip",
+    "archive_sha256": "1caac92f2cadb641fa933001fbc8e412864d71c5e7318e5004de5532e6c16851",
+    "geopackage": "GHS_UCDB_REGION_CENTRAL_AND_SOUTHERN_ASIA_R2024A.gpkg",
+    "geopackage_sha256": "d4652be2f7cbe7211c249a95a5e7f515817f3c48aec3b7323e0511e0c4e8013d",
+    "boundary_layer": "GHSL_UCDB_THEME_GENERAL_CHARACTERISTICS_GLOBE_R2024A",
+    "population_series_layer": "GHSL_UCDB_THEME_GHSL_GLOBE_R2024A",
+    "centroid_layer": "UC_centroids",
+    "record_id_field": "ID_UC_G0",
+    "boundary_fid": 2239,
+    "centroid_fid": 10053,
+    "crs": "ESRI:54009",
+    "license": "CC BY 4.0",
+    "credit": "European Commission, Joint Research Centre"
+  },
+  "methodology": "Select the fixed 2025 boundary by ID_UC_G0. Verify name, country and city reference point. Validate source geometry and, if needed, repair only when boundary linework, area and bounds are preserved. Reproject to EPSG:4326 and normalize GeoJSON ring winding without simplification. Read population and area from the official attributes and reproject the matching source centroid geometry.",
+  "validation": {
+    "source_valid": true,
+    "source_validity_reason": "Valid Geometry",
+    "source_geometry": {
+      "parts": 1,
+      "interior_rings": 0
+    },
+    "repair": null,
+    "reference_point_covered": true,
+    "official_centroid_covered": true,
+    "centroid_attribute_coordinates_match_source_geometry": true,
+    "source_area_km2": 1052.0,
+    "export_crs": "EPSG:4326",
+    "export_geometry": "MultiPolygon",
+    "export_valid": true,
+    "parts": 1,
+    "interior_rings": 0
+  }
+}

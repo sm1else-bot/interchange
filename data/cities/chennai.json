@@ -1,0 +1,16 @@
+{
+  "city_id": "chennai",
+  "expected_name": "Chennai",
+  "expected_country": "India",
+  "urban_centre_id": 10300,
+  "reference_point": [
+    80.2744,
+    13.0828
+  ],
+  "source": {
+    "archive_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_UCDB_GLOBE_R2024A/GHS_UCDB_REGION_R2024A/GHS_UCDB_REGION_CENTRAL_AND_SOUTHERN_ASIA_R2024A/V1-2/GHS_UCDB_REGION_CENTRAL_AND_SOUTHERN_ASIA_R2024A_V1_2.zip",
+    "archive_sha256": "1caac92f2cadb641fa933001fbc8e412864d71c5e7318e5004de5532e6c16851",
+    "geopackage": "GHS_UCDB_REGION_CENTRAL_AND_SOUTHERN_ASIA_R2024A.gpkg",
+    "geopackage_sha256": "d4652be2f7cbe7211c249a95a5e7f515817f3c48aec3b7323e0511e0c4e8013d"
+  }
+}
