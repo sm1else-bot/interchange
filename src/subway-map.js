@@ -1,4 +1,5 @@
 import { idfmAttribution } from './city.js';
+import { addGatewayIcon, gatewayLayout } from './commuter-map.js';
 
 /** @typedef {import('maplibre-gl').Map} MapLibreMap */
 /** @typedef {import('maplibre-gl').FilterSpecification} Filter */
@@ -42,7 +43,8 @@ const DOTS = 'subway-complexes';
 const PLATFORMS = 'subway-constituent-stations';
 const LABELS = 'subway-station-labels';
 const ACTIVE_STATION = 'subway-active-station';
-const TRAIN_LAYERS = [CASING, LINES, SELECTED_CASING, SELECTED, DOTS, PLATFORMS, LABELS, ACTIVE_STATION];
+const GATEWAYS = 'subway-gateways';
+const TRAIN_LAYERS = [CASING, LINES, SELECTED_CASING, SELECTED, DOTS, PLATFORMS, LABELS, ACTIVE_STATION, GATEWAYS];
 
 /** @type {import('maplibre-gl').ExpressionSpecification} */
 const lane = ['get', 'lane'];
@@ -85,6 +87,7 @@ function stationFilter(kind, routeId) {
 /** @param {MapLibreMap} map @param {string} cityId @param {string | undefined} beforeLabel */
 export function addSubwayLayers(map, cityId, beforeLabel) {
   const path = directory(cityId);
+  addGatewayIcon(map);
   map.addSource(ROUTES, {
     type: 'geojson', data: `${path}routes.geojson`, tolerance: 0.22, buffer: 96, maxzoom: 15,
     attribution: cityId === 'paris' ? idfmAttribution : '<a href="https://www.mta.info/developers" target="_blank" rel="noreferrer">MTA</a>',
@@ -143,6 +146,10 @@ export function addSubwayLayers(map, cityId, beforeLabel) {
     },
   });
   map.addLayer({
+    id: GATEWAYS, type: 'symbol', minzoom: 7.5, source: STATIONS, filter: stationFilter('gateway', ''),
+    layout: gatewayLayout,
+  });
+  map.addLayer({
     id: LABELS, type: 'symbol', minzoom: 12.5, source: STATIONS, filter: stationFilter('complex', ''),
     layout: {
       'text-field': ['step', ['zoom'],
@@ -158,15 +165,16 @@ export function addSubwayLayers(map, cityId, beforeLabel) {
 }
 
 /** @param {MapLibreMap} map @param {boolean} visible @param {string} routeId */
-export function updateSubwayLayers(map, visible, routeId, detail = { stations: true, labels: true }) {
+export function updateSubwayLayers(map, visible, routeId, detail = { stations: true, labels: true, gateways: true }) {
   for (const layer of TRAIN_LAYERS) {
-    const enabled = layer === LABELS ? detail.labels : [DOTS, PLATFORMS, ACTIVE_STATION].includes(layer) ? detail.stations : true;
+    const enabled = layer === GATEWAYS ? detail.gateways : layer === LABELS ? detail.labels : [DOTS, PLATFORMS, ACTIVE_STATION].includes(layer) ? detail.stations : true;
     map.setLayoutProperty(layer, 'visibility', visible && enabled ? 'visible' : 'none');
   }
   for (const layer of [SELECTED, SELECTED_CASING]) map.setFilter(layer, routeFilter(routeId));
   map.setFilter(DOTS, stationFilter('complex', routeId));
   map.setFilter(LABELS, stationFilter('complex', routeId));
   map.setFilter(PLATFORMS, stationFilter('station', routeId));
+  map.setFilter(GATEWAYS, stationFilter('gateway', routeId));
 }
 
 /** @param {MapLibreMap} map @param {string} routeId @param {number} opacity */
@@ -180,6 +188,7 @@ export function paintSubwayEmphasis(map, routeId, opacity) {
     map.setPaintProperty(layer, 'circle-stroke-opacity', opacity);
   }
   map.setPaintProperty(LABELS, 'text-opacity', opacity);
+  map.setPaintProperty(GATEWAYS, 'icon-opacity', opacity);
 }
 
 /** @param {MapLibreMap} map @param {StationHit | undefined} station */

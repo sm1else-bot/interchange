@@ -90,11 +90,22 @@ function markerImage(gateway) {
   return draw.getImageData(0, 0, 32, 32);
 }
 
+/** @type {import('maplibre-gl').SymbolLayerSpecification['layout']} */
+export const gatewayLayout = {
+  'icon-image': 'rail-gateway-arrow', 'icon-allow-overlap': true, 'icon-ignore-placement': true,
+  'icon-size': ['interpolate', ['linear'], ['zoom'], 7.5, 0.69, 13, 1, 16, 1.18],
+};
+
+/** @param {MapLibreMap} map */
+export function addGatewayIcon(map) {
+  if (!map.hasImage('rail-gateway-arrow')) map.addImage('rail-gateway-arrow', markerImage(true), { pixelRatio: 2 });
+}
+
 /** @param {MapLibreMap} map @param {string} cityId @param {string | undefined} before */
 export function addRailLayers(map, cityId, before) {
   const path = directory(cityId);
   map.addImage('rail-station-square', markerImage(false), { pixelRatio: 2 });
-  map.addImage('rail-gateway-arrow', markerImage(true), { pixelRatio: 2 });
+  addGatewayIcon(map);
   map.addSource(ROUTES, {
     type: 'geojson', data: `${path}routes.geojson`, maxzoom: 15, tolerance: 0.22,
     promoteId: 'route_id',
@@ -143,10 +154,7 @@ export function addRailLayers(map, cityId, before) {
   });
   map.addLayer({
     id: GATEWAYS, type: 'symbol', source: PLACES, minzoom: 7.5, filter: ['==', ['get', 'kind'], 'gateway'],
-    layout: {
-      'icon-image': 'rail-gateway-arrow', 'icon-allow-overlap': true, 'icon-ignore-placement': true,
-      'icon-size': ['interpolate', ['linear'], ['zoom'], 7.5, 0.69, 13, 1, 16, 1.18],
-    },
+    layout: gatewayLayout,
   });
   map.addLayer({
     id: ACTIVE, type: 'circle', source: PLACES, filter: ['==', ['id'], ''],

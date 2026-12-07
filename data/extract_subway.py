@@ -255,6 +255,11 @@ def build(snapshot, boundary_path, output):
     route_geojson, shared = render_routes(shapes, route_shapes, boundary, routes)
     gateways = boundary_gateways(shapes, route_shapes, routes, boundary, boundary_feature["id"])
     station_geojson = place_features(stations, complexes, service, routes, boundary)
+    station_geojson["features"].extend(
+        feature(gateway["id"], Point(gateway["coordinates"]), marker_id=gateway["id"], kind="gateway",
+                route_ids=sorted({association["route_id"] for association in gateway["associations"]}))
+        for gateway in gateways
+    )
     shown = {feature["properties"]["route_id"] for feature in route_geojson["features"]}
     require(shown == {route["id"] for route in routes}, "Some scheduled routes are absent from the clipped GeoJSON.")
     require(all(shape(feature["geometry"]).is_valid for feature in shape_geojson["features"] + route_geojson["features"]),
