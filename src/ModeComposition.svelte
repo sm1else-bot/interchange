@@ -15,8 +15,9 @@
    * }} */
   let { left, right, modes, isolated, onPreview, onSelect } = $props();
 
-  const layoutPie = pie().sort(null).value((/** @type {Slice} */ item) => item.length);
-  const donutPath = arc().innerRadius(24).outerRadius(40);
+  const layoutPie = (/** @type {() => import('d3').Pie<unknown, Slice>} */ (pie))().sort(null).value((item) => item.length);
+  const donutPath = (/** @type {() => import('d3').Arc<unknown, import('d3').PieArcDatum<Slice>>} */ (arc))()
+    .innerRadius(24).outerRadius(40);
 
   const compositions = $derived((/** @type {const} */ (['left', 'right'])).map((side) => {
     const city = side === 'left' ? left : right;

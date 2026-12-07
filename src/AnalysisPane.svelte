@@ -27,8 +27,8 @@
   let height = $state(Math.min(320, Math.round(window.innerHeight * 0.36)));
   /** @type {HTMLElement} */
   let body;
-  /** @type {HTMLElement} */
-  let tablist;
+  /** @type {HTMLElement | undefined} */
+  let tablist = $state();
   /** @type {{pointer: number, y: number, height: number} | undefined} */
   let drag;
   /** @type {Result | undefined} */
@@ -72,7 +72,7 @@
     event.preventDefault();
     chooseTab(steps[/** @type {keyof typeof steps} */ (event.key)]);
     await tick();
-    tablist.querySelector('button[aria-selected="true"]')?.focus();
+    tablist?.querySelectorAll('button')[tab]?.focus();
   }
 
   /** @param {number} next */

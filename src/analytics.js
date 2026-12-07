@@ -46,20 +46,20 @@ export function percentDifference(reference, other) {
   return reference === 0 ? undefined : (other - reference) / reference;
 }
 
-/** @typedef {{ key: keyof RailMetrics, label: string, unit: string, digits: number }} Metric */
+/** @typedef {{ key: keyof RailMetrics, label: string, unit: string }} Metric */
 /** @type {Metric[]} */
 export const absoluteMetrics = [
-  { key: 'stations', label: 'Physical stations', unit: 'stations', digits: 0 },
-  { key: 'lines', label: 'Distinct lines', unit: 'lines', digits: 0 },
-  { key: 'mapped_km', label: 'Mapped route length', unit: 'km', digits: 2 },
-  { key: 'gateways', label: 'Boundary gateways', unit: 'gateways', digits: 0 },
+  { key: 'stations', label: 'Physical stations', unit: 'stations' },
+  { key: 'lines', label: 'Distinct lines', unit: 'lines' },
+  { key: 'mapped_km', label: 'Mapped route length', unit: 'km' },
+  { key: 'gateways', label: 'Boundary gateways', unit: 'gateways' },
 ];
 /** @type {Metric[]} */
 export const normalizedMetrics = [
-  { key: 'stations_per_100_km2', label: 'Station density by area', unit: 'stations / 100 km²', digits: 2 },
-  { key: 'mapped_km_per_100_km2', label: 'Route density by area', unit: 'km / 100 km²', digits: 2 },
-  { key: 'stations_per_100k', label: 'Stations by population', unit: 'stations / 100,000 residents', digits: 2 },
-  { key: 'mapped_km_per_100k', label: 'Route length by population', unit: 'km / 100,000 residents', digits: 2 },
+  { key: 'stations_per_100_km2', label: 'Station density by area', unit: 'stations / 100 km²' },
+  { key: 'mapped_km_per_100_km2', label: 'Route density by area', unit: 'km / 100 km²' },
+  { key: 'stations_per_100k', label: 'Stations by population', unit: 'stations / 100,000 residents' },
+  { key: 'mapped_km_per_100k', label: 'Route length by population', unit: 'km / 100,000 residents' },
 ];
 const count = new Intl.NumberFormat('en-US');
 const decimal = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

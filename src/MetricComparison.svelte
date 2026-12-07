@@ -55,8 +55,8 @@
         {#each rows as { metric, a, b } (metric.key)}
           <tr>
             <th scope="row">{metric.label}</th><td>{metric.unit}</td>
-            <td title={`${formatValue(a)} ${metric.unit}`}>{formatValue(a, metric.digits)}</td>
-            <td title={`${formatValue(b)} ${metric.unit}`}>{formatValue(b, metric.digits)}</td>
+            <td title={`${formatValue(a)} ${metric.unit}`}>{formatValue(a)}</td>
+            <td title={`${formatValue(b)} ${metric.unit}`}>{formatValue(b)}</td>
             {#if normalized}<td>{formatDifference(a, b)}</td>{/if}
           </tr>
         {/each}
