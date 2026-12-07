@@ -1,6 +1,6 @@
 <script>
   import { arc, pie, scaleLinear } from 'd3';
-  import { modeColors, modeLabels, paneColors, formatShare, formatValue } from './analytics.js';
+  import { modeColors, modeLabels, cityColor, formatShare, formatValue } from './analytics.js';
 
   /** @typedef {import('./analytics.js').RailMode} RailMode */
   /** @typedef {import('./analytics.js').ModeTarget} ModeTarget */
@@ -42,7 +42,7 @@
 <div class="composition-layout">
   {#each compositions as { side, city, arcs, slices, totalLength, totalStations, width } (side)}
     <section class="composition-city" aria-label={`${city.name}, ${side} composition`}>
-      <h3 class="composition-heading" style:--swatch={paneColors[side]}>{city.name} · {side === 'left' ? 'Left' : 'Right'}</h3>
+      <h3 class="composition-heading" style:--swatch={cityColor(city.city_id)}>{city.name} · {side === 'left' ? 'Left' : 'Right'}</h3>
       <div class="composition-plots">
         <figure>
           <figcaption>Mapped route length</figcaption>

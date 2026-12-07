@@ -1,6 +1,6 @@
 <script>
   import { scaleLinear } from 'd3';
-  import { absoluteMetrics, normalizedMetrics, paneColors, formatValue, formatDifference, shownMetrics } from './analytics.js';
+  import { absoluteMetrics, normalizedMetrics, cityColor, formatValue, formatDifference, shownMetrics } from './analytics.js';
 
   /** @type {{
    * left: import('./analytics.js').RailAnalysis,
@@ -25,19 +25,19 @@
 <div class="metric-layout">
   <div class="metric-bars" aria-label={normalized ? 'Normalized rail comparison' : 'Absolute rail comparison'}>
     <p class="analysis-key">
-      <span style:--swatch={paneColors.left}>{left.name} · Left</span>
-      <span style:--swatch={paneColors.right}>{right.name} · Right</span>
+      <span style:--swatch={cityColor(left.city_id)}>{left.name} · Left</span>
+      <span style:--swatch={cityColor(right.city_id)}>{right.name} · Right</span>
     </p>
     {#each rows as { metric, a, b, scale, ticks } (metric.key)}
       <div class="metric-row">
         <div><strong>{metric.label}</strong><small>{metric.unit}</small></div>
-        <svg viewBox="0 0 296 39" role="img" aria-label={`${metric.label}: ${left.name} ${formatValue(a)}, ${right.name} ${formatValue(b)} ${metric.unit}`}>
+        <svg viewBox="0 0 296 39" preserveAspectRatio="xMinYMid meet" role="img" aria-label={`${metric.label}: ${left.name} ${formatValue(a)}, ${right.name} ${formatValue(b)} ${metric.unit}`}>
           {#each ticks as tick (tick)}
             <line x1={scale(tick) + 12} x2={scale(tick) + 12} y1="2" y2="27" stroke="#b1bac6" />
             <text x={scale(tick) + 12} y="37" text-anchor="middle">{formatValue(tick)}</text>
           {/each}
-          <rect x="12" y="4" width={scale(a)} height="9" fill={paneColors.left}><title>{left.name} · {formatValue(a)} {metric.unit}</title></rect>
-          <rect x="12" y="16" width={scale(b)} height="9" fill={paneColors.right}><title>{right.name} · {formatValue(b)} {metric.unit}</title></rect>
+          <rect x="12" y="4" width={scale(a)} height="9" fill={cityColor(left.city_id)}><title>{left.name} · {formatValue(a)} {metric.unit}</title></rect>
+          <rect x="12" y="16" width={scale(b)} height="9" fill={cityColor(right.city_id)}><title>{right.name} · {formatValue(b)} {metric.unit}</title></rect>
         </svg>
       </div>
     {/each}

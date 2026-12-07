@@ -24,7 +24,7 @@
   const id = $props.id();
   let tab = $state(0);
   let expanded = $state(window.innerWidth > 600);
-  let height = $state(Math.min(320, Math.round(window.innerHeight * 0.36)));
+  let height = $state(Math.min(270, Math.round(window.innerHeight * 0.32)));
   /** @type {HTMLElement} */
   let body;
   /** @type {HTMLElement | undefined} */

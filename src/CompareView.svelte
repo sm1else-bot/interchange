@@ -68,8 +68,9 @@
     isolated = isolated === mode ? undefined : mode;
   }
 
-  /** @param {keyof typeof layers} key */
-  function changeLayer(key) {
+  /** @param {keyof typeof layers} key @param {boolean} checked */
+  function changeLayer(key, checked) {
+    layers[key] = checked;
     if (key === 'subway' || key === 'rail') clearMode();
   }
 
@@ -124,7 +125,7 @@
       </div>
       <div class="shared-layers" role="group" aria-label="Shared layers">
         {#each controls as [key, label] (key)}
-          <label><input type="checkbox" bind:checked={layers[key]} onchange={() => changeLayer(key)} />{label}</label>
+          <label><input type="checkbox" checked={mapLayers[key]} onchange={(event) => changeLayer(key, event.currentTarget.checked)} />{label}</label>
         {/each}
       </div>
       {#if mode === 'equal' && resolution !== undefined}

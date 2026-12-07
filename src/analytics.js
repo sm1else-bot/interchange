@@ -24,7 +24,9 @@
 export const railModes = /** @type {const} */ (['subway', 'commuter-rail']);
 export const modeLabels = { subway: 'Subway', 'commuter-rail': 'Commuter rail' };
 export const modeColors = { subway: '#587fa4', 'commuter-rail': '#aa7941' };
-export const paneColors = { left: '#2f668e', right: '#a55c39' };
+const cityColors = new Map([['new-york', '#2f668e'], ['paris', '#a55c39']]);
+/** @param {string} cityId */
+export const cityColor = (cityId) => cityColors.get(cityId) ?? '#58687b';
 
 /** @param {string} cityId @param {AbortSignal} signal @returns {Promise<RailAnalysis>} */
 export async function loadRailAnalysis(cityId, signal) {
