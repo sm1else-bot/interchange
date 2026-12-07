@@ -1,5 +1,5 @@
 <script>
-  /** @type {{route: import('./subway-map.js').Route}} */
+  /** @type {{route: Pick<import('./subway-map.js').Route, 'bullet' | 'express_bullet' | 'color' | 'text_color'>}} */
   let { route } = $props();
 </script>
 

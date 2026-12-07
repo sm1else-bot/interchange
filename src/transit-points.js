@@ -1,14 +1,14 @@
 import { subwayLabels, subwayMarkers } from './subway-map.js';
 import { railLabels, railMarkers } from './commuter-map.js';
-import { busStops } from './bus-map.js';
+import { busGateways, busLabels, busStops } from './bus-map.js';
 
 /**
  * @param {import('maplibre-gl').Map} map
  * @param {(feature?: import('maplibre-gl').MapGeoJSONFeature) => void} choose
  */
 export function bindTransitClicks(map, choose) {
-  const markers = [...subwayMarkers, ...railMarkers, busStops];
-  const labels = [...subwayLabels, ...railLabels];
+  const markers = [...subwayMarkers, ...railMarkers, busStops, busGateways];
+  const labels = [...subwayLabels, ...railLabels, busLabels];
   /** @param {string[]} layers */
   const existing = (layers) => layers.filter((layer) => map.getLayer(layer));
 
