@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "city_id": "new-york",
+  "name": "New York City",
+  "urban_centre_id": 8099,
+  "boundary_year": 2025,
+  "population": {
+    "value": 14197658.75,
+    "year": 2025,
+    "field": "GC_POP_TOT_2025"
+  },
+  "area_km2": {
+    "value": 3031.0,
+    "year": 2025,
+    "field": "GC_UCA_KM2_2025"
+  },
+  "people_per_km2": 4684.150033,
+  "length_method": "geodesic_wgs84_exact_geometry_union",
+  "modes": {
+    "subway": {
+      "lines": 29,
+      "stations": 493,
+      "gateways": 0,
+      "mapped_km": 392.020555,
+      "stations_per_100_km2": 16.265259,
+      "stations_per_100k": 3.472404,
+      "mapped_km_per_100_km2": 12.933704,
+      "mapped_km_per_100k": 2.761163
+    },
+    "commuter-rail": {
+      "lines": 31,
+      "stations": 207,
+      "gateways": 35,
+      "mapped_km": 660.305645,
+      "stations_per_100_km2": 6.829429,
+      "stations_per_100k": 1.457987,
+      "mapped_km_per_100_km2": 21.785076,
+      "mapped_km_per_100k": 4.650807
+    }
+  },
+  "combined": {
+    "lines": 60,
+    "stations": 700,
+    "gateways": 35,
+    "mapped_km": 1052.326199,
+    "stations_per_100_km2": 23.094688,
+    "stations_per_100k": 4.93039,
+    "mapped_km_per_100_km2": 34.718779,
+    "mapped_km_per_100k": 7.41197
+  },
+  "input_sha256": {
+    "metadata.json": "195a9b45514a91cb45fa326bad133e02f146c522d35615c1df12aa6ad08ae96c",
+    "subway/network.json": "855f9b8028713f9cdb27e672a1196747a94c3908ee5dd6a8d6dc98e653fcc279",
+    "subway/shapes.geojson": "4f55491857913bfb96a30c9c2b8905a3aee0357b19659dcc32579651039b7d4d",
+    "commuter-rail/network.json": "b44e1fc142637adb951966dbf9dbe1475c36b3c3a3c3eb7c0d6acd2036c4fa34",
+    "commuter-rail/shapes.geojson": "d33b9ae3014f8df36da1ca55ec4c6d20124ca4383125e2a33bc25988609922ff"
+  }
+}

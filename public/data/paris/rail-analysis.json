@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "city_id": "paris",
+  "name": "Paris",
+  "urban_centre_id": 2878,
+  "boundary_year": 2025,
+  "population": {
+    "value": 9328384.716,
+    "year": 2025,
+    "field": "GC_POP_TOT_2025"
+  },
+  "area_km2": {
+    "value": 1421.0,
+    "year": 2025,
+    "field": "GC_UCA_KM2_2025"
+  },
+  "people_per_km2": 6564.66201,
+  "length_method": "geodesic_wgs84_exact_geometry_union",
+  "modes": {
+    "subway": {
+      "lines": 16,
+      "stations": 321,
+      "gateways": 0,
+      "mapped_km": 428.191731,
+      "stations_per_100_km2": 22.589726,
+      "stations_per_100k": 3.44111,
+      "mapped_km_per_100_km2": 30.133127,
+      "mapped_km_per_100k": 4.590202
+    },
+    "commuter-rail": {
+      "lines": 14,
+      "stations": 238,
+      "gateways": 87,
+      "mapped_km": 1302.794976,
+      "stations_per_100_km2": 16.748768,
+      "stations_per_100k": 2.551353,
+      "mapped_km_per_100_km2": 91.681561,
+      "mapped_km_per_100k": 13.965922
+    }
+  },
+  "combined": {
+    "lines": 30,
+    "stations": 559,
+    "gateways": 87,
+    "mapped_km": 1730.986708,
+    "stations_per_100_km2": 39.338494,
+    "stations_per_100k": 5.992463,
+    "mapped_km_per_100_km2": 121.814687,
+    "mapped_km_per_100k": 18.556125
+  },
+  "input_sha256": {
+    "metadata.json": "a2488051edf1505099be4deee377cfc97dcf07a7700808606703c74552ba02c5",
+    "subway/network.json": "603a8c80fb4f0f10ed1d263f7bac471ef81a461122b9de22ecc150fea021a014",
+    "subway/shapes.geojson": "02a80f32306a9c34e34dd676125a4a944dc1fd22c1cd892e8a29d3ce310e0562",
+    "commuter-rail/network.json": "b077aaff3069466c8b505d38f4bcbf28a3125a89d7f095954e49feb77fa235fd",
+    "commuter-rail/shapes.geojson": "11852720d841ad5861f54cfc98148eaa72007816c063eb124233e95f58c1c673"
+  }
+}
