@@ -23,7 +23,7 @@
 
 const mta = '<a href="https://www.mta.info/developers" target="_blank" rel="noreferrer">MTA</a>';
 const idfm = '<a href="https://data.iledefrance-mobilites.fr/" target="_blank" rel="noreferrer">Île-de-France Mobilités</a>';
-const chennaiTrack = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap rail geometry</a>';
+const chennaiRail = `<a href="${import.meta.env.BASE_URL}data/chennai/ATTRIBUTION.txt" target="_blank" rel="noreferrer">Reclaim Chennai / India Metro · OpenStreetMap rail geometry</a>`;
 
 /** @type {CityConfig[]} */
 export const cities = [
@@ -42,10 +42,7 @@ export const cities = [
   {
     id: 'chennai', name: 'Chennai', center: [80.257, 13.075], zoom: 11.7, mobileZoom: 11,
     subwayCredit: 'India Metro / Reclaim Chennai',
-    railAttribution: {
-      subway: `<a href="https://github.com/reclaimchennai/India_GTFS" target="_blank" rel="noreferrer">India Metro / Reclaim Chennai</a> · ${chennaiTrack}`,
-      rail: `<a href="https://github.com/reclaimchennai/ChennaiGTFS/tree/chennai-one-feeds" target="_blank" rel="noreferrer">Reclaim Chennai</a> · ${chennaiTrack}`,
-    },
+    railAttribution: { subway: chennaiRail, rail: chennaiRail },
   },
 ];
 
