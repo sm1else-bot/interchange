@@ -1,0 +1,77 @@
+<script>
+  /** @typedef {import('./bus-map.js').BusCatalog} BusCatalog */
+  /** @typedef {import('./bus-map.js').BusRoute} BusRoute */
+  /** @type {{
+   * catalog?: BusCatalog, selected?: BusRoute, showToggle: boolean, visible: boolean,
+   * available: boolean, expanded: boolean, setExpanded: (value: boolean) => void,
+   * toggle: () => void, select: (id: string) => void,
+   * }} */
+  let { catalog, selected, showToggle, available, visible, expanded, setExpanded, toggle, select } = $props();
+  const id = $props.id();
+  let query = $state('');
+  /** @type {HTMLButtonElement} */
+  let trigger;
+
+  /** @param {string} value */
+  const normalized = (value) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+  const index = $derived((catalog?.routes ?? []).map((route) => ({
+    route, text: normalized(`${route.number} ${route.name} ${route.operator}`),
+  })));
+  const matches = $derived.by(() => {
+    const terms = normalized(query).split(/\s+/).filter(Boolean);
+    const number = normalized(query);
+    const results = index.filter(({ text }) => terms.every((term) => text.includes(term)));
+    return results.sort((a, b) => Number(normalized(b.route.number) === number) - Number(normalized(a.route.number) === number));
+  });
+
+  /** @param {string} route */
+  function choose(route) {
+    select(route);
+    setExpanded(false);
+    trigger.focus();
+  }
+
+  /** @param {KeyboardEvent} event */
+  function dismiss(event) {
+    if (expanded && event.key === 'Escape') {
+      event.preventDefault();
+      setExpanded(false);
+      trigger.focus();
+    }
+  }
+</script>
+
+<svelte:window onkeydown={dismiss} />
+
+<div class="bus-tools">
+  {#if showToggle}
+    <button type="button" aria-pressed={visible} disabled={!available} onclick={toggle}>
+      <span class="bus-swatch" aria-hidden="true"></span> Buses
+    </button>
+  {/if}
+  {#if visible}
+    <button type="button" bind:this={trigger} aria-expanded={expanded} aria-controls={id}
+      aria-label={selected ? `Bus lines, selected ${selected.number} · ${selected.operator}` : 'Bus lines'}
+      disabled={!catalog} onclick={() => setExpanded(!expanded)}>
+      {selected ? selected.number + ' · ' : ''}Bus lines <span aria-hidden="true">▾</span>
+    </button>
+  {/if}
+</div>
+
+{#if catalog && expanded}
+  <section id={id} class="route-picker bus-picker" aria-label="Bus route selection">
+    <div class="route-picker-heading">
+      <h2>Bus routes</h2>
+      <button type="button" aria-pressed={!selected} onclick={() => choose('')}>All routes</button>
+    </div>
+    <input type="search" aria-label="Search bus routes" placeholder="Route, destination or operator" bind:value={query} />
+    <p class="bus-search-status" aria-live="polite">{matches.length} {matches.length === 1 ? 'route' : 'routes'}{matches.length > 40 ? ' · showing first 40' : ''}</p>
+    <div class="bus-results">
+      {#each matches.slice(0, 40) as { route } (route.id)}
+        <button type="button" aria-pressed={selected?.id === route.id} onclick={() => choose(route.id)}>
+          <strong>{route.number}</strong><span>{route.name}<small>{route.operator}</small></span>
+        </button>
+      {/each}
+    </div>
+  </section>
+{/if}
