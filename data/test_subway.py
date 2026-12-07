@@ -32,7 +32,9 @@ class SubwaySnapshotTests(unittest.TestCase):
             with self.subTest(feature=feature["id"]):
                 geom = shape(feature["geometry"])
                 self.assertTrue(geom.is_valid and not geom.is_empty)
-                if geom.geom_type == "Point":
+                if feature["properties"].get("kind") == "gateway":
+                    self.assertLess(boundary.boundary.distance(geom), 1e-10)
+                elif geom.geom_type == "Point":
                     self.assertTrue(boundary.covers(geom))
                 elif not boundary.covers(geom):
                     self.assertLess(geom.difference(boundary).length, 1e-10)
@@ -40,6 +42,15 @@ class SubwaySnapshotTests(unittest.TestCase):
         self.assertEqual({route["properties"]["route_id"] for route in self.routes}, colors.keys())
         self.assertTrue(all(row["properties"]["color"] == colors[row["properties"]["route_id"]] for row in self.routes))
         self.assertTrue(any(row["properties"]["lane"] != 0 for row in self.routes))
+
+    def test_gateway_markers_match_normalized_boundary_records(self):
+        records = {row["id"]: row for row in self.network["gateways"]}
+        marks = {row["id"]: row for row in self.markers if row["properties"].get("kind") == "gateway"}
+        self.assertEqual(len(records), self.metadata["counts"]["gateways"])
+        self.assertEqual(records.keys(), marks.keys())
+        for identifier, row in records.items():
+            self.assertEqual(row["coordinates"], marks[identifier]["geometry"]["coordinates"])
+            self.assertEqual({item["route_id"] for item in row["associations"]}, {"nyc-subway:A"})
 
     def test_source_stop_and_complex_ids_remain_resolvable(self):
         stations = {row["id"]: row for row in self.network["stations"]}
