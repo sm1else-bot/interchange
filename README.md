@@ -19,7 +19,7 @@ npm run build
 npm run preview
 ```
 
-Deploy `dist/` to a static host. Svelte 5 keeps interaction state in runes, MapLibre renders the map, and D3 is available for later visualization work. The app source is JavaScript. Svelte Check uses the TypeScript compiler to check JavaScript and Svelte types.
+Deploy `dist/` to a static host. Svelte 5 keeps interaction state in runes, MapLibre renders the map, and D3 renders the comparative rail charts. The app source is JavaScript. Svelte Check uses the TypeScript compiler to check JavaScript and Svelte types.
 
 ## Compare New York and Paris
 
@@ -36,6 +36,56 @@ Run the comparison controller tests with:
 ```sh
 node --test tests/comparison.test.js
 ```
+
+## Rail analysis
+
+In **Compare**, open **Rail analysis** below the maps. Drag the horizontal grip or focus it and press the up and down arrow keys to resize the tray. **Overview** compares absolute totals, **Normalized metrics** compares concentrations and per-resident measures, and **Modal composition** compares the two rail modes. The normalized percentage difference is `(right − left) / left`. A zero left value has no percentage difference.
+
+Hover or focus a composition segment to emphasize that mode on its city's map. Activate the segment to isolate the mode across both maps. **Clear mode isolation** restores the shared layer choices. The shared **Subway** and **Commuter rail** controls update all analytical tabs. Whole-city rail totals use both modes. A mode filter uses its citywide totals and the same whole-city denominators. Camera position, zoom, local route selection and other map layers do not affect the figures.
+
+### Reproduce the rail metrics
+
+```sh
+uv run --locked python data/summarize_rail.py public/data/new-york public/data/paris
+uv run --locked python -m unittest discover -s data -q
+```
+
+The summary uses each city's committed `metadata.json`, `boundary.geojson`, and the normalized `network.json` and clipped `shapes.geojson` for each mode. The output `rail-analysis.json` records the SHA-256 of each input and retains the GHSL population and area values and their reference year. The analytical build only uses local files.
+
+- **Urban denominators.** GHSL delineates urban centres on a common population and built-up-area basis across countries. Use the source area and unrounded population to calculate population density, then divide stations or mapped kilometres by area/100 or population/100,000. Normalization separates city size from geographic concentration and infrastructure per resident.
+- **Lines.** Count normalized line IDs with at least one published geometry inside the urban centre. New York includes MTA scheduled route variants and Staten Island Railway under subway, and PATH under commuter rail. Paris counts published Métro, RER and Transilien lines; line grouping differs between operators.
+- **Stations.** Count normalized physical station IDs covered by the boundary. New York uses official subway station and operator-scoped rail facility IDs. Paris uses official stop areas and merges RER and Transilien records that share a physical ID. A transfer complex can contain multiple station identities, and linked New York facilities with separate operator IDs can count individually. Directional stops, platforms, extra display markers and gateways are excluded.
+- **Gateways.** Count unique normalized IDs for points where routes transition across the boundary, including holes. Nearby repeated crossings are grouped using the extraction pipeline's one-metre rule. A crossing is a boundary event and carries no station count. The archived NYC subway feed yielded two A-train crossings in the Jamaica Bay area.
+- **Mapped route length.** Union the clipped service geometries for each scope and measure the result on the WGS84 ellipsoid. Exact coincident segments count once, including repeats in opposite directions. The combined scope unions both modes from geometry and unions their station, line and gateway IDs. Nearby alignments and segments drawn with slightly different coordinates may still count separately. Conversely, a shared shape can represent multiple tracks. These values measure mapped route geometry rather than inventoried track, and PATH geometry follows reconstructed official GIS centerlines.
+- **Composition.** Length shares divide mode-specific mapped kilometres by the sum across shown modes. Station shares divide the mode's distinct physical station count by the sum of those mode counts. Shared features can contribute to both modes' denominators, so these sums can differ from combined totals.
+- **Interpretation.** The coverage is rail-only and reflects static scheduled snapshots. Infrastructure density does not directly measure accessibility, ridership, service frequency or transportation quality.
+
+### Published results
+
+| GHSL urban centre | Reference year | Population (rounded) | km² | People/km² |
+| --- | ---: | ---: | ---: | ---: |
+| New York City | 2025 | 14,197,659 | 3,031 | 4,684.15 |
+| Paris | 2025 | 9,328,385 | 1,421 | 6,564.66 |
+
+| City | Scope | Lines | Physical stations | Gateways | Mapped route km |
+| --- | --- | ---: | ---: | ---: | ---: |
+| New York City | Subway | 29 | 493 | 2 | 392.02 |
+| New York City | Commuter rail | 31 | 207 | 35 | 660.31 |
+| New York City | Combined rail | 60 | 700 | 37 | 1,052.33 |
+| Paris | Subway | 16 | 321 | 0 | 428.19 |
+| Paris | Commuter rail | 14 | 238 | 87 | 1,302.79 |
+| Paris | Combined rail | 30 | 559 | 87 | 1,730.99 |
+
+| City | Scope | Stations / 100 km² | Stations / 100,000 residents | Mapped km / 100 km² | Mapped km / 100,000 residents |
+| --- | --- | ---: | ---: | ---: | ---: |
+| New York City | Subway | 16.27 | 3.47 | 12.93 | 2.76 |
+| New York City | Commuter rail | 6.83 | 1.46 | 21.79 | 4.65 |
+| New York City | Combined rail | 23.09 | 4.93 | 34.72 | 7.41 |
+| Paris | Subway | 22.59 | 3.44 | 30.13 | 4.59 |
+| Paris | Commuter rail | 16.75 | 2.55 | 91.68 | 13.97 |
+| Paris | Combined rail | 39.34 | 5.99 | 121.81 | 18.56 |
+
+[New York metrics](public/data/new-york/rail-analysis.json) · [Paris metrics](public/data/paris/rail-analysis.json)
 
 ## Reproduce the boundary
 
