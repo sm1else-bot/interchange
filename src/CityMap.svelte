@@ -218,7 +218,7 @@
   });
 
   $effect(() => {
-    if (!busVisible || !map || !boundaryReady || !metadata || busCatalog) return;
+    if (!busVisible || !boundaryReady || !metadata || !map || busCatalog) return;
     const activeMap = map;
     const controller = new AbortController();
     busError = '';
