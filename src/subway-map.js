@@ -1,4 +1,3 @@
-import { idfmAttribution } from './city.js';
 import { addGatewayIcon, gatewayLayout } from './commuter-map.js';
 
 /** @typedef {import('maplibre-gl').Map} MapLibreMap */
@@ -84,13 +83,13 @@ function stationFilter(kind, routeId) {
   return ['all', isKind, ['in', routeId, ['get', 'route_ids']]];
 }
 
-/** @param {MapLibreMap} map @param {string} cityId @param {string | undefined} beforeLabel */
-export function addSubwayLayers(map, cityId, beforeLabel) {
+/** @param {MapLibreMap} map @param {string} cityId @param {string} attribution @param {string | undefined} beforeLabel */
+export function addSubwayLayers(map, cityId, attribution, beforeLabel) {
   const path = directory(cityId);
   addGatewayIcon(map);
   map.addSource(ROUTES, {
     type: 'geojson', data: `${path}routes.geojson`, tolerance: 0.22, buffer: 96, maxzoom: 15,
-    attribution: cityId === 'paris' ? idfmAttribution : '<a href="https://www.mta.info/developers" target="_blank" rel="noreferrer">MTA</a>',
+    attribution,
   });
   map.addSource(STATIONS, {
     type: 'geojson', data: `${path}stations.geojson`, promoteId: 'marker_id', maxzoom: 15,

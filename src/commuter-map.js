@@ -1,5 +1,3 @@
-import { idfmAttribution } from './city.js';
-
 /** @typedef {import('maplibre-gl').Map} MapLibreMap */
 /** @typedef {import('maplibre-gl').FilterSpecification} Filter */
 /** @typedef {import('./subway-map.js').Route} Route */
@@ -101,15 +99,15 @@ export function addGatewayIcon(map) {
   if (!map.hasImage('rail-gateway-arrow')) map.addImage('rail-gateway-arrow', markerImage(true), { pixelRatio: 2 });
 }
 
-/** @param {MapLibreMap} map @param {string} cityId @param {string | undefined} before */
-export function addRailLayers(map, cityId, before) {
+/** @param {MapLibreMap} map @param {string} cityId @param {string} attribution @param {string | undefined} before */
+export function addRailLayers(map, cityId, attribution, before) {
   const path = directory(cityId);
   map.addImage('rail-station-square', markerImage(false), { pixelRatio: 2 });
   addGatewayIcon(map);
   map.addSource(ROUTES, {
     type: 'geojson', data: `${path}routes.geojson`, maxzoom: 15, tolerance: 0.22,
     promoteId: 'route_id',
-    attribution: cityId === 'paris' ? idfmAttribution : '<a href="https://www.mta.info/developers" target="_blank" rel="noreferrer">MTA</a> · <a href="https://www.njtransit.com/">NJ Transit</a> · <a href="https://www.panynj.gov/path/">PATH</a>',
+    attribution,
   });
   map.addSource(PLACES, {
     type: 'geojson', data: `${path}places.geojson`, maxzoom: 15, promoteId: 'marker_id',

@@ -142,7 +142,7 @@
         loadSubway(city.id, data.metadata.urban_centre_id, controller.signal)
           .then((transit) => {
             if (controller.signal.aborted) return;
-            addSubwayLayers(activeMap, city.id, placeLabels);
+            addSubwayLayers(activeMap, city.id, city.railAttribution.subway, placeLabels);
             subway = transit;
             subwayReady = true;
           })
@@ -154,7 +154,7 @@
         loadCommuterRail(city.id, data.metadata.urban_centre_id, controller.signal)
           .then((transit) => {
             if (controller.signal.aborted) return;
-            addRailLayers(activeMap, city.id, placeLabels);
+            addRailLayers(activeMap, city.id, city.railAttribution.rail, placeLabels);
             railNetworks = transit.networks.map((network) => network.id);
             rail = transit;
             railReady = true;
@@ -310,7 +310,7 @@
         showToggle={!comparing}
         metadata={subway}
         networkEnabled={metroEnabled}
-        toggleNetwork={city.id === 'paris' ? toggleMetro : undefined}
+        toggleNetwork={subway?.networks.length === 1 ? toggleMetro : undefined}
         expanded={openPicker === 'subway'}
         setExpanded={(expanded) => openPicker = expanded ? 'subway' : ''}
         visible={subwayVisible}
@@ -396,7 +396,7 @@
           ><RouteBullet {route} /></button>
         {/each}
       </div>
-      <p class="station-schedule">Scheduled service · {city.id === 'paris' ? 'Île-de-France Mobilités' : 'MTA'}</p>
+      <p class="station-schedule">Scheduled service · {city.subwayCredit}</p>
     </section>
   {/if}
   {#if railPlace && railVisible && rail}

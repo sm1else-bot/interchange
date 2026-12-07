@@ -149,6 +149,9 @@
           <MetricComparison {left} {right} {modes} normalized={tab === 1} />
         {/if}
       </div>
+      {#if leftId === 'chennai' || rightId === 'chennai'}
+        <p class="analysis-note">Chennai uses community-mapped rail geometry. Results describe the published rail snapshot.</p>
+      {/if}
       <AnalysisMethod />
     {/if}
   </div>
