@@ -464,6 +464,7 @@
     "shapes_intersected_by_boundary": 7,
     "exported_shape_geometries": 105,
     "service_patterns": 220,
+    "gateways": 2,
     "source_station_rows": 496,
     "physical_stations": 493,
     "station_complex_records": 445,

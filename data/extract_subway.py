@@ -10,7 +10,9 @@ import re
 from zipfile import ZipFile
 
 import shapely
-from shapely.geometry import Point, shape
+from shapely.geometry import LineString, Point, shape
+
+from rail_gateways import Gateways, crossings
 
 from subway_geometry import collection, export_shapes, feature, render_routes, shape_catalog
 from subway_sources import acquire, sha256, verify_snapshot
@@ -209,6 +211,23 @@ def place_features(stations, complexes, services, routes, boundary):
     return collection(features)
 
 
+def boundary_gateways(shapes, route_shapes, routes, boundary, boundary_id):
+    border = boundary.boundary
+    locations = Gateways()
+    by_shape = defaultdict(list)
+    for route_id, shape_id in sorted(route_shapes):
+        by_shape[shape_id].append(route_id)
+    networks = {route["id"]: route["network_id"] for route in routes}
+    for shape_id, coordinates in sorted(shapes.items()):
+        for index, (point, outside) in enumerate(crossings(LineString(coordinates), boundary, border), start=1):
+            for route in by_shape[shape_id]:
+                locations.add(point, {
+                    "geometry_id": shape_id, "route_id": route, "network_id": networks[route],
+                    "crossing_index": index, "outside_toward": f"canonical shape {outside}",
+                })
+    return [{**row, "id": "subway:" + row["id"]} for row in locations.records(boundary_id)]
+
+
 def write_json(path, value, pretty=False):
     separators = None if pretty else (",", ":")
     path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2 if pretty else None,
@@ -234,6 +253,7 @@ def build(snapshot, boundary_path, output):
     route_shapes = {(variant["route_id"], variant["shape_id"]) for variant in patterns}
     shape_geojson, clipped = export_shapes(shapes, boundary)
     route_geojson, shared = render_routes(shapes, route_shapes, boundary, routes)
+    gateways = boundary_gateways(shapes, route_shapes, routes, boundary, boundary_feature["id"])
     station_geojson = place_features(stations, complexes, service, routes, boundary)
     shown = {feature["properties"]["route_id"] for feature in route_geojson["features"]}
     require(shown == {route["id"] for route in routes}, "Some scheduled routes are absent from the clipped GeoJSON.")
@@ -247,7 +267,7 @@ def build(snapshot, boundary_path, output):
         place["route_ids"] = sorted(set().union(*(service[station] for station in place["station_ids"])), key=order.get)
     normalized = {
         "schema_version": 1, "city_id": city_id, "agency": feed["feed_publisher_name"],
-        "networks": NETWORKS, "routes": routes, "patterns": patterns,
+        "networks": NETWORKS, "routes": routes, "patterns": patterns, "gateways": gateways,
         "station_complexes": sorted(complexes.values(), key=lambda item: int(item["id"])),
         "stations": sorted(stations.values(), key=lambda item: int(item["id"])),
         "stops": [
@@ -261,7 +281,7 @@ def build(snapshot, boundary_path, output):
         "routes": len(routes), "networks": len(NETWORKS), "source_trips": len(trips), "source_stop_times": calls,
         "source_gtfs_stops": len(stops), "source_shape_ids": len(shape_refs), "unique_shape_geometries": len(shapes),
         "shapes_intersected_by_boundary": clipped, "exported_shape_geometries": len(shape_geojson["features"]),
-        "service_patterns": len(patterns), "source_station_rows": len(station_rows),
+        "service_patterns": len(patterns), "gateways": len(gateways), "source_station_rows": len(station_rows),
         "physical_stations": len(stations), "station_complex_records": len(complexes),
         "multi_station_complexes": sum(len(place["station_ids"]) > 1 for place in complexes.values()),
         "station_route_pairs": sum(map(len, service.values())),

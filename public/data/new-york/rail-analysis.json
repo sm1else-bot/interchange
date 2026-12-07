@@ -20,7 +20,7 @@
     "subway": {
       "lines": 29,
       "stations": 493,
-      "gateways": 0,
+      "gateways": 2,
       "mapped_km": 392.020555,
       "stations_per_100_km2": 16.265259,
       "stations_per_100k": 3.472404,
@@ -41,7 +41,7 @@
   "combined": {
     "lines": 60,
     "stations": 700,
-    "gateways": 35,
+    "gateways": 37,
     "mapped_km": 1052.326199,
     "stations_per_100_km2": 23.094688,
     "stations_per_100k": 4.93039,
@@ -50,7 +50,7 @@
   },
   "input_sha256": {
     "metadata.json": "195a9b45514a91cb45fa326bad133e02f146c522d35615c1df12aa6ad08ae96c",
-    "subway/network.json": "855f9b8028713f9cdb27e672a1196747a94c3908ee5dd6a8d6dc98e653fcc279",
+    "subway/network.json": "b734595fcd47b4fec0a7d2c634f2bb73b2866a786f7781629214e711716bef14",
     "subway/shapes.geojson": "4f55491857913bfb96a30c9c2b8905a3aee0357b19659dcc32579651039b7d4d",
     "commuter-rail/network.json": "b44e1fc142637adb951966dbf9dbe1475c36b3c3a3c3eb7c0d6acd2036c4fa34",
     "commuter-rail/shapes.geojson": "d33b9ae3014f8df36da1ca55ec4c6d20124ca4383125e2a33bc25988609922ff"
