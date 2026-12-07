@@ -42,12 +42,12 @@ export function addBusLayers(map, cityId) {
     paint: { 'line-color': baseColor, 'line-opacity': 0.45,
       'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.75, 13, 1.35, 17, 2.5] },
   }, below);
-  for (const [id, color, width] of [[casing, '#f6e8d8', 4.6], [focus, baseColor, 2.7]]) {
+  for (const [id, color, width] of /** @type {const} */ ([[casing, '#f6e8d8', 4.6], [focus, baseColor, 2.7]])) {
     map.addLayer({
-      id: String(id), source: routes, type: 'line', minzoom: 8,
+      id, source: routes, type: 'line', minzoom: 8,
       filter: ['==', ['get', 'route_id'], ''],
       layout: { 'line-join': 'round', 'line-cap': 'round', 'visibility': 'none' },
-      paint: { 'line-color': String(color), 'line-width': Number(width), 'line-opacity': 0.95 },
+      paint: { 'line-color': color, 'line-width': width, 'line-opacity': 0.95 },
     }, below);
   }
   map.addLayer({

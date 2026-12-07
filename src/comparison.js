@@ -16,7 +16,7 @@ export function zoomForResolution(latitude, metresPerPixel) {
 /** @typedef {'left' | 'right'} Side */
 /** @typedef {'fit' | 'equal'} ComparisonMode */
 /** @typedef {{map: MapLibreMap, fit: () => void}} Pane */
-/** @typedef {{boundary: boolean, subway: boolean, rail: boolean, stations: boolean, gateways: boolean, labels: boolean}} ComparisonLayers */
+/** @typedef {{boundary: boolean, subway: boolean, rail: boolean, bus: boolean, busStops: boolean, stations: boolean, gateways: boolean, labels: boolean}} ComparisonLayers */
 
 /** @param {(scale: number | undefined) => void} reportScale */
 export function createComparison(reportScale) {

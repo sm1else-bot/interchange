@@ -6,6 +6,8 @@
   import RouteBullet from './RouteBullet.svelte';
   import CommuterControls from './CommuterControls.svelte';
   import RailDetails from './RailDetails.svelte';
+  import BusControls from './BusControls.svelte';
+  import { addBusLayers, busStops, loadBusCatalog, readBusStop, updateBusLayers } from './bus-map.js';
   import { bindTransitClicks } from './transit-points.js';
   import { addRailLayers, loadCommuterRail, readRailPlace, paintRailEmphasis, updateRailLayers, updateRailSelection } from './commuter-map.js';
   import { addSubwayLayers, loadSubway, readStationHit, paintSubwayEmphasis, updateStationHighlight, updateSubwayLayers } from './subway-map.js';
@@ -69,6 +71,18 @@
   let selectedRail = $state('');
   let railError = $state('');
   let openPicker = $state('');
+  let localBus = $state(false);
+  let localBusStops = $state(true);
+  const busVisible = $derived(sharedLayers?.bus ?? localBus);
+  const busStopsVisible = $derived(sharedLayers?.busStops ?? localBusStops);
+  /** @type {import('./bus-map.js').BusCatalog | undefined} */
+  let busCatalog = $state();
+  /** @type {import('./bus-map.js').BusStop | undefined} */
+  let busPlace = $state();
+  let selectedBusId = $state('');
+  let busError = $state('');
+  const selectedBus = $derived(busCatalog?.routes.find((route) => route.id === selectedBusId));
+  const stopBusRoutes = $derived(busCatalog?.routes.filter((route) => busPlace?.routeIds.includes(route.id)) ?? []);
   const stationRoutes = $derived(subway?.routes.filter((route) => station?.route_ids.includes(route.id)) ?? []);
   const stationNetwork = $derived(subway?.networks.find((network) => network.id === station?.network_id));
 
@@ -135,9 +149,10 @@
           layer.type === 'symbol' && layer.id.startsWith('place_'))?.id;
         bindTransitClicks(activeMap, (hit) => {
           if (hit) openPicker = '';
-          const railroad = hit?.source === 'rail-places';
-          railPlace = hit && railroad ? readRailPlace(hit) : undefined;
-          station = hit && !railroad ? readStationHit(hit) : undefined;
+          const source = hit?.source;
+          railPlace = hit && source === 'rail-places' ? readRailPlace(hit) : undefined;
+          station = hit && source === 'subway-stations' ? readStationHit(hit) : undefined;
+          busPlace = hit && source === busStops ? readBusStop(hit) : undefined;
         });
         loadSubway(city.id, data.metadata.urban_centre_id, controller.signal)
           .then((transit) => {
@@ -200,6 +215,31 @@
   $effect(() => {
     if (subwayReady && map) paintSubwayEmphasis(map, selectedRoute, emphasizedMode === 'commuter-rail' ? 0.22 : 1);
     if (railReady && map) paintRailEmphasis(map, selectedRail, emphasizedMode === 'subway' ? 0.22 : 1);
+  });
+
+  $effect(() => {
+    if (!busVisible || !map || !boundaryReady || !metadata || busCatalog) return;
+    const activeMap = map;
+    const controller = new AbortController();
+    busError = '';
+    loadBusCatalog(city.id, metadata.urban_centre_id, controller.signal)
+      .then((catalog) => {
+        if (controller.signal.aborted) return;
+        addBusLayers(activeMap, city.id);
+        busCatalog = catalog;
+      })
+      .catch((cause) => {
+        if (controller.signal.aborted) return;
+        console.error(cause);
+        busError = 'Could not load the bus data.';
+      });
+    return () => controller.abort();
+  });
+
+  $effect(() => {
+    if (busCatalog && map) updateBusLayers(map, busVisible, busStopsVisible, selectedBus);
+    if (!busVisible || !busStopsVisible) busPlace = undefined;
+    if (!busVisible && openPicker === 'bus') openPicker = '';
   });
 
   function toggleSubway() {
@@ -332,6 +372,19 @@
         toggleNetwork={toggleRailNetwork}
         select={selectRail}
       />
+      <BusControls
+        catalog={busCatalog}
+        selected={selectedBus}
+        showToggle={!comparing}
+        available={boundaryReady}
+        visible={busVisible}
+        stops={busStopsVisible}
+        setStops={comparing ? undefined : (visible) => localBusStops = visible}
+        expanded={openPicker === 'bus'}
+        setExpanded={(expanded) => openPicker = expanded ? 'bus' : ''}
+        toggle={() => localBus = !localBus}
+        select={(id) => selectedBusId = id}
+      />
     </div>
   </header>
 
@@ -371,8 +424,8 @@
     {:else}
       <p class="map-status" role="status">{error || 'Loading urban centre data…'}</p>
     {/if}
-    {#if metadata && (error || subwayError || railError)}
-      <p class="map-status" role="status">{error || subwayError || railError}</p>
+    {#if metadata && (error || subwayError || railError || (busVisible && busError))}
+      <p class="map-status" role="status">{error || subwayError || railError || busError}</p>
     {/if}
   </section>
   {#if station && subwayVisible && metroEnabled}
@@ -402,5 +455,20 @@
   {#if railPlace && railVisible && rail}
     <RailDetails place={railPlace} metadata={rail} selectedId={selectedRail}
       close={() => railPlace = undefined} select={selectRail} />
+  {/if}
+  {#if busPlace && busVisible && busStopsVisible}
+    <section class="station-panel rail-details" aria-label="Selected bus stop" aria-live="polite">
+      <div class="station-panel-heading">
+        <h2>{busPlace.name}</h2>
+        <button type="button" aria-label="Close bus stop details" onclick={() => busPlace = undefined}>×</button>
+      </div>
+      <p class="station-network">Scheduled bus routes</p>
+      <div class="station-routes rail-serving" aria-label="Serving bus routes">
+        {#each stopBusRoutes as route (route.id)}
+          <button type="button" aria-pressed={selectedBusId === route.id} title={route.operator}
+            onclick={() => selectedBusId = route.id}>{route.number} · {route.name}</button>
+        {/each}
+      </div>
+    </section>
   {/if}
 </div>

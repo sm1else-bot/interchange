@@ -3,14 +3,14 @@
   /** @typedef {import('./bus-map.js').BusRoute} BusRoute */
   /** @type {{
    * catalog?: BusCatalog, selected?: BusRoute, showToggle: boolean, visible: boolean,
-   * available: boolean, expanded: boolean, setExpanded: (value: boolean) => void,
+   * available: boolean, stops: boolean, setStops?: (visible: boolean) => void, expanded: boolean, setExpanded: (value: boolean) => void,
    * toggle: () => void, select: (id: string) => void,
    * }} */
-  let { catalog, selected, showToggle, available, visible, expanded, setExpanded, toggle, select } = $props();
+  let { catalog, selected, showToggle, available, visible, stops, setStops, expanded, setExpanded, toggle, select } = $props();
   const id = $props.id();
   let query = $state('');
-  /** @type {HTMLButtonElement} */
-  let trigger;
+  /** @type {HTMLButtonElement | undefined} */
+  let trigger = $state();
 
   /** @param {string} value */
   const normalized = (value) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
@@ -28,7 +28,7 @@
   function choose(route) {
     select(route);
     setExpanded(false);
-    trigger.focus();
+    trigger?.focus();
   }
 
   /** @param {KeyboardEvent} event */
@@ -36,7 +36,7 @@
     if (expanded && event.key === 'Escape') {
       event.preventDefault();
       setExpanded(false);
-      trigger.focus();
+      trigger?.focus();
     }
   }
 </script>
@@ -64,6 +64,9 @@
       <h2>Bus routes</h2>
       <button type="button" aria-pressed={!selected} onclick={() => choose('')}>All routes</button>
     </div>
+    {#if setStops}
+      <label class="bus-stop-toggle"><input type="checkbox" checked={stops} onchange={(event) => setStops?.(event.currentTarget.checked)} /> Show bus stops</label>
+    {/if}
     <input type="search" aria-label="Search bus routes" placeholder="Route, destination or operator" bind:value={query} />
     <p class="bus-search-status" aria-live="polite">{matches.length} {matches.length === 1 ? 'route' : 'routes'}{matches.length > 40 ? ' · showing first 40' : ''}</p>
     <div class="bus-results">

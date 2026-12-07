@@ -1,9 +1,10 @@
 <script>
   import { tick } from 'svelte';
+  import BusComparison from './BusComparison.svelte';
   import AnalysisMethod from './AnalysisMethod.svelte';
   import MetricComparison from './MetricComparison.svelte';
   import ModeComposition from './ModeComposition.svelte';
-  import { loadRailAnalysis, modeLabels } from './analytics.js';
+  import { absoluteMetrics, loadRailAnalysis, modeLabels, normalizedMetrics, shownMetrics } from './analytics.js';
 
   /** @typedef {import('./analytics.js').RailMode} RailMode */
   /** @typedef {import('./analytics.js').RailAnalysis} RailAnalysis */
@@ -20,7 +21,7 @@
    * }} */
   let { leftId, rightId, modes, isolated, onPreview, onSelect, onClear, onResize } = $props();
 
-  const tabs = ['Overview', 'Normalized metrics', 'Modal composition'];
+  const tabs = ['Overview', 'Normalized metrics', 'Modal composition', 'Bus network'];
   const id = $props.id();
   let tab = $state(0);
   let expanded = $state(window.innerWidth > 600);
@@ -38,7 +39,18 @@
   const left = $derived(first?.id === leftId ? first?.data : undefined);
   const right = $derived(second?.id === rightId ? second?.data : undefined);
   const error = $derived((first?.id === leftId && first.error) || (second?.id === rightId && second.error));
-  const scope = $derived(modes.length === 2 ? 'Whole-city rail totals' : modes.length ? `Mode filter: ${modeLabels[modes[0]]}` : 'No rail modes shown');
+  const busTab = $derived(tab === 3);
+  const normalized = $derived(tab === 1);
+  const scope = $derived(busTab ? 'Whole-city bus metrics' : modes.length === 2 ? 'Whole-city rail totals' : modes.length ? `Mode filter: ${modeLabels[modes[0]]}` : 'No rail modes shown');
+
+  const railRows = $derived.by(() => {
+    const a = left && shownMetrics(left, modes);
+    const b = right && shownMetrics(right, modes);
+    if (!a || !b) return [];
+    return (normalized ? normalizedMetrics : absoluteMetrics).map((metric) => ({
+      label: metric.label, unit: metric.unit, a: a[metric.key], b: b[metric.key],
+    }));
+  });
 
   /** @param {string} cityId @param {(result: Result) => void} assign */
   function observeCity(cityId, assign) {
@@ -110,7 +122,7 @@
   }
 </script>
 
-<section class="analysis-pane" aria-label="Rail analysis">
+<section class="analysis-pane" aria-label="Transit analysis">
   {#if expanded}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (The focusable ARIA splitter supports arrow keys.) -->
     <div class="analysis-divider" role="separator" tabindex="0" aria-label="Analysis pane height" aria-orientation="horizontal"
@@ -123,7 +135,7 @@
       <span aria-hidden="true">{expanded ? '▾' : '▸'}</span> Rail analysis
     </button>
     {#if expanded}
-      <div class="analysis-tabs" role="tablist" aria-label="Rail analysis views" bind:this={tablist}>
+      <div class="analysis-tabs" role="tablist" aria-label="Transit analysis views" bind:this={tablist}>
         {#each tabs as label, index (label)}
           <button type="button" role="tab" id={`${id}-tab-${index}`} aria-selected={tab === index}
             aria-controls={`${id}-content`} tabindex={tab === index ? 0 : -1}
@@ -137,7 +149,9 @@
   <div id={`${id}-body`} class="analysis-body" bind:this={body} hidden={!expanded} style:--analysis-height={`${height}px`}>
     {#if expanded}
       <div id={`${id}-content`} role="tabpanel" aria-labelledby={`${id}-tab-${tab}`} tabindex="0">
-        {#if error}
+        {#if busTab}
+          <BusComparison {leftId} {rightId} />
+        {:else if error}
           <p class="analysis-note" role="status">{error}</p>
         {:else if !left || !right}
           <p class="analysis-note" role="status">Loading city metrics…</p>
@@ -146,13 +160,14 @@
         {:else if tab === 2}
           <ModeComposition {left} {right} {modes} {isolated} {onPreview} {onSelect} />
         {:else}
-          <MetricComparison {left} {right} {modes} normalized={tab === 1} />
+          <MetricComparison {left} {right} metrics={railRows} {normalized}
+            label={normalized ? 'Normalized rail comparison' : 'Absolute rail comparison'} />
         {/if}
       </div>
-      {#if leftId === 'chennai' || rightId === 'chennai'}
+      {#if !busTab && (leftId === 'chennai' || rightId === 'chennai')}
         <p class="analysis-note">Chennai uses community-mapped rail geometry. Results describe the published rail snapshot.</p>
       {/if}
-      <AnalysisMethod />
+      {#if !busTab}<AnalysisMethod />{/if}
     {/if}
   </div>
 </section>

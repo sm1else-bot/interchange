@@ -14,7 +14,7 @@
   /** @type {import('./comparison.js').ComparisonMode} */
   let mode = $state('fit');
   /** @type {import('./comparison.js').ComparisonLayers} */
-  let layers = $state({ boundary: true, subway: true, rail: true, stations: true, gateways: true, labels: true });
+  let layers = $state({ boundary: true, subway: true, rail: true, bus: false, busStops: true, stations: true, gateways: true, labels: true });
   /** @type {import('./analytics.js').RailMode | undefined} */
   let isolated = $state();
   /** @type {import('./analytics.js').ModeTarget | undefined} */
@@ -23,6 +23,7 @@
     ...layers,
     subway: layers.subway && (!isolated || isolated === 'subway'),
     rail: layers.rail && (!isolated || isolated === 'commuter-rail'),
+    bus: layers.bus && !isolated,
   });
   const shownModes = $derived(railModes.filter((item) => item === 'subway' ? mapLayers.subway : mapLayers.rail));
   /** @type {number | undefined} */
@@ -37,7 +38,7 @@
   /** @type {[keyof typeof layers, string][]} */
   const controls = [
     ['boundary', 'Urban centre boundary'], ['subway', 'Subway'], ['rail', 'Commuter rail'],
-    ['stations', 'Stations'], ['gateways', 'Gateways'], ['labels', 'Station labels'],
+    ['bus', 'Buses'], ['stations', 'Stations'], ['busStops', 'Bus stops'], ['gateways', 'Gateways'], ['labels', 'Station labels'],
   ];
 
   /** @param {import('./comparison.js').ComparisonMode} next */
@@ -71,7 +72,7 @@
   /** @param {keyof typeof layers} key @param {boolean} checked */
   function changeLayer(key, checked) {
     layers[key] = checked;
-    if (key === 'subway' || key === 'rail') clearMode();
+    if (key === 'subway' || key === 'rail' || key === 'bus') clearMode();
   }
 
   /** @param {number} next */
