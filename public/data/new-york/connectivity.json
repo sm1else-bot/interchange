@@ -1,0 +1,1745 @@
+{
+  "city_id": "new-york",
+  "boundary_id": 8099,
+  "boundary_sha256": "fd2290cde89962ca3526a06d8fd6d5e77f9b52e065cf41c75097abaa505451cf",
+  "mode_order": [
+    "subway",
+    "commuter-rail",
+    "bus",
+    "tram",
+    "ferry"
+  ],
+  "modes": {
+    "subway": {
+      "status": "available",
+      "note": ""
+    },
+    "commuter-rail": {
+      "status": "available",
+      "note": ""
+    },
+    "bus": {
+      "status": "partial",
+      "note": "The published bus network omits some smaller operators and private carriers."
+    },
+    "tram": {
+      "status": "available",
+      "note": "NJ Transit light rail within GHSL. Aerial tramways are outside this rail category."
+    },
+    "ferry": {
+      "status": "partial",
+      "note": "Published operators are NYC Ferry, NYC DOT, NY Waterway and Seastreak. The Trust for Governors Island and Liberty Landing ferries are outside the verified coverage. Two Seastreak shapes were withheld after validation."
+    }
+  },
+  "walking_metres": 250,
+  "sampling": {
+    "origins": 16,
+    "targets_per_origin": 24,
+    "seed": 20261217
+  },
+  "inputs": {
+    "subway/network.json": "b734595fcd47b4fec0a7d2c634f2bb73b2866a786f7781629214e711716bef14",
+    "commuter-rail/network.json": "b44e1fc142637adb951966dbf9dbe1475c36b3c3a3c3eb7c0d6acd2036c4fa34",
+    "bus/catalog.json": "f0ef2af367ce8363ed72a237b2e06dd682287231a0b896d94ff24c4e0de63c5b",
+    "bus/details/00.json": "161b2d91c6c069bcb8c3ef184e957cee9a5ecf3728cb585d5a8fd7a9d412a30f",
+    "bus/details/01.json": "32fb561ba69621a1e3506f27eddec5c0f8a559939aea45be75b87f63642010fe",
+    "bus/details/02.json": "458af1299fa82eba608157639d2f45fcc52d35cd2269465cf39198374623c5a7",
+    "bus/details/03.json": "6149c07f471e4ad1289f308c8320d6009c306ccd701b55b0c082a52e5f9154f4",
+    "bus/details/04.json": "298945eaf181eeabe1e1823ba10f19ed86d0ef87e0847a830b96fe93bff109e4",
+    "bus/details/05.json": "a1eaba87b2d640ddc1401ed60f18c8d3a2cf587c4301874d90469b77863731e3",
+    "bus/details/06.json": "371e02248bbb9697ab6f7b0c8712d23602c4e74c50496726b9d9877272fa6b08",
+    "bus/details/07.json": "2b6a91840a88a7cad1888f9081c607f184f58f4008e518a9dfa7cea2569e327b",
+    "bus/details/08.json": "ad1464254749e42e78fca9ee23cb316878571f34a7185bb31985c9ed2145dac9",
+    "bus/details/09.json": "40ce96f5ee7caa73c93efd4e1d676f6066baf1266d550904f5c8e19e7ad43280",
+    "bus/details/10.json": "9c74b54549d40362cdd5ae6f8ce133ea9e2705073995b856806ead5d29af2e43",
+    "bus/details/11.json": "25d00cc04735ed9a7763d700a516ec8e2d87e50bb80e6ba17769741094bfc645",
+    "bus/details/12.json": "6c49a88063ff0c19a1b70ac4650865abf2681e5294e99c061d2742bef3b26311",
+    "bus/details/13.json": "467eb5bc71e8c3fb9843336d1a98cb5939fc60691e43a6cdf878c726038dd52d",
+    "bus/details/14.json": "3c2a3526960524d4bf7ebe3080c63604048805f7a82ba4c553327cb88152836e",
+    "bus/details/15.json": "961a302cd6f427151ca5581e83bffadc1f6e38ac6dc4187f3c5c7e3893cd7c9b",
+    "tram/analysis.json": "725b213e14905024bf2e9c1cd30673bb1e7ac1cddf664f24fa703aee2d46616a",
+    "tram/catalog.json": "b45427b428b644bc31f8fe4ef9697144594ec2fd269e372f6797d6e8bf087baa",
+    "tram/details/00.json": "efa2c90614522dfe0db8c6fc38f9dbb3d77f675cf72c6f2cc4dcbc43d897557f",
+    "ferry/analysis.json": "614ff5354f130d218e7036f88adb05a2e42eba05470289e1c5f835153efade2c",
+    "ferry/catalog.json": "48510598085f02d3b08f90253eb5be30922167354d6fc37629f9e8ea3961e743",
+    "ferry/details/00.json": "6711e09ca4bb0cc2132da6c089fbb8907d52c593ca9d966038dcc741657f9c88"
+  },
+  "selections": {
+    "1": {
+      "profile": 1,
+      "status": "available"
+    },
+    "2": {
+      "profile": 2,
+      "status": "available"
+    },
+    "3": {
+      "profile": 3,
+      "status": "available"
+    },
+    "4": {
+      "profile": 4,
+      "status": "partial"
+    },
+    "5": {
+      "profile": 5,
+      "status": "partial"
+    },
+    "6": {
+      "profile": 6,
+      "status": "partial"
+    },
+    "7": {
+      "profile": 7,
+      "status": "partial"
+    },
+    "8": {
+      "profile": 8,
+      "status": "available"
+    },
+    "9": {
+      "profile": 9,
+      "status": "available"
+    },
+    "10": {
+      "profile": 10,
+      "status": "available"
+    },
+    "11": {
+      "profile": 11,
+      "status": "available"
+    },
+    "12": {
+      "profile": 12,
+      "status": "partial"
+    },
+    "13": {
+      "profile": 13,
+      "status": "partial"
+    },
+    "14": {
+      "profile": 14,
+      "status": "partial"
+    },
+    "15": {
+      "profile": 15,
+      "status": "partial"
+    },
+    "16": {
+      "profile": 16,
+      "status": "partial"
+    },
+    "17": {
+      "profile": 17,
+      "status": "partial"
+    },
+    "18": {
+      "profile": 18,
+      "status": "partial"
+    },
+    "19": {
+      "profile": 19,
+      "status": "partial"
+    },
+    "20": {
+      "profile": 20,
+      "status": "partial"
+    },
+    "21": {
+      "profile": 21,
+      "status": "partial"
+    },
+    "22": {
+      "profile": 22,
+      "status": "partial"
+    },
+    "23": {
+      "profile": 23,
+      "status": "partial"
+    },
+    "24": {
+      "profile": 24,
+      "status": "partial"
+    },
+    "25": {
+      "profile": 25,
+      "status": "partial"
+    },
+    "26": {
+      "profile": 26,
+      "status": "partial"
+    },
+    "27": {
+      "profile": 27,
+      "status": "partial"
+    },
+    "28": {
+      "profile": 28,
+      "status": "partial"
+    },
+    "29": {
+      "profile": 29,
+      "status": "partial"
+    },
+    "30": {
+      "profile": 30,
+      "status": "partial"
+    },
+    "31": {
+      "profile": 31,
+      "status": "partial"
+    }
+  },
+  "profiles": {
+    "1": {
+      "documented": {
+        "boarding_points": 493,
+        "components": 2,
+        "largest_component_points": 472,
+        "largest_component_share": 95.74036511156187,
+        "interchanges": 286,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 318,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 0,
+        "route_pairs": 288,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          38,
+          293,
+          35,
+          0,
+          0,
+          18
+        ],
+        "median_transfers": 1.0
+      },
+      "walking": {
+        "boarding_points": 493,
+        "components": 2,
+        "largest_component_points": 472,
+        "largest_component_share": 95.74036511156187,
+        "interchanges": 286,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 318,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 37,
+        "route_pairs": 301,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          38,
+          304,
+          24,
+          0,
+          0,
+          18
+        ],
+        "median_transfers": 1.0
+      }
+    },
+    "2": {
+      "documented": {
+        "boarding_points": 207,
+        "components": 1,
+        "largest_component_points": 207,
+        "largest_component_share": 100.0,
+        "interchanges": 81,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 84,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 0,
+        "route_pairs": 254,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          31,
+          202,
+          61,
+          46,
+          44,
+          0
+        ],
+        "median_transfers": 1.0
+      },
+      "walking": {
+        "boarding_points": 207,
+        "components": 1,
+        "largest_component_points": 207,
+        "largest_component_share": 100.0,
+        "interchanges": 81,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 84,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 0,
+        "route_pairs": 254,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          31,
+          202,
+          61,
+          46,
+          44,
+          0
+        ],
+        "median_transfers": 1.0
+      }
+    },
+    "3": {
+      "documented": {
+        "boarding_points": 700,
+        "components": 2,
+        "largest_component_points": 679,
+        "largest_component_share": 97.0,
+        "interchanges": 362,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 402,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 0,
+        "route_pairs": 836,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          26,
+          246,
+          86,
+          14,
+          0,
+          12
+        ],
+        "median_transfers": 1.0
+      },
+      "walking": {
+        "boarding_points": 700,
+        "components": 2,
+        "largest_component_points": 679,
+        "largest_component_share": 97.0,
+        "interchanges": 362,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 402,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 50,
+        "route_pairs": 924,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          26,
+          259,
+          79,
+          8,
+          0,
+          12
+        ],
+        "median_transfers": 1.0
+      }
+    },
+    "4": {
+      "documented": {
+        "boarding_points": 26756,
+        "components": 18,
+        "largest_component_points": 13629,
+        "largest_component_share": 50.93810734040963,
+        "interchanges": 10627,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10627,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 0,
+        "route_pairs": 6811,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          7,
+          6,
+          76,
+          294
+        ],
+        "median_transfers": 6.0
+      },
+      "walking": {
+        "boarding_points": 26756,
+        "components": 3,
+        "largest_component_points": 26736,
+        "largest_component_share": 99.92525041112273,
+        "interchanges": 10627,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10627,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 53808,
+        "route_pairs": 13965,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          8,
+          70,
+          128,
+          172,
+          6
+        ],
+        "median_transfers": 3.0
+      }
+    },
+    "5": {
+      "documented": {
+        "boarding_points": 27249,
+        "components": 20,
+        "largest_component_points": 13629,
+        "largest_component_share": 50.016514367499724,
+        "interchanges": 10913,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10945,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 0,
+        "route_pairs": 7099,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          7,
+          6,
+          76,
+          294
+        ],
+        "median_transfers": 6.0
+      },
+      "walking": {
+        "boarding_points": 27249,
+        "components": 3,
+        "largest_component_points": 27229,
+        "largest_component_share": 99.92660281111233,
+        "interchanges": 10913,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10945,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 57896,
+        "route_pairs": 17720,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          11,
+          120,
+          163,
+          84,
+          6
+        ],
+        "median_transfers": 3.0
+      }
+    },
+    "6": {
+      "documented": {
+        "boarding_points": 26963,
+        "components": 19,
+        "largest_component_points": 13629,
+        "largest_component_share": 50.54704595185996,
+        "interchanges": 10708,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10711,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 0,
+        "route_pairs": 7065,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          2,
+          14,
+          59,
+          308
+        ],
+        "median_transfers": 5.0
+      },
+      "walking": {
+        "boarding_points": 26963,
+        "components": 1,
+        "largest_component_points": 26963,
+        "largest_component_share": 100.0,
+        "interchanges": 10708,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10711,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 54641,
+        "route_pairs": 16203,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          10,
+          58,
+          162,
+          143,
+          11
+        ],
+        "median_transfers": 3
+      }
+    },
+    "7": {
+      "documented": {
+        "boarding_points": 27456,
+        "components": 20,
+        "largest_component_points": 13629,
+        "largest_component_share": 49.63942307692308,
+        "interchanges": 10989,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 11029,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 0,
+        "route_pairs": 7647,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          1,
+          14,
+          62,
+          306
+        ],
+        "median_transfers": 5.0
+      },
+      "walking": {
+        "boarding_points": 27456,
+        "components": 1,
+        "largest_component_points": 27456,
+        "largest_component_share": 100.0,
+        "interchanges": 10989,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 11029,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 58742,
+        "route_pairs": 20327,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          15,
+          90,
+          190,
+          78,
+          11
+        ],
+        "median_transfers": 3
+      }
+    },
+    "8": {
+      "documented": {
+        "boarding_points": 42,
+        "components": 2,
+        "largest_component_points": 24,
+        "largest_component_share": 57.142857142857146,
+        "interchanges": 0,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 0,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 0,
+        "route_pairs": 0,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          147,
+          36,
+          0,
+          0,
+          0,
+          201
+        ],
+        "median_transfers": 0
+      },
+      "walking": {
+        "boarding_points": 42,
+        "components": 2,
+        "largest_component_points": 24,
+        "largest_component_share": 57.142857142857146,
+        "interchanges": 0,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 0,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 0,
+        "route_pairs": 0,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          147,
+          36,
+          0,
+          0,
+          0,
+          201
+        ],
+        "median_transfers": 0
+      }
+    },
+    "9": {
+      "documented": {
+        "boarding_points": 535,
+        "components": 4,
+        "largest_component_points": 472,
+        "largest_component_share": 88.22429906542057,
+        "interchanges": 286,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 318,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 0,
+        "route_pairs": 288,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          50,
+          229,
+          16,
+          0,
+          0,
+          89
+        ],
+        "median_transfers": 1
+      },
+      "walking": {
+        "boarding_points": 535,
+        "components": 4,
+        "largest_component_points": 472,
+        "largest_component_share": 88.22429906542057,
+        "interchanges": 286,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 318,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 37,
+        "route_pairs": 301,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          50,
+          233,
+          12,
+          0,
+          0,
+          89
+        ],
+        "median_transfers": 1
+      }
+    },
+    "10": {
+      "documented": {
+        "boarding_points": 249,
+        "components": 3,
+        "largest_component_points": 207,
+        "largest_component_share": 83.13253012048193,
+        "interchanges": 81,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 84,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 0,
+        "route_pairs": 254,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          23,
+          143,
+          42,
+          42,
+          25,
+          109
+        ],
+        "median_transfers": 1
+      },
+      "walking": {
+        "boarding_points": 249,
+        "components": 1,
+        "largest_component_points": 249,
+        "largest_component_share": 100.0,
+        "interchanges": 81,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 84,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 9,
+        "route_pairs": 273,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          23,
+          169,
+          85,
+          64,
+          43,
+          0
+        ],
+        "median_transfers": 1.5
+      }
+    },
+    "11": {
+      "documented": {
+        "boarding_points": 742,
+        "components": 4,
+        "largest_component_points": 679,
+        "largest_component_share": 91.50943396226415,
+        "interchanges": 362,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 402,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 0,
+        "route_pairs": 836,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          37,
+          206,
+          92,
+          13,
+          0,
+          36
+        ],
+        "median_transfers": 1.0
+      },
+      "walking": {
+        "boarding_points": 742,
+        "components": 2,
+        "largest_component_points": 721,
+        "largest_component_share": 97.16981132075472,
+        "interchanges": 362,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 402,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 59,
+        "route_pairs": 943,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          37,
+          232,
+          87,
+          13,
+          0,
+          15
+        ],
+        "median_transfers": 1
+      }
+    },
+    "12": {
+      "documented": {
+        "boarding_points": 26798,
+        "components": 20,
+        "largest_component_points": 13629,
+        "largest_component_share": 50.85827300544817,
+        "interchanges": 10627,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10627,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 0,
+        "route_pairs": 6811,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          7,
+          6,
+          76,
+          294
+        ],
+        "median_transfers": 6.0
+      },
+      "walking": {
+        "boarding_points": 26798,
+        "components": 3,
+        "largest_component_points": 26778,
+        "largest_component_share": 99.92536756474364,
+        "interchanges": 10627,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10627,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 53984,
+        "route_pairs": 14042,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          8,
+          71,
+          128,
+          171,
+          6
+        ],
+        "median_transfers": 3.0
+      }
+    },
+    "13": {
+      "documented": {
+        "boarding_points": 27291,
+        "components": 22,
+        "largest_component_points": 13629,
+        "largest_component_share": 49.93954050785973,
+        "interchanges": 10913,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10945,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 0,
+        "route_pairs": 7099,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          7,
+          7,
+          76,
+          293
+        ],
+        "median_transfers": 6
+      },
+      "walking": {
+        "boarding_points": 27291,
+        "components": 3,
+        "largest_component_points": 27271,
+        "largest_component_share": 99.9267157671027,
+        "interchanges": 10913,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10945,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 58072,
+        "route_pairs": 17797,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          8,
+          123,
+          161,
+          86,
+          6
+        ],
+        "median_transfers": 3.0
+      }
+    },
+    "14": {
+      "documented": {
+        "boarding_points": 27005,
+        "components": 21,
+        "largest_component_points": 13629,
+        "largest_component_share": 50.468431771894096,
+        "interchanges": 10708,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10711,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 0,
+        "route_pairs": 7065,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          2,
+          14,
+          59,
+          308
+        ],
+        "median_transfers": 5.0
+      },
+      "walking": {
+        "boarding_points": 27005,
+        "components": 1,
+        "largest_component_points": 27005,
+        "largest_component_share": 100.0,
+        "interchanges": 10708,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10711,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 54826,
+        "route_pairs": 16299,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          10,
+          59,
+          161,
+          142,
+          12
+        ],
+        "median_transfers": 3.0
+      }
+    },
+    "15": {
+      "documented": {
+        "boarding_points": 27498,
+        "components": 22,
+        "largest_component_points": 13629,
+        "largest_component_share": 49.563604625790965,
+        "interchanges": 10989,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 11029,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 0,
+        "route_pairs": 7647,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          1,
+          14,
+          60,
+          308
+        ],
+        "median_transfers": 5.0
+      },
+      "walking": {
+        "boarding_points": 27498,
+        "components": 1,
+        "largest_component_points": 27498,
+        "largest_component_share": 100.0,
+        "interchanges": 10989,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 11029,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 58927,
+        "route_pairs": 20423,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          14,
+          95,
+          189,
+          75,
+          11
+        ],
+        "median_transfers": 3
+      }
+    },
+    "16": {
+      "documented": {
+        "boarding_points": 40,
+        "components": 4,
+        "largest_component_points": 24,
+        "largest_component_share": 60.0,
+        "interchanges": 11,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 11,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 0,
+        "route_pairs": 64,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          43,
+          110,
+          1,
+          0,
+          0,
+          230
+        ],
+        "median_transfers": 1.0
+      },
+      "walking": {
+        "boarding_points": 40,
+        "components": 1,
+        "largest_component_points": 40,
+        "largest_component_share": 100.0,
+        "interchanges": 11,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 11,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 7,
+        "route_pairs": 113,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          43,
+          256,
+          47,
+          12,
+          0,
+          26
+        ],
+        "median_transfers": 1.0
+      }
+    },
+    "17": {
+      "documented": {
+        "boarding_points": 533,
+        "components": 6,
+        "largest_component_points": 472,
+        "largest_component_share": 88.55534709193246,
+        "interchanges": 297,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 329,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 0,
+        "route_pairs": 352,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          38,
+          261,
+          19,
+          0,
+          0,
+          66
+        ],
+        "median_transfers": 1.0
+      },
+      "walking": {
+        "boarding_points": 533,
+        "components": 1,
+        "largest_component_points": 533,
+        "largest_component_share": 100.0,
+        "interchanges": 297,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 329,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 48,
+        "route_pairs": 420,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          38,
+          267,
+          26,
+          34,
+          19,
+          0
+        ],
+        "median_transfers": 1.0
+      }
+    },
+    "18": {
+      "documented": {
+        "boarding_points": 247,
+        "components": 5,
+        "largest_component_points": 207,
+        "largest_component_share": 83.80566801619433,
+        "interchanges": 92,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 95,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 0,
+        "route_pairs": 318,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          21,
+          140,
+          46,
+          44,
+          23,
+          110
+        ],
+        "median_transfers": 1.0
+      },
+      "walking": {
+        "boarding_points": 247,
+        "components": 1,
+        "largest_component_points": 247,
+        "largest_component_share": 100.0,
+        "interchanges": 92,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 95,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 9,
+        "route_pairs": 407,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          21,
+          147,
+          80,
+          56,
+          80,
+          0
+        ],
+        "median_transfers": 2.0
+      }
+    },
+    "19": {
+      "documented": {
+        "boarding_points": 740,
+        "components": 6,
+        "largest_component_points": 679,
+        "largest_component_share": 91.75675675675676,
+        "interchanges": 373,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 413,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 0,
+        "route_pairs": 900,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          28,
+          207,
+          100,
+          15,
+          0,
+          34
+        ],
+        "median_transfers": 1.0
+      },
+      "walking": {
+        "boarding_points": 740,
+        "components": 1,
+        "largest_component_points": 740,
+        "largest_component_share": 100.0,
+        "interchanges": 373,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 413,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 63,
+        "route_pairs": 1083,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          28,
+          224,
+          95,
+          29,
+          8,
+          0
+        ],
+        "median_transfers": 1.0
+      }
+    },
+    "20": {
+      "documented": {
+        "boarding_points": 26796,
+        "components": 22,
+        "largest_component_points": 13629,
+        "largest_component_share": 50.86206896551724,
+        "interchanges": 10638,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10638,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 0,
+        "route_pairs": 6875,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          7,
+          6,
+          76,
+          294
+        ],
+        "median_transfers": 6.0
+      },
+      "walking": {
+        "boarding_points": 26796,
+        "components": 3,
+        "largest_component_points": 26776,
+        "largest_component_share": 99.92536199432752,
+        "interchanges": 10638,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10638,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 53915,
+        "route_pairs": 14319,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          8,
+          72,
+          128,
+          170,
+          6
+        ],
+        "median_transfers": 3.0
+      }
+    },
+    "21": {
+      "documented": {
+        "boarding_points": 27289,
+        "components": 24,
+        "largest_component_points": 13629,
+        "largest_component_share": 49.94320055700099,
+        "interchanges": 10924,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10956,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 0,
+        "route_pairs": 7163,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          7,
+          7,
+          76,
+          293
+        ],
+        "median_transfers": 6
+      },
+      "walking": {
+        "boarding_points": 27289,
+        "components": 3,
+        "largest_component_points": 27269,
+        "largest_component_share": 99.9267103961303,
+        "interchanges": 10924,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10956,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 58007,
+        "route_pairs": 18080,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          8,
+          124,
+          160,
+          86,
+          6
+        ],
+        "median_transfers": 3.0
+      }
+    },
+    "22": {
+      "documented": {
+        "boarding_points": 27003,
+        "components": 23,
+        "largest_component_points": 13629,
+        "largest_component_share": 50.472169758915676,
+        "interchanges": 10719,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10722,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 0,
+        "route_pairs": 7129,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          2,
+          14,
+          59,
+          308
+        ],
+        "median_transfers": 5.0
+      },
+      "walking": {
+        "boarding_points": 27003,
+        "components": 1,
+        "largest_component_points": 27003,
+        "largest_component_share": 100.0,
+        "interchanges": 10719,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10722,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 54750,
+        "route_pairs": 16597,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          10,
+          60,
+          160,
+          143,
+          11
+        ],
+        "median_transfers": 3
+      }
+    },
+    "23": {
+      "documented": {
+        "boarding_points": 27496,
+        "components": 24,
+        "largest_component_points": 13629,
+        "largest_component_share": 49.56720977596741,
+        "interchanges": 11000,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 11040,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 0,
+        "route_pairs": 7711,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          1,
+          14,
+          60,
+          308
+        ],
+        "median_transfers": 5.0
+      },
+      "walking": {
+        "boarding_points": 27496,
+        "components": 1,
+        "largest_component_points": 27496,
+        "largest_component_share": 100.0,
+        "interchanges": 11000,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 11040,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 58855,
+        "route_pairs": 20727,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          14,
+          95,
+          188,
+          75,
+          12
+        ],
+        "median_transfers": 3.0
+      }
+    },
+    "24": {
+      "documented": {
+        "boarding_points": 82,
+        "components": 6,
+        "largest_component_points": 24,
+        "largest_component_share": 29.26829268292683,
+        "interchanges": 11,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 11,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 0,
+        "route_pairs": 64,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          59,
+          36,
+          0,
+          0,
+          0,
+          289
+        ],
+        "median_transfers": 0
+      },
+      "walking": {
+        "boarding_points": 82,
+        "components": 2,
+        "largest_component_points": 64,
+        "largest_component_share": 78.04878048780488,
+        "interchanges": 11,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 11,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 8,
+        "route_pairs": 116,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          59,
+          75,
+          88,
+          32,
+          4,
+          126
+        ],
+        "median_transfers": 1.0
+      }
+    },
+    "25": {
+      "documented": {
+        "boarding_points": 575,
+        "components": 8,
+        "largest_component_points": 472,
+        "largest_component_share": 82.08695652173913,
+        "interchanges": 297,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 329,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 0,
+        "route_pairs": 352,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          19,
+          142,
+          31,
+          0,
+          0,
+          192
+        ],
+        "median_transfers": 1.0
+      },
+      "walking": {
+        "boarding_points": 575,
+        "components": 2,
+        "largest_component_points": 557,
+        "largest_component_share": 96.8695652173913,
+        "interchanges": 297,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 329,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 49,
+        "route_pairs": 423,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          19,
+          153,
+          48,
+          59,
+          44,
+          61
+        ],
+        "median_transfers": 1
+      }
+    },
+    "26": {
+      "documented": {
+        "boarding_points": 289,
+        "components": 7,
+        "largest_component_points": 207,
+        "largest_component_share": 71.62629757785467,
+        "interchanges": 92,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 95,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 0,
+        "route_pairs": 318,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          17,
+          131,
+          39,
+          31,
+          11,
+          155
+        ],
+        "median_transfers": 1
+      },
+      "walking": {
+        "boarding_points": 289,
+        "components": 1,
+        "largest_component_points": 289,
+        "largest_component_share": 100.0,
+        "interchanges": 92,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 95,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 19,
+        "route_pairs": 429,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          17,
+          158,
+          76,
+          63,
+          70,
+          0
+        ],
+        "median_transfers": 2.0
+      }
+    },
+    "27": {
+      "documented": {
+        "boarding_points": 782,
+        "components": 8,
+        "largest_component_points": 679,
+        "largest_component_share": 86.82864450127877,
+        "interchanges": 373,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 413,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 0,
+        "route_pairs": 900,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          15,
+          225,
+          79,
+          8,
+          0,
+          57
+        ],
+        "median_transfers": 1
+      },
+      "walking": {
+        "boarding_points": 782,
+        "components": 1,
+        "largest_component_points": 782,
+        "largest_component_share": 100.0,
+        "interchanges": 373,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 413,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 73,
+        "route_pairs": 1105,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          15,
+          238,
+          93,
+          35,
+          3,
+          0
+        ],
+        "median_transfers": 1.0
+      }
+    },
+    "28": {
+      "documented": {
+        "boarding_points": 26838,
+        "components": 24,
+        "largest_component_points": 13629,
+        "largest_component_share": 50.78247261345853,
+        "interchanges": 10638,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10638,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 0,
+        "route_pairs": 6875,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          7,
+          6,
+          76,
+          294
+        ],
+        "median_transfers": 6.0
+      },
+      "walking": {
+        "boarding_points": 26838,
+        "components": 3,
+        "largest_component_points": 26818,
+        "largest_component_share": 99.92547879871823,
+        "interchanges": 10638,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10638,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 54092,
+        "route_pairs": 14399,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          8,
+          71,
+          128,
+          146,
+          31
+        ],
+        "median_transfers": 3
+      }
+    },
+    "29": {
+      "documented": {
+        "boarding_points": 27331,
+        "components": 26,
+        "largest_component_points": 13629,
+        "largest_component_share": 49.866452014196334,
+        "interchanges": 10924,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10956,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 0,
+        "route_pairs": 7163,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          7,
+          7,
+          77,
+          292
+        ],
+        "median_transfers": 6.0
+      },
+      "walking": {
+        "boarding_points": 27331,
+        "components": 3,
+        "largest_component_points": 27311,
+        "largest_component_share": 99.92682302147745,
+        "interchanges": 10924,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10956,
+        "documented_links": 190,
+        "complex_links": 140,
+        "published_links": 86,
+        "walking_links": 58184,
+        "route_pairs": 18160,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          12,
+          117,
+          161,
+          88,
+          6
+        ],
+        "median_transfers": 3.0
+      }
+    },
+    "30": {
+      "documented": {
+        "boarding_points": 27045,
+        "components": 25,
+        "largest_component_points": 13629,
+        "largest_component_share": 50.39378813089296,
+        "interchanges": 10719,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10722,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 0,
+        "route_pairs": 7129,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          2,
+          14,
+          59,
+          308
+        ],
+        "median_transfers": 5.0
+      },
+      "walking": {
+        "boarding_points": 27045,
+        "components": 1,
+        "largest_component_points": 27045,
+        "largest_component_share": 100.0,
+        "interchanges": 10719,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 10722,
+        "documented_links": 8,
+        "complex_links": 0,
+        "published_links": 8,
+        "walking_links": 54936,
+        "route_pairs": 16696,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          10,
+          59,
+          160,
+          144,
+          11
+        ],
+        "median_transfers": 3
+      }
+    },
+    "31": {
+      "documented": {
+        "boarding_points": 27538,
+        "components": 26,
+        "largest_component_points": 13629,
+        "largest_component_share": 49.49161159125572,
+        "interchanges": 11000,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 11040,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 0,
+        "route_pairs": 7711,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          1,
+          1,
+          14,
+          60,
+          308
+        ],
+        "median_transfers": 5.0
+      },
+      "walking": {
+        "boarding_points": 27538,
+        "components": 1,
+        "largest_component_points": 27538,
+        "largest_component_share": 100.0,
+        "interchanges": 11000,
+        "multimodal_interchanges": 5,
+        "same_site_interchanges": 11040,
+        "documented_links": 244,
+        "complex_links": 140,
+        "published_links": 140,
+        "walking_links": 59041,
+        "route_pairs": 20826,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          0,
+          13,
+          96,
+          189,
+          75,
+          11
+        ],
+        "median_transfers": 3
+      }
+    }
+  }
+}

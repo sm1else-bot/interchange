@@ -1,0 +1,555 @@
+{
+  "city_id": "chennai",
+  "boundary_id": 10300,
+  "boundary_sha256": "e4af6840aa7fc4cd3f890866e3f452b058befeb89add7348bda7e4ec97fa43f5",
+  "mode_order": [
+    "subway",
+    "commuter-rail",
+    "bus",
+    "tram",
+    "ferry"
+  ],
+  "modes": {
+    "subway": {
+      "status": "partial",
+      "note": "Community-mapped rail snapshot."
+    },
+    "commuter-rail": {
+      "status": "partial",
+      "note": "Community-mapped rail snapshot."
+    },
+    "bus": {
+      "status": "partial",
+      "note": "Community-published MTC bus snapshot."
+    },
+    "tram": {
+      "status": "no-service",
+      "note": "Chennai has no operating street tram or light rail service in the snapshot. Metro and suburban rail have their own classifications."
+    },
+    "ferry": {
+      "status": "no-service",
+      "note": "No regular public urban passenger ferry was identified. The Chennai Water Metro is at feasibility stage."
+    }
+  },
+  "walking_metres": 250,
+  "sampling": {
+    "origins": 16,
+    "targets_per_origin": 24,
+    "seed": 20261217
+  },
+  "inputs": {
+    "subway/network.json": "2fdcfe96f737df98b8cd25f811844e83f5bfe3551622a7ac79a298e03bd1f0e2",
+    "commuter-rail/network.json": "28605ede3a93112a6cc79e5c9f58b025ea29e47b4ac2bf69e1480d6497a08236",
+    "bus/catalog.json": "de39aa152b31bb691ebbf8c8289d9ceea4b29805ddfab4e5879153137819f8d7",
+    "bus/details/00.json": "dddbe41615a47c54937f7a7ff205a1f2fde239f7c95b53c5d0934500423a30bb",
+    "bus/details/01.json": "f01d5936788a2772f42b56f3cc3b57f0bed5223489f77314424d7ae598d4e3c9",
+    "bus/details/02.json": "81cb3a6a1f28a391f6568783b359e8476037a1ade074d9e092da8431b99f9a70",
+    "bus/details/03.json": "0890ebafc7c6cefbf550abbb7e730f7686c8aa501265519a3c1a4dbd54a8f9b9",
+    "bus/details/04.json": "40d9048495716e948197ced5f44f220cf856d389ab6676393fa4b24db3e97036",
+    "bus/details/05.json": "67e12b3659f31e6f3934d90436bcb9416e05acc7ac4133d4bdd194f63a30c1ff",
+    "bus/details/06.json": "66395b175f02a9afdd48e513e1aca146e8c9c0fdd161dfec26b7fda44004b21a",
+    "bus/details/07.json": "c7b3887978ada58e30b1b909052903bf27e00905d45e529a47c4ce702df5c7b9",
+    "bus/details/08.json": "4895318d0796d9f82fee84f68a5f9dbc2560cacf2a90cf656ddced5f6cdb9777",
+    "bus/details/09.json": "c6e998cedefd6f6c57cfc61d1f81df5679504f0f594af59a5b5d10c608c0d9e7",
+    "bus/details/10.json": "7257882849adc27e6c2f168f002b43fe6c3c9f47c2ecf75ce71aa8d7828bee87",
+    "bus/details/11.json": "432ff3fb1a4bc2d81163fe69bd5eb7a772bf188b8c2e5dd9782cdf8a4d5c6ef3",
+    "bus/details/12.json": "5f75999ab426b98bd0d1358cc55f68e7388ee67b301cf1007b80948f7fb7a509",
+    "bus/details/13.json": "e5d5f42a0f320c3138db7e0e1a809ac97386e3c681c716ab561f10a39c09a173",
+    "bus/details/14.json": "f3dce26fa8efe79524f6366129eefd07bd1b031a5ea9ce1e79cdeb61320441f5",
+    "bus/details/15.json": "db9f6f3fab81dbf16f7770f06aded62f098e30bfa6e824b0184be9c5800e46bc",
+    "bus/details/16.json": "1d3a01f0c8ce909be83e1d6ea656110336562a183621924c6c229d3515c8f3ad",
+    "bus/details/17.json": "880472b2286ddf4a2b454cbad45538d1b842868072b4f1952459b0fd923d391d",
+    "bus/details/18.json": "044b95fae4cf8525608cb5e0cc8dc92b3d4d9d6349fda6825d3e4f510f0f85e8",
+    "bus/details/19.json": "7614a43bf69d4af8293b5b071806392865f74df136885106bd9590af51133e3e",
+    "bus/details/20.json": "8fbc83b0f6def01da9e46d7627a8676ba46d8132a46a9cf95b185cec7bd30128",
+    "bus/details/21.json": "0816eb614ba962d8bbd7587b1a9b4b79c808e302bb73299be71bc883a4936be8",
+    "bus/details/22.json": "e185ddb982457d2abda735d1db83980571368edbb385aefb91f50af36d0bba47",
+    "bus/details/23.json": "9692e08b3a2206de39a1af618e579b533be7d70dca2e1baf554fd1400470ce55",
+    "bus/details/24.json": "edf586b510d43fec2c30fa80d1c646c714f422c2e7677af8e8acf8aa5f4e3795",
+    "bus/details/25.json": "44e91514706784c030f4d9623711d43099b0eb36555db6fdfdafa2b8e1e4febe",
+    "bus/details/26.json": "2f8b9103874a45ff966ed7fbedd52cb85702b60c1b167976c14919558096e918",
+    "bus/details/27.json": "0214d71660abf50bea94f9395362ee1c3e1b78cd17c2fcb8a37e12169d248c83",
+    "tram/analysis.json": "156a25feab2f2e7b2e1c5f17fc639b8894e1dfee3fdf8220f66d8a92819719b3",
+    "tram/catalog.json": "79ea232e6c885fe4f0cadf54eddeef03e589e3a427f29a5c5d0bf468a6511d6d",
+    "ferry/analysis.json": "50222dbdc208b47277fa97d0a85c9ad4363e688fa3468a476859e060cd1331e7",
+    "ferry/catalog.json": "9d950419a32ec6c4a4653e0974fa05ee34d212cad3f5752d3c5ccfe7e892c6f0"
+  },
+  "selections": {
+    "1": {
+      "profile": 1,
+      "status": "partial"
+    },
+    "2": {
+      "profile": 2,
+      "status": "partial"
+    },
+    "3": {
+      "profile": 3,
+      "status": "partial"
+    },
+    "4": {
+      "profile": 4,
+      "status": "partial"
+    },
+    "5": {
+      "profile": 5,
+      "status": "partial"
+    },
+    "6": {
+      "profile": 6,
+      "status": "partial"
+    },
+    "7": {
+      "profile": 7,
+      "status": "partial"
+    },
+    "8": {
+      "profile": null,
+      "status": "no-service"
+    },
+    "9": {
+      "profile": 1,
+      "status": "partial"
+    },
+    "10": {
+      "profile": 2,
+      "status": "partial"
+    },
+    "11": {
+      "profile": 3,
+      "status": "partial"
+    },
+    "12": {
+      "profile": 4,
+      "status": "partial"
+    },
+    "13": {
+      "profile": 5,
+      "status": "partial"
+    },
+    "14": {
+      "profile": 6,
+      "status": "partial"
+    },
+    "15": {
+      "profile": 7,
+      "status": "partial"
+    },
+    "16": {
+      "profile": null,
+      "status": "no-service"
+    },
+    "17": {
+      "profile": 1,
+      "status": "partial"
+    },
+    "18": {
+      "profile": 2,
+      "status": "partial"
+    },
+    "19": {
+      "profile": 3,
+      "status": "partial"
+    },
+    "20": {
+      "profile": 4,
+      "status": "partial"
+    },
+    "21": {
+      "profile": 5,
+      "status": "partial"
+    },
+    "22": {
+      "profile": 6,
+      "status": "partial"
+    },
+    "23": {
+      "profile": 7,
+      "status": "partial"
+    },
+    "24": {
+      "profile": null,
+      "status": "no-service"
+    },
+    "25": {
+      "profile": 1,
+      "status": "partial"
+    },
+    "26": {
+      "profile": 2,
+      "status": "partial"
+    },
+    "27": {
+      "profile": 3,
+      "status": "partial"
+    },
+    "28": {
+      "profile": 4,
+      "status": "partial"
+    },
+    "29": {
+      "profile": 5,
+      "status": "partial"
+    },
+    "30": {
+      "profile": 6,
+      "status": "partial"
+    },
+    "31": {
+      "profile": 7,
+      "status": "partial"
+    }
+  },
+  "profiles": {
+    "1": {
+      "documented": {
+        "boarding_points": 51,
+        "components": 1,
+        "largest_component_points": 51,
+        "largest_component_share": 100.0,
+        "interchanges": 6,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 6,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 0,
+        "route_pairs": 2,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          166,
+          144,
+          74,
+          0,
+          0,
+          0
+        ],
+        "median_transfers": 1.0
+      },
+      "walking": {
+        "boarding_points": 51,
+        "components": 1,
+        "largest_component_points": 51,
+        "largest_component_share": 100.0,
+        "interchanges": 6,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 6,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 0,
+        "route_pairs": 2,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          166,
+          144,
+          74,
+          0,
+          0,
+          0
+        ],
+        "median_transfers": 1.0
+      }
+    },
+    "2": {
+      "documented": {
+        "boarding_points": 73,
+        "components": 1,
+        "largest_component_points": 73,
+        "largest_component_share": 100.0,
+        "interchanges": 38,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 38,
+        "documented_links": 2,
+        "complex_links": 0,
+        "published_links": 2,
+        "walking_links": 0,
+        "route_pairs": 6,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          177,
+          176,
+          19,
+          0,
+          0,
+          12
+        ],
+        "median_transfers": 1.0
+      },
+      "walking": {
+        "boarding_points": 73,
+        "components": 1,
+        "largest_component_points": 73,
+        "largest_component_share": 100.0,
+        "interchanges": 38,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 38,
+        "documented_links": 2,
+        "complex_links": 0,
+        "published_links": 2,
+        "walking_links": 0,
+        "route_pairs": 6,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          177,
+          176,
+          19,
+          0,
+          0,
+          12
+        ],
+        "median_transfers": 1.0
+      }
+    },
+    "3": {
+      "documented": {
+        "boarding_points": 124,
+        "components": 1,
+        "largest_component_points": 124,
+        "largest_component_share": 100.0,
+        "interchanges": 43,
+        "multimodal_interchanges": 3,
+        "same_site_interchanges": 44,
+        "documented_links": 10,
+        "complex_links": 0,
+        "published_links": 10,
+        "walking_links": 0,
+        "route_pairs": 15,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          82,
+          230,
+          53,
+          12,
+          0,
+          7
+        ],
+        "median_transfers": 1
+      },
+      "walking": {
+        "boarding_points": 124,
+        "components": 1,
+        "largest_component_points": 124,
+        "largest_component_share": 100.0,
+        "interchanges": 43,
+        "multimodal_interchanges": 3,
+        "same_site_interchanges": 44,
+        "documented_links": 10,
+        "complex_links": 0,
+        "published_links": 10,
+        "walking_links": 4,
+        "route_pairs": 16,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          82,
+          266,
+          27,
+          2,
+          0,
+          7
+        ],
+        "median_transfers": 1
+      }
+    },
+    "4": {
+      "documented": {
+        "boarding_points": 2599,
+        "components": 1,
+        "largest_component_points": 2599,
+        "largest_component_share": 100.0,
+        "interchanges": 2187,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 2187,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 0,
+        "route_pairs": 170203,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          9,
+          191,
+          154,
+          6,
+          0,
+          24
+        ],
+        "median_transfers": 1.0
+      },
+      "walking": {
+        "boarding_points": 2599,
+        "components": 1,
+        "largest_component_points": 2599,
+        "largest_component_share": 100.0,
+        "interchanges": 2187,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 2187,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 1366,
+        "route_pairs": 177006,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          9,
+          195,
+          151,
+          5,
+          0,
+          24
+        ],
+        "median_transfers": 1.0
+      }
+    },
+    "5": {
+      "documented": {
+        "boarding_points": 2650,
+        "components": 2,
+        "largest_component_points": 2599,
+        "largest_component_share": 98.0754716981132,
+        "interchanges": 2193,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 2193,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 0,
+        "route_pairs": 170205,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          21,
+          213,
+          130,
+          11,
+          0,
+          9
+        ],
+        "median_transfers": 1
+      },
+      "walking": {
+        "boarding_points": 2650,
+        "components": 1,
+        "largest_component_points": 2650,
+        "largest_component_share": 100.0,
+        "interchanges": 2193,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 2193,
+        "documented_links": 0,
+        "complex_links": 0,
+        "published_links": 0,
+        "walking_links": 1467,
+        "route_pairs": 178263,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          21,
+          221,
+          130,
+          9,
+          0,
+          3
+        ],
+        "median_transfers": 1
+      }
+    },
+    "6": {
+      "documented": {
+        "boarding_points": 2672,
+        "components": 2,
+        "largest_component_points": 2599,
+        "largest_component_share": 97.26796407185628,
+        "interchanges": 2225,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 2225,
+        "documented_links": 2,
+        "complex_links": 0,
+        "published_links": 2,
+        "walking_links": 0,
+        "route_pairs": 170209,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          31,
+          208,
+          121,
+          9,
+          0,
+          15
+        ],
+        "median_transfers": 1
+      },
+      "walking": {
+        "boarding_points": 2672,
+        "components": 1,
+        "largest_component_points": 2672,
+        "largest_component_share": 100.0,
+        "interchanges": 2225,
+        "multimodal_interchanges": 0,
+        "same_site_interchanges": 2225,
+        "documented_links": 2,
+        "complex_links": 0,
+        "published_links": 2,
+        "walking_links": 1463,
+        "route_pairs": 179158,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          31,
+          234,
+          115,
+          1,
+          0,
+          3
+        ],
+        "median_transfers": 1
+      }
+    },
+    "7": {
+      "documented": {
+        "boarding_points": 2723,
+        "components": 2,
+        "largest_component_points": 2599,
+        "largest_component_share": 95.44619904517077,
+        "interchanges": 2230,
+        "multimodal_interchanges": 3,
+        "same_site_interchanges": 2231,
+        "documented_links": 10,
+        "complex_links": 0,
+        "published_links": 10,
+        "walking_links": 0,
+        "route_pairs": 170218,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          15,
+          171,
+          151,
+          0,
+          0,
+          47
+        ],
+        "median_transfers": 1
+      },
+      "walking": {
+        "boarding_points": 2723,
+        "components": 1,
+        "largest_component_points": 2723,
+        "largest_component_share": 100.0,
+        "interchanges": 2230,
+        "multimodal_interchanges": 3,
+        "same_site_interchanges": 2231,
+        "documented_links": 10,
+        "complex_links": 0,
+        "published_links": 10,
+        "walking_links": 1568,
+        "route_pairs": 180423,
+        "sampled_pairs": 384,
+        "transfer_bins": [
+          15,
+          189,
+          153,
+          0,
+          0,
+          27
+        ],
+        "median_transfers": 1
+      }
+    }
+  }
+}
