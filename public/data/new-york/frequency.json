@@ -1,0 +1,591 @@
+{
+  "city_id": "new-york",
+  "name": "New York City",
+  "boundary_id": 8099,
+  "boundary_sha256": "fd2290cde89962ca3526a06d8fd6d5e77f9b52e065cf41c75097abaa505451cf",
+  "service_date": "2026-12-16",
+  "timezone": "America/New_York",
+  "population": 14197658.75,
+  "modes": {
+    "subway": {
+      "status": "available",
+      "note": "",
+      "departures": 8498,
+      "per_100k": 59.855,
+      "first_seconds": 0,
+      "last_seconds": 100860,
+      "span_hours": 28.0167,
+      "peak_headway": 6.0,
+      "off_peak_headway": 7.5,
+      "peak_intervals": 2877,
+      "off_peak_intervals": 2439,
+      "routes": 29,
+      "audit": {}
+    },
+    "commuter-rail": {
+      "status": "available",
+      "note": "",
+      "departures": 2995,
+      "per_100k": 21.095,
+      "first_seconds": 0,
+      "last_seconds": 95160,
+      "span_hours": 26.4333,
+      "peak_headway": 8.0,
+      "off_peak_headway": 20.5,
+      "peak_intervals": 1160,
+      "off_peak_intervals": 614,
+      "routes": 30,
+      "audit": {}
+    },
+    "bus": {
+      "status": "partial",
+      "note": "Some smaller operators and private carriers are outside the published bus network.",
+      "departures": 73416,
+      "per_100k": 517.099,
+      "first_seconds": 0,
+      "last_seconds": 108480,
+      "span_hours": 30.1333,
+      "peak_headway": 10.0,
+      "off_peak_headway": 12.0,
+      "peak_intervals": 27000,
+      "off_peak_intervals": 20383,
+      "routes": 631,
+      "audit": {}
+    },
+    "tram": {
+      "status": "available",
+      "note": "",
+      "departures": 994,
+      "per_100k": 7.001,
+      "first_seconds": 15000,
+      "last_seconds": 95520,
+      "span_hours": 22.3667,
+      "peak_headway": 4.0,
+      "off_peak_headway": 10.0,
+      "peak_intervals": 341,
+      "off_peak_intervals": 162,
+      "routes": 2,
+      "audit": {}
+    },
+    "ferry": {
+      "status": "partial",
+      "note": "The Trust for Governors Island and Liberty Landing lack pinned timetables. The NY Waterway archive has timed trips on only three mapped routes on this date.",
+      "departures": 433,
+      "per_100k": 3.05,
+      "first_seconds": 0,
+      "last_seconds": 85800,
+      "span_hours": 23.8333,
+      "peak_headway": 17.5,
+      "off_peak_headway": 44.0,
+      "peak_intervals": 164,
+      "off_peak_intervals": 87,
+      "routes": 10,
+      "audit": {}
+    }
+  },
+  "feeds": [
+    {
+      "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip",
+      "file": "gtfs_subway.zip",
+      "retrieved_at_utc": "2026-12-06T22:20:50+00:00",
+      "last_modified": "Wed, 28 Oct 2026 16:39:52 GMT",
+      "etag": "\"de495fc9e33cb8115581ae63807a25d8\"",
+      "sha256": "acb122715bd90aeacf61f4559722ccf0b7de9c63317200a6dd7480246488f1e6",
+      "catalog_url": "https://www.mta.info/developers",
+      "dataset": "MTA Regular Subway GTFS",
+      "snapshot_folder": "mta",
+      "modes": [
+        "subway"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "MTA New York City Transit",
+        "feed_publisher_url": "https://www.mta.info/",
+        "feed_lang": "EN",
+        "feed_start_date": "20261101",
+        "feed_end_date": "20270515",
+        "feed_version": "20261028-fall-2026-pick-with-long-term-supplements",
+        "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
+      },
+      "active_service_ids": 1,
+      "selected_trips": 8498,
+      "frequency_templates": 0
+    },
+    {
+      "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfslirr.zip",
+      "file": "lirr.zip",
+      "retrieved_at_utc": "2026-12-06T22:54:54+00:00",
+      "last_modified": "Mon, 30 Nov 2026 13:16:42 GMT",
+      "etag": "\"e5adf117454372ebb879334cabc861cd\"",
+      "sha256": "e0945a4485d9f25b06ff40ad74a5d212f766eb5061cdd6988a77091757034bfe",
+      "dataset": "Long Island Rail Road static GTFS",
+      "catalog_url": "https://www.mta.info/developers",
+      "snapshot_folder": "commuter-rail",
+      "modes": [
+        "commuter-rail"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "Long Island Rail Road",
+        "feed_publisher_url": "http://web.mta.info/lirr",
+        "feed_timezone": "America/New York",
+        "feed_lang": "en",
+        "feed_version": "GO203_26"
+      },
+      "active_service_ids": 5,
+      "selected_trips": 943,
+      "frequency_templates": 0
+    },
+    {
+      "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfsmnr.zip",
+      "file": "metro-north.zip",
+      "retrieved_at_utc": "2026-12-06T22:54:54+00:00",
+      "last_modified": "Sat, 05 Dec 2026 23:20:32 GMT",
+      "etag": "\"1c762500469e5d69469516ed71820ab7\"",
+      "sha256": "eb0128cb3d6e51fc330755af91770ba257d19dea2dda581b7f5416802beb93d6",
+      "dataset": "Metro-North Railroad static GTFS",
+      "catalog_url": "https://www.mta.info/developers",
+      "snapshot_folder": "commuter-rail",
+      "modes": [
+        "commuter-rail"
+      ],
+      "feed_info": {},
+      "active_service_ids": 12,
+      "selected_trips": 661,
+      "frequency_templates": 0
+    },
+    {
+      "url": "https://www.njtransit.com/rail_data.zip",
+      "file": "nj-transit.zip",
+      "retrieved_at_utc": "2026-12-06T22:54:55+00:00",
+      "last_modified": "Thu, 03 Dec 2026 19:25:09 GMT",
+      "etag": "\"6b11c215-317771\"",
+      "sha256": "3ed51691474674ebcc9f643607cb48ea3e817f777514d7fb3734fe363bf54928",
+      "dataset": "NJ Transit commuter rail static GTFS",
+      "catalog_url": "https://www.njtransit.com/developer-tools",
+      "snapshot_folder": "commuter-rail",
+      "modes": [
+        "commuter-rail"
+      ],
+      "feed_info": {},
+      "active_service_ids": 11,
+      "selected_trips": 656,
+      "frequency_templates": 0
+    },
+    {
+      "url": "https://www.panynj.gov/content/dam/path/gtfs/PATH_GTFS.zip",
+      "file": "path.zip",
+      "retrieved_at_utc": "2026-12-06T22:54:55+00:00",
+      "last_modified": "Thu, 19 Nov 2026 19:57:51 GMT",
+      "etag": "W/\"40071-660a68adf6dc0-gzip\"",
+      "sha256": "fd608cf41165d92e8d77aefc26d29e26334e9db432dc39969246c28a15339ffa",
+      "dataset": "PATH static GTFS",
+      "catalog_url": "https://www.panynj.gov/path/en/schedules-maps.html",
+      "snapshot_folder": "commuter-rail",
+      "modes": [
+        "commuter-rail"
+      ],
+      "feed_info": {},
+      "active_service_ids": 2,
+      "selected_trips": 954,
+      "frequency_templates": 0
+    },
+    {
+      "file": "nj-light.zip",
+      "url": "https://www.njtransit.com/rail_data.zip",
+      "catalog_url": "https://www.njtransit.com/developer-tools",
+      "route_namespace": "njt",
+      "stop_namespace": "njt",
+      "retrieved_date": "2026-12-17",
+      "sha256": "3ed51691474674ebcc9f643607cb48ea3e817f777514d7fb3734fe363bf54928",
+      "terms": "https://developer.njtransit.com/terms/",
+      "snapshot_folder": "surface",
+      "modes": [
+        "tram"
+      ],
+      "feed_info": {},
+      "active_service_ids": 11,
+      "selected_trips": 994,
+      "frequency_templates": 0
+    },
+    {
+      "file": "nyc-ferry.zip",
+      "url": "https://nycferry.connexionz.net/rtt/public/utility/gtfs.aspx",
+      "catalog_url": "https://www.ferry.nyc/developer-tools/",
+      "route_namespace": "nycferry",
+      "stop_namespace": "nycferry",
+      "retrieved_date": "2026-12-17",
+      "sha256": "6abc2d56b6b389b1ced2c4982e722abdf032b10de4181237da0647f49d3705e5",
+      "snapshot_folder": "surface",
+      "modes": [
+        "ferry"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "Connexionz Ltd",
+        "feed_publisher_url": "https://www.connexionz.com",
+        "feed_lang": "en",
+        "feed_start_date": "20261127",
+        "feed_end_date": "20271231",
+        "feed_version": "20261217"
+      },
+      "active_service_ids": 1,
+      "selected_trips": 259,
+      "frequency_templates": 0
+    },
+    {
+      "file": "staten-ferry.zip",
+      "url": "https://data.cityofnewyork.us/download/b57i-ri22/application%2Fzip",
+      "catalog_url": "https://data.cityofnewyork.us/d/b57i-ri22",
+      "route_namespace": "nycdot-ferry",
+      "stop_namespace": "nycdot-ferry",
+      "retrieved_date": "2026-12-17",
+      "sha256": "f08509a68e210f123705e2f2551b5b1a249eca3acef286598a63fdba56f63436",
+      "route_labels": {
+        "SIF": "SIF"
+      },
+      "snapshot_folder": "surface",
+      "modes": [
+        "ferry"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "New York City Department of Transportation",
+        "feed_publisher_url": "https://www1.nyc.gov/html/dot/html/about/datafeeds.shtml#ferry",
+        "feed_lang": "en",
+        "feed_start_date": "20260101",
+        "feed_end_date": "20280117",
+        "feed_version": "18",
+        "feed_contact_email": "ferryaccessrequest@dot.nyc.gov",
+        "feed_contact_url": ""
+      },
+      "active_service_ids": 1,
+      "selected_trips": 117,
+      "frequency_templates": 0
+    },
+    {
+      "file": "ny-waterway.zip",
+      "url": "https://nywaterway.connexionz.net/rtt/public/resource/gtfs.zip",
+      "catalog_url": "https://www.nywaterway.com/",
+      "route_namespace": "nywaterway",
+      "stop_namespace": "nywaterway",
+      "retrieved_date": "2026-12-17",
+      "sha256": "5e367e381ad64c6c0a4b4a31c7df7e95d33f2a61e2877ec886335cf675f4927a",
+      "snapshot_folder": "surface",
+      "modes": [
+        "ferry"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "Connexionz Ltd",
+        "feed_publisher_url": "https://www.connexionz.com",
+        "feed_lang": "en",
+        "feed_start_date": "20261128",
+        "feed_end_date": "20271231",
+        "feed_version": "20261217"
+      },
+      "active_service_ids": 4,
+      "selected_trips": 25,
+      "frequency_templates": 0
+    },
+    {
+      "file": "seastreak.zip",
+      "url": "https://seastreak.com/api/transit/google_transit.zip",
+      "catalog_url": "https://seastreak.com/ferry-routes-and-schedules/between-new-jersey-and-new-york-city/",
+      "route_namespace": "seastreak",
+      "stop_namespace": "seastreak",
+      "excluded_shape_ids": [
+        "211-168_170_176",
+        "211-176_170_168"
+      ],
+      "shape_exclusion_reason": "These shapes miss a scheduled boarding point by about 7 km. The ordered stops remain available.",
+      "retrieved_date": "2026-12-17",
+      "sha256": "3be1862869430642b7035e3b440a8a1a16387f7894db75429c42a7c7839c8d0e",
+      "snapshot_folder": "surface",
+      "modes": [
+        "ferry"
+      ],
+      "feed_info": {
+        "feed_start_date": "20200920",
+        "feed_end_date": "20261230",
+        "feed_publisher_name": "Seastreak",
+        "feed_publisher_url": "https://seastreak.com",
+        "feed_lang": "EN"
+      },
+      "active_service_ids": 1,
+      "selected_trips": 32,
+      "frequency_templates": 0
+    },
+    {
+      "file": "mta-bx.zip",
+      "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_bx.zip",
+      "catalog_url": "https://www.mta.info/developers",
+      "license": "https://www.mta.info/developers/terms-and-conditions",
+      "retrieved_date": "2026-12-07",
+      "sha256": "9f6091fe3d8e6c66a195edd6d48c4eb8a7fae7e80317e6df2a91f1c9b90def6e",
+      "route_namespace": "mta-nyct",
+      "stop_namespace": "mta",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "MTA New York City Transit",
+        "feed_publisher_url": "https://www.mta.info/",
+        "feed_lang": "en",
+        "feed_start_date": "20261012",
+        "feed_end_date": "20270102",
+        "feed_version": "20261009",
+        "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
+      },
+      "active_service_ids": 4,
+      "selected_trips": 9709,
+      "frequency_templates": 0
+    },
+    {
+      "file": "mta-b.zip",
+      "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_b.zip",
+      "catalog_url": "https://www.mta.info/developers",
+      "license": "https://www.mta.info/developers/terms-and-conditions",
+      "retrieved_date": "2026-12-07",
+      "sha256": "d3d1113cbb4038d89982e97956a3891c748f8611ec7fdc8e22492ed7a9e4ed32",
+      "route_namespace": "mta-nyct",
+      "stop_namespace": "mta",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "MTA New York City Transit",
+        "feed_publisher_url": "https://www.mta.info/",
+        "feed_lang": "en",
+        "feed_start_date": "20261012",
+        "feed_end_date": "20270102",
+        "feed_version": "20261009",
+        "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
+      },
+      "active_service_ids": 7,
+      "selected_trips": 13371,
+      "frequency_templates": 0
+    },
+    {
+      "file": "mta-m.zip",
+      "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_m.zip",
+      "catalog_url": "https://www.mta.info/developers",
+      "license": "https://www.mta.info/developers/terms-and-conditions",
+      "retrieved_date": "2026-12-07",
+      "sha256": "90ec42315b57b218cbdc8096e36b2b850db8d20d23e231585c4bf6d6fd1cc16f",
+      "route_namespace": "mta-nyct",
+      "stop_namespace": "mta",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "MTA New York City Transit",
+        "feed_publisher_url": "https://www.mta.info/",
+        "feed_lang": "en",
+        "feed_start_date": "20261012",
+        "feed_end_date": "20270102",
+        "feed_version": "20261009",
+        "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
+      },
+      "active_service_ids": 5,
+      "selected_trips": 8575,
+      "frequency_templates": 0
+    },
+    {
+      "file": "mta-q.zip",
+      "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_q.zip",
+      "catalog_url": "https://www.mta.info/developers",
+      "license": "https://www.mta.info/developers/terms-and-conditions",
+      "retrieved_date": "2026-12-07",
+      "sha256": "c0e41b1c74bc71714ed7bc79abc0c2fd5e5fdc0ba7291f695658c1b7896b307f",
+      "route_namespace": "mta-nyct",
+      "stop_namespace": "mta",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "MTA New York City Transit",
+        "feed_publisher_url": "https://www.mta.info/",
+        "feed_lang": "en",
+        "feed_start_date": "20261012",
+        "feed_end_date": "20270102",
+        "feed_version": "20261009",
+        "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
+      },
+      "active_service_ids": 5,
+      "selected_trips": 7603,
+      "frequency_templates": 0
+    },
+    {
+      "file": "mta-si.zip",
+      "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_si.zip",
+      "catalog_url": "https://www.mta.info/developers",
+      "license": "https://www.mta.info/developers/terms-and-conditions",
+      "retrieved_date": "2026-12-07",
+      "sha256": "d3cb6e36981f5a496cdd8f11333408a9ff0346e99ec81da5c6e1603b349d10f7",
+      "route_namespace": "mta-nyct",
+      "stop_namespace": "mta",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "MTA New York City Transit",
+        "feed_publisher_url": "https://www.mta.info/",
+        "feed_lang": "en",
+        "feed_start_date": "20261012",
+        "feed_end_date": "20270102",
+        "feed_version": "20261009",
+        "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
+      },
+      "active_service_ids": 3,
+      "selected_trips": 4523,
+      "frequency_templates": 0
+    },
+    {
+      "file": "mta-busco.zip",
+      "url": "https://rrgtfsfeeds.s3.amazonaws.com/gtfs_busco.zip",
+      "catalog_url": "https://www.mta.info/developers",
+      "license": "https://www.mta.info/developers/terms-and-conditions",
+      "retrieved_date": "2026-12-07",
+      "sha256": "79c19bca2eb715c9032713c96e16c28a7c922d5916e5c3bd720d5f42ca4d0b87",
+      "route_namespace": "mta-bus",
+      "stop_namespace": "mta",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "MTA New York City Transit",
+        "feed_publisher_url": "https://www.mta.info/",
+        "feed_lang": "EN",
+        "feed_start_date": "20261012",
+        "feed_end_date": "20270102",
+        "feed_version": "20261012",
+        "feed_contact_url": "https://groups.google.com/forum/#!forum/mtadeveloperresources"
+      },
+      "active_service_ids": 8,
+      "selected_trips": 11378,
+      "frequency_templates": 0
+    },
+    {
+      "file": "nj-transit.zip",
+      "url": "https://www.njtransit.com/bus_data.zip",
+      "catalog_url": "https://developer.njtransit.com/registration/loginsein",
+      "license": "https://developer.njtransit.com/terms/",
+      "retrieved_date": "2026-12-07",
+      "sha256": "8537cef9584e7119c676cc2aa1df204d0bcbf40916fa85e28a9b934817c4600d",
+      "route_namespace": "nj-transit",
+      "stop_namespace": "nj-transit",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus"
+      ],
+      "feed_info": {},
+      "active_service_ids": 8,
+      "selected_trips": 13473,
+      "frequency_templates": 0
+    },
+    {
+      "file": "nice.zip",
+      "url": "https://www.nicebus.com/NICE/media/nicebus-gtfs/NICE_GTFS.zip",
+      "catalog_url": "https://www.nicebus.com/Passenger-Information/App-showcase",
+      "license": "https://www.nicebus.com/NiceBus/media/NiceBus-Images/131030_Legal-Agreements.pdf",
+      "retrieved_date": "2026-12-07",
+      "sha256": "80c30037bc23871839eabed38edf2d8e19d0b3db43b3d94211a35c2e100fc506",
+      "route_namespace": "nice",
+      "stop_namespace": "nice",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "Nassau Inter-County Express",
+        "feed_publisher_url": "https://www.nicebus.com/",
+        "feed_lang": "en",
+        "feed_start_date": "20261116",
+        "feed_end_date": "20270109",
+        "feed_version": "",
+        "feed_contact_email": "",
+        "feed_contact_url": ""
+      },
+      "active_service_ids": 1,
+      "selected_trips": 2390,
+      "frequency_templates": 0
+    },
+    {
+      "file": "bee-line.zip",
+      "url": "https://s3.amazonaws.com/datatools-511ny/public/Westchester_County_Bee-Line_System.zip",
+      "catalog_url": "https://transportation.westchestergov.com/bee-line",
+      "license": "https://data.ny.gov/download/77gx-ii52/application/pdf",
+      "retrieved_date": "2026-12-07",
+      "sha256": "9b8141e45ef03fb5353a15eec5ab3e562b1cfeeba4241619852a6d9e1f448c0b",
+      "route_namespace": "bee-line",
+      "stop_namespace": "bee-line",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus"
+      ],
+      "feed_info": {},
+      "active_service_ids": 1,
+      "selected_trips": 1930,
+      "frequency_templates": 0
+    },
+    {
+      "file": "suffolk.zip",
+      "url": "https://tracksctbus.org/gtfs",
+      "catalog_url": "https://www.suffolkcountyny.gov/Departments/Public-Works/Transportation/Transit",
+      "license": "Publisher download; source terms apply",
+      "retrieved_date": "2026-12-07",
+      "sha256": "17630e8c4163774ea88afb28cd067e51624fc5eaaba59f6d846687344b7ac927",
+      "route_namespace": "suffolk",
+      "stop_namespace": "suffolk",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "GMV Syncromatics",
+        "feed_publisher_url": "https://gmvsyncromatics.com",
+        "feed_lang": "en-US",
+        "default_lang": "en-US",
+        "feed_start_date": "20261030",
+        "feed_end_date": "",
+        "feed_version": "262-10/31/2026,265-11/19/2026,272-12/3/2026",
+        "feed_contact_email": "support@gmvsync.com",
+        "feed_contact_url": "https://gmvsyncromatics.com/contact"
+      },
+      "active_service_ids": 3,
+      "selected_trips": 745,
+      "frequency_templates": 0
+    },
+    {
+      "file": "hudson-rail-link.zip",
+      "url": "https://s3.amazonaws.com/datatools-511ny/public/Hudson_Rail_Link.zip",
+      "catalog_url": "https://www.mta.info/agency/metro-north-railroad/connecting-services",
+      "license": "https://data.ny.gov/download/77gx-ii52/application/pdf",
+      "retrieved_date": "2026-12-07",
+      "sha256": "50b21d3bbf3a1cfa69a05d29f3190c3f8480855b0ff1a611cc7e0e1dfd3f06a3",
+      "route_namespace": "hudson-rail-link",
+      "stop_namespace": "hudson-rail-link",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "Metro-North Railroad",
+        "feed_id": "",
+        "feed_publisher_url": "https://new.mta.info/agency/metro-north-railroad/connecting-services",
+        "feed_lang": "en",
+        "feed_start_date": "",
+        "feed_end_date": "",
+        "feed_version": "",
+        "default_lang": "",
+        "feed_contact_email": "",
+        "feed_contact_url": ""
+      },
+      "active_service_ids": 2,
+      "selected_trips": 86,
+      "frequency_templates": 0
+    }
+  ]
+}

@@ -37,11 +37,61 @@ Run the comparison controller tests with:
 node --test tests/comparison.test.js
 ```
 
+## Analysis workspace
+
+Choose **Analysis** beside **Single City** and **Compare** to compare New York City, Paris and Chennai simultaneously. The transit mode filters apply to all three chart views, with Metro, commuter rail, bus, tram / light rail and ferry in a fixed order.
+
+- **Modal composition** shows aligned 100% horizontal bars for mapped route length and station / boarding-point shares. Each percentage uses the available values for the selected modes in that city. Open **Shares and values** for an accessible table with the measured values and percentages.
+- **Absolute metrics** compares mapped routes and lines, stations and boarding points, mapped distance, and boundary gateways. **Normalized metrics** uses the full GHSL population or area to show how distance and boarding provision vary with city size. **Shared scale** uses one zero-based axis across all cities and visible modes. **Scale by mode** keeps each city comparison on a common axis within its mode, so smaller networks remain readable.
+- A **zero** is a known value. **Unavailable** means the source did not supply a usable value. Stripes and a **Partial** label identify reported values that cover an incomplete network. **Data coverage and snapshot dates** records the available sources and limitations.
+
+Rail station counts use physical station IDs. Bus, tram and ferry boarding counts use the published stop IDs, which can represent opposite directions or separate operators at a shared facility. The charts use the existing snapshots, whose dates differ by mode. Length describes mapped service geometry. Mode totals can include shared right-of-way or interchanges in more than one mode. The compact analysis tray in Compare remains available for map-linked inspection.
+
+## Scheduled service frequency
+
+Open **Analysis → Scheduled frequency** to compare timed trips, trips per 100,000 residents, median peak and off-peak headways, and daily service span. The route table lists the same fixed route and mode classifications used on the maps. Search the route name or operator for route-level metrics. Results describe published schedules and do not measure on-time performance, actual operations or rider wait times.
+
+All snapshots are evaluated for **Wednesday, December 16, 2026**, a shared midweek service date within their GTFS calendars. Time bands are local to each agency’s service day. Peak covers **07:00–10:00 and 16:00–19:00**. Off-peak covers **10:00–16:00**. GTFS calendar additions and removals override the regular weekday calendar. A departure after midnight encoded as 24:00 or later belongs to that service day and appears with a `+1d` offset. Trips tied to the prior calendar day remain with that prior service day.
+
+- **Departures.** Count each published trip once if there is a timed, regularly boardable stop inside GHSL with a later alighting call. Count directions separately. Trips that pass through or only terminate inside the boundary without boarding there contribute zero. The route catalog determines which services belong to the published network. Routes that only operate on another day do not enter that Wednesday's route table.
+- **Headways.** Use the busiest in-boundary boarding stop for each route and direction. Compare ordered departures at that same stop, with both times inside each contiguous period. Route medians pool intervals across their directions. Mode medians pool those same intervals across routes and directions, so routes with more intervals contribute more observations. Headways describe representative boarding points. Short-turns and branches may differ elsewhere.
+- **Span.** Take the earliest and latest eligible boarding times across the selected route or mode. A span can exceed 24 hours when early-morning scheduled service and after-midnight extensions coexist on the same service day. The interval can include gaps in service.
+- **GTFS frequencies.** Exact frequency entries expand from the start time up to the exclusive end, with the stop-time offsets of their template. A headway-only window contributes nominal headway intervals and span bounds, without inferred departure times or trip counts. Its timed departure count is unavailable if there are no exact departures. The Chennai Metro archive includes Sunday-only headway templates. None is active on the reference Wednesday.
+- **Normalization.** Divide covered timed trips by the same unrounded GHSL population as the infrastructure analysis, then multiply by 100,000.
+
+| City | Mode | Timed departures | Per 100k | Peak / off-peak median (min) | Span (h) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| New York | Metro | 8,498 | 59.86 | 6 / 7.5 | 28.02 |
+| New York | Commuter rail | 2,995 | 21.10 | 8 / 20.5 | 26.43 |
+| New York | Bus, partial | 73,416 | 517.10 | 10 / 12 | 30.13 |
+| New York | Tram / light rail | 994 | 7.00 | 4 / 10 | 22.37 |
+| New York | Ferry, partial | 433 | 3.05 | 17.5 / 44 | 23.83 |
+| Paris | Metro | 11,860 | 127.14 | 2 / 3.33 | 19.89 |
+| Paris | Commuter rail | 4,744 | 50.86 | 3 / 6 | 25.04 |
+| Paris | Bus | 92,051 | 986.78 | 10 / 13 | 31.15 |
+| Paris | Tram / light rail | 5,312 | 56.94 | 4.57 / 6 | 25.75 |
+| Paris | Ferry | Unavailable | — | — | — |
+| Chennai | Metro, partial | 893 | 7.79 | 6.5 / 7 | 19.15 |
+| Chennai | Commuter rail, partial | 573 | 5.00 | 6 / 7 | 23.27 |
+| Chennai | Bus, partial | 52,450 | 457.42 | 10 / 10 | 25.97 |
+| Chennai | Tram / light rail | 0 | 0 | — | — |
+| Chennai | Ferry | 0 | 0 | — | — |
+
+New York uses the existing MTA, regional bus, NJ Transit, PATH and ferry archives. The bus snapshot omits some small carriers. The ferry snapshot omits the Trust for Governors Island and Liberty Landing. The pinned NY Waterway feed carries timed trips on only three mapped routes on December 16. Paris uses one pinned regional IDFM feed for metro, RER and Transilien, bus and tram. Batobus’s pinned route source provides only approximate intervals without a complete dated timetable, so its frequency metrics are unavailable.
+
+Chennai uses the pinned India Metro and Chennai One GTFS conversions for Metro, MRTS, suburban rail and MTC buses. Their calendars and trip records are community-maintained and cannot establish every operator working on the selected date. The MTC archive uses a single recurring service calendar. Distinct trip IDs with identical stop times remain distinct published records, so the bus total remains qualified. Chennai has no operating tram or ferry in this project’s scope. [GTFS service-day and frequency rules](https://gtfs.org/documentation/schedule/reference/) · [Reclaim Chennai timetable provenance](https://github.com/reclaimchennai/ChennaiGTFS/blob/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/README.md) · [India Metro methodology](https://github.com/reclaimchennai/India_GTFS/tree/df2f27cbdbf68344bf1379c55a6de05aafd56feb) · [Batobus operator source](https://www.batobus.com/en/route)
+
+```sh
+uv run --locked python data/extract_frequency.py new-york paris chennai
+```
+
+The extractor verifies the existing archive hashes, reads the pinned cache when available and checks any downloaded archive against its hash. For an offline rebuild, use `--snapshot /path/to/archives` with the file names and source-group folders recorded in each output’s `feeds` array. Use `--output /path/to/exports` to keep reruns alongside the published files. [New York frequency record](public/data/new-york/frequency.json) · [Paris frequency record](public/data/paris/frequency.json) · [Chennai frequency record](public/data/chennai/frequency.json)
+
 ## Rail analysis
 
 In **Compare**, open **Transit analysis** below the maps. Drag the horizontal grip or focus it and press the up and down arrow keys to resize the tray. **Overview** compares absolute totals, **Normalized metrics** compares concentrations and per-resident measures, and **Modal composition** compares the two rail modes. The normalized percentage difference is `(right − left) / left`. A zero left value has no percentage difference.
 
-Hover or focus a composition segment to emphasize that mode on its city's map. Activate the segment to isolate the mode across both maps. **Clear mode isolation** restores the shared layer choices. The shared **Subway** and **Commuter rail** controls update all analytical tabs. Whole-city rail totals use both modes. A mode filter uses its citywide totals and the same whole-city denominators. Camera position, zoom, local route selection and other map layers do not affect the figures.
+Hover or focus a horizontal composition segment to emphasize that mode on its city's map. Activate the segment to isolate the mode across both maps. **Clear mode isolation** restores the shared layer choices. The shared **Subway** and **Commuter rail** controls update all analytical tabs. Whole-city rail totals use both modes. A mode filter uses its citywide totals and the same whole-city denominators. Camera position, zoom, local route selection and other map layers do not affect the figures.
 
 ### Reproduce the rail metrics
 
@@ -349,4 +399,4 @@ The official GHS-UCDB R2024A v1.2 Central and Southern Asia archive identifies C
 - **Metro.** The December 7 India Metro feed provides OpenStreetMap-derived geometry for Blue, Green and the operating Yellow Line. The Yellow service calls at 11 stops between Poonamallee Bypass and Vadapalani. Open lines can pass future station sites without counting those sites as boarding stops. [CMRL current snapshot timetable](https://chennaimetrorail.org/wp-content/uploads/2026/11/First-and-last-train-timings_terminal_w.e.f.-24.11.2026.pdf) · [India Metro feed](https://github.com/reclaimchennai/India_GTFS)
 - **Suburban rail.** The pinned Reclaim Chennai feed provides track-matched geometry for the North, West and South corridors. Train-number families assign individual services to corridors while preserving their patterns, including cross-corridor runs. The standalone Arakkonam–Chengalpattu services in the 44 series stay outside the GHSL boundary. The snapshot does not establish coverage of every subsequent schedule change or working. [Suburban timetable](https://sr.indianrailways.gov.in/offerings/schemes-and-services/preview/757) · [Reclaim Chennai feed methodology](https://github.com/reclaimchennai/ChennaiGTFS/blob/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/README.md)
 - **MRTS.** The separately validated India Metro patterns replace the overlapping 41-series suburban feed entries. They include the Chennai Beach–St. Thomas Mount extension through Puzhuthivakkam and count 20 stations. Southern Railway station codes deduplicate shared facilities between MRTS and the suburban lines. Metro and railway station IDs stay separate at interchanges. [Southern Railway MRTS extension notice](https://sr.indianrailways.gov.in/sr-view/HQ/Head%20Quarter/1773409244655-No.PUB-MAS-2026-03-11.pdf)
-- **Geometry checks.** The extractor checks that boarding stations project in order to the rail lines using UTM zone 44N. Suburban source sites were at most 115.96 m from the line in the checked patterns. Mapped route kilometres include distinct nearby alignments where the snapshot geometry cannot resolve shared tracks. The eight boundary gateways count mapped crossings, so parallel alignments more than a metre apart can produce separate gateways. The app compares scheduled coverage and does not display departure times. [Metro metadata](public/data/chennai/subway/metadata.json) · [Suburban and MRTS metadata](public/data/chennai/commuter-rail/metadata.json)
+- **Geometry checks.** The extractor checks that boarding stations project in order to the rail lines using UTM zone 44N. Suburban source sites were at most 115.96 m from the line in the checked patterns. Mapped route kilometres include distinct nearby alignments where the snapshot geometry cannot resolve shared tracks. The eight boundary gateways count mapped crossings, so parallel alignments more than a metre apart can produce separate gateways. The frequency workspace uses those pinned feeds to calculate scheduled service aggregates. [Metro metadata](public/data/chennai/subway/metadata.json) · [Suburban and MRTS metadata](public/data/chennai/commuter-rail/metadata.json)

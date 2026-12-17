@@ -1,10 +1,12 @@
 <script>
   import { tick } from 'svelte';
+  import AnalysisWorkspace from './AnalysisWorkspace.svelte';
   import CityMap from './CityMap.svelte';
   import CompareView from './CompareView.svelte';
   import { cities } from './city.js';
 
-  let comparing = $state(false);
+  /** @type {'single' | 'compare' | 'analysis'} */
+  let view = $state('single');
   let activeCity = $state(cities[0]);
   /** @type {HTMLSelectElement | undefined} */
   let selector;
@@ -12,13 +14,15 @@
   let singleButton;
   /** @type {HTMLButtonElement | undefined} */
   let compareButton;
+  /** @type {HTMLButtonElement | undefined} */
+  let analysisButton;
 
-  /** @param {boolean} next */
+  /** @param {'single' | 'compare' | 'analysis'} next */
   async function switchView(next) {
-    if (comparing === next) return;
-    comparing = next;
+    if (view === next) return;
+    view = next;
     await tick();
-    (next ? compareButton : singleButton)?.focus();
+    (next === 'analysis' ? analysisButton : next === 'compare' ? compareButton : singleButton)?.focus();
   }
 
   /** @param {Event & { currentTarget: HTMLSelectElement }} event */
@@ -32,7 +36,7 @@
 </script>
 
 <svelte:head>
-  <title>Interchange | {comparing ? 'Compare' : activeCity.name}</title>
+  <title>Interchange | {view === 'single' ? activeCity.name : view === 'analysis' ? 'Analysis' : 'Compare'}</title>
 </svelte:head>
 
 {#snippet citySelector()}
@@ -48,12 +52,15 @@
 
 {#snippet viewControls()}
   <div class="view-controls" role="group" aria-label="View mode">
-    <button type="button" aria-pressed={!comparing} bind:this={singleButton} onclick={() => switchView(false)}>Single City</button>
-    <button type="button" aria-pressed={comparing} bind:this={compareButton} onclick={() => switchView(true)}>Compare</button>
+    <button type="button" aria-pressed={view === 'single'} bind:this={singleButton} onclick={() => switchView('single')}>Single City</button>
+    <button type="button" aria-pressed={view === 'compare'} bind:this={compareButton} onclick={() => switchView('compare')}>Compare</button>
+    <button type="button" aria-pressed={view === 'analysis'} bind:this={analysisButton} onclick={() => switchView('analysis')}>Analysis</button>
   </div>
 {/snippet}
 
-{#if comparing}
+{#if view === 'analysis'}
+  <AnalysisWorkspace {viewControls} />
+{:else if view === 'compare'}
   <CompareView {viewControls} />
 {:else}
   <main class="single-workspace">

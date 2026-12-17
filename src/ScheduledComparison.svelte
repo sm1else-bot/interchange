@@ -1,20 +1,9 @@
 <script>
   import MetricComparison from './MetricComparison.svelte';
-  import { coverageLabel, metricValue, scheduledStyle } from './scheduled-modes.js';
+  import { coverageLabel, metricValue, scheduledStyle, loadScheduledAnalysis } from './scheduled-modes.js';
 
-  /**
-   * @typedef {object} Metrics
-   * @property {number} routes
-   * @property {number} boarding_points
-   * @property {number} mapped_km
-   * @property {number} gateways
-   * @property {number} boarding_points_per_100_km2
-   * @property {number} boarding_points_per_100k
-   * @property {number} mapped_km_per_100_km2
-   * @property {number} mapped_km_per_100k
-   * @typedef {{city_id: string, name: string, service_week: [string, string], metrics: Metrics | null, coverage?: import('./scheduled-modes.js').Coverage,
-   * scheduled_routes_with_in_boundary_stops_but_no_mapped_geometry: {id: string}[]}} Snapshot
-   */
+  /** @typedef {import('./scheduled-modes.js').Metrics} Metrics */
+  /** @typedef {import('./scheduled-modes.js').Snapshot} Snapshot */
 
   /** @type {{leftId: string, rightId: string, mode: import('./scheduled-modes.js').ScheduledMode, initialNormalized?: boolean}} */
   let { leftId, rightId, mode, initialNormalized = false } = $props();
@@ -40,20 +29,11 @@
     { key: 'mapped_km_per_100k', label: 'Route length by population', unit: 'km / 100,000 residents' },
   ];
 
-  /** @param {string} city @param {import('./scheduled-modes.js').ScheduledMode} mode @param {AbortSignal} signal @returns {Promise<Snapshot>} */
-  async function load(city, mode, signal) {
-    const response = await fetch(`${import.meta.env.BASE_URL}data/${city}/${mode}/analysis.json`, { signal });
-    if (!response.ok) throw new Error('Could not load the network metrics.');
-    const data = await response.json();
-    if (data.city_id !== city || (!data.metrics && data.coverage?.status !== 'unavailable')) throw new Error('Network metrics do not match this city.');
-    return data;
-  }
-
   $effect(() => {
     const controller = new AbortController();
     pair = undefined;
     error = false;
-    Promise.all([load(leftId, mode, controller.signal), load(rightId, mode, controller.signal)])
+    Promise.all([loadScheduledAnalysis(leftId, mode, controller.signal), loadScheduledAnalysis(rightId, mode, controller.signal)])
       .then((data) => {
         if (controller.signal.aborted) return;
         if (data[0].service_week.join() !== data[1].service_week.join()) throw new Error('Network snapshots have different service weeks.');

@@ -1,0 +1,109 @@
+{
+  "city_id": "paris",
+  "name": "Paris",
+  "boundary_id": 2878,
+  "boundary_sha256": "4e29f3efe2e1172fe604f079f8ca0b087379214bc4e6141a7727d6f359c4c110",
+  "service_date": "2026-12-16",
+  "timezone": "Europe/Paris",
+  "population": 9328384.716,
+  "modes": {
+    "subway": {
+      "status": "available",
+      "note": "",
+      "departures": 11860,
+      "per_100k": 127.139,
+      "first_seconds": 19319,
+      "last_seconds": 90912,
+      "span_hours": 19.8869,
+      "peak_headway": 2.0,
+      "off_peak_headway": 3.333,
+      "peak_intervals": 5049,
+      "off_peak_intervals": 3413,
+      "routes": 16,
+      "audit": {}
+    },
+    "commuter-rail": {
+      "status": "available",
+      "note": "",
+      "departures": 4744,
+      "per_100k": 50.856,
+      "first_seconds": 60,
+      "last_seconds": 90220,
+      "span_hours": 25.0444,
+      "peak_headway": 3.0,
+      "off_peak_headway": 6.0,
+      "peak_intervals": 1834,
+      "off_peak_intervals": 1176,
+      "routes": 14,
+      "audit": {}
+    },
+    "bus": {
+      "status": "available",
+      "note": "",
+      "departures": 92051,
+      "per_100k": 986.784,
+      "first_seconds": 0,
+      "last_seconds": 112140,
+      "span_hours": 31.15,
+      "peak_headway": 10.0,
+      "off_peak_headway": 13.0,
+      "peak_intervals": 34678,
+      "off_peak_intervals": 25248,
+      "routes": 1002,
+      "audit": {}
+    },
+    "tram": {
+      "status": "available",
+      "note": "",
+      "departures": 5312,
+      "per_100k": 56.944,
+      "first_seconds": 0,
+      "last_seconds": 92700,
+      "span_hours": 25.75,
+      "peak_headway": 4.567,
+      "off_peak_headway": 6.0,
+      "peak_intervals": 1964,
+      "off_peak_intervals": 1447,
+      "routes": 14,
+      "audit": {}
+    },
+    "ferry": {
+      "status": "unavailable",
+      "note": "Batobus publishes a route map and approximate intervals. The pinned source has no complete dated timetable or exact GTFS departures.",
+      "departures": null,
+      "per_100k": null,
+      "first_seconds": null,
+      "last_seconds": null,
+      "span_hours": null,
+      "peak_headway": null,
+      "off_peak_headway": null,
+      "peak_intervals": 0,
+      "off_peak_intervals": 0,
+      "routes": 0,
+      "audit": {}
+    }
+  },
+  "feeds": [
+    {
+      "file": "idfm.zip",
+      "url": "https://eu.ftp.opendatasoft.com/stif/GTFS/IDFM-gtfs.zip",
+      "catalog_url": "https://transport.data.gouv.fr/datasets/reseau-urbain-et-interurbain-dile-de-france-mobilites",
+      "license": "Licence Mobilité",
+      "retrieved_date": "2026-12-06",
+      "sha256": "83a4778ca8e1d7ab92e47ee87cb056fecd33b2e1701f8c4a630b13291a3ed17c",
+      "route_namespace": "idfm",
+      "stop_namespace": "idfm",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus",
+        "commuter-rail",
+        "subway",
+        "tram"
+      ],
+      "feed_info": {},
+      "active_service_ids": 403,
+      "selected_trips": 115209,
+      "frequency_templates": 0
+    }
+  ]
+}

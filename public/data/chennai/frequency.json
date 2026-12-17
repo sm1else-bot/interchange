@@ -1,0 +1,168 @@
+{
+  "city_id": "chennai",
+  "name": "Chennai",
+  "boundary_id": 10300,
+  "boundary_sha256": "e4af6840aa7fc4cd3f890866e3f452b058befeb89add7348bda7e4ec97fa43f5",
+  "service_date": "2026-12-16",
+  "timezone": "Asia/Kolkata",
+  "population": 11466400.34,
+  "modes": {
+    "subway": {
+      "status": "partial",
+      "note": "Community conversion of public operator and Chennai One timetables. The suburban calendar is aggregated.",
+      "departures": 893,
+      "per_100k": 7.788,
+      "first_seconds": 17460,
+      "last_seconds": 86400,
+      "span_hours": 19.15,
+      "peak_headway": 6.5,
+      "off_peak_headway": 7.0,
+      "peak_intervals": 310,
+      "off_peak_intervals": 286,
+      "routes": 3,
+      "audit": {}
+    },
+    "commuter-rail": {
+      "status": "partial",
+      "note": "Community conversion of public operator and Chennai One timetables. The suburban calendar is aggregated.",
+      "departures": 573,
+      "per_100k": 4.997,
+      "first_seconds": 900,
+      "last_seconds": 84660,
+      "span_hours": 23.2667,
+      "peak_headway": 6.0,
+      "off_peak_headway": 7.0,
+      "peak_intervals": 197,
+      "off_peak_intervals": 154,
+      "routes": 4,
+      "audit": {}
+    },
+    "bus": {
+      "status": "partial",
+      "note": "Chennai One timetable records in a community feed with one recurring calendar and no date exceptions. Identical timestamps under distinct trip IDs are retained.",
+      "departures": 52450,
+      "per_100k": 457.423,
+      "first_seconds": 15,
+      "last_seconds": 93510,
+      "span_hours": 25.9708,
+      "peak_headway": 10.0,
+      "off_peak_headway": 10.0,
+      "peak_intervals": 14552,
+      "off_peak_intervals": 16529,
+      "routes": 1117,
+      "audit": {}
+    },
+    "tram": {
+      "status": "no-service",
+      "note": "No regular operating service in this mode was identified in the infrastructure source review.",
+      "departures": 0,
+      "per_100k": 0.0,
+      "first_seconds": null,
+      "last_seconds": null,
+      "span_hours": null,
+      "peak_headway": null,
+      "off_peak_headway": null,
+      "peak_intervals": 0,
+      "off_peak_intervals": 0,
+      "routes": 0,
+      "audit": {}
+    },
+    "ferry": {
+      "status": "no-service",
+      "note": "No regular operating service in this mode was identified in the infrastructure source review.",
+      "departures": 0,
+      "per_100k": 0.0,
+      "first_seconds": null,
+      "last_seconds": null,
+      "span_hours": null,
+      "peak_headway": null,
+      "off_peak_headway": null,
+      "peak_intervals": 0,
+      "off_peak_intervals": 0,
+      "routes": 0,
+      "audit": {}
+    }
+  },
+  "feeds": [
+    {
+      "publisher": "Reclaim Chennai / India Metro",
+      "file": "metro-india-metro.zip",
+      "revision": "df2f27cbdbf68344bf1379c55a6de05aafd56feb",
+      "url": "https://raw.githubusercontent.com/reclaimchennai/India_GTFS/df2f27cbdbf68344bf1379c55a6de05aafd56feb/tamil-nadu/chennai/metro-india-metro.zip",
+      "catalog_url": "https://github.com/reclaimchennai/India_GTFS",
+      "sha256": "ff6be66e4d16eb45b0f4b4087542702907f7632cf084f2d8b03525c94137835d",
+      "license": "ODbL-1.0",
+      "geometry_source": "OpenStreetMap rail geometry via India Metro",
+      "retrieved_date": "2026-12-07",
+      "snapshot_folder": "chennai",
+      "modes": [
+        "commuter-rail",
+        "subway"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "India Metro (reclaim.city)",
+        "feed_publisher_url": "https://metro.reclaim.city/",
+        "feed_lang": "en",
+        "feed_start_date": "20261207",
+        "feed_end_date": "20271207",
+        "feed_version": "2026-12-07-5276f57",
+        "feed_contact_url": "https://github.com/reclaimchennai/India_GTFS/issues"
+      },
+      "active_service_ids": 3,
+      "selected_trips": 991,
+      "frequency_templates": 0
+    },
+    {
+      "publisher": "Reclaim Chennai",
+      "file": "chennai-one-suburban-gtfs.zip",
+      "revision": "bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874",
+      "url": "https://raw.githubusercontent.com/reclaimchennai/ChennaiGTFS/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/data/chennai-one-suburban-gtfs.zip",
+      "catalog_url": "https://github.com/reclaimchennai/ChennaiGTFS/blob/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/README.md",
+      "sha256": "99d072ecb83dab4695f2b910f1c0e8bc3625e6d9da1a06942f9fad33cf3a6bc0",
+      "license": "ODbL-1.0",
+      "geometry_source": "OpenStreetMap rail geometry matched to Chennai One suburban service patterns",
+      "retrieved_date": "2026-12-07",
+      "snapshot_folder": "chennai",
+      "modes": [
+        "commuter-rail"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "Reclaim Chennai",
+        "feed_publisher_url": "https://maps.reclaimchennai.city",
+        "feed_lang": "en",
+        "feed_start_date": "20260101",
+        "feed_end_date": "20271231",
+        "feed_version": "chennai-one-2026-10-17+cumta"
+      },
+      "active_service_ids": 3,
+      "selected_trips": 476,
+      "frequency_templates": 0
+    },
+    {
+      "file": "chennai-mtc-upstream.zip",
+      "url": "https://raw.githubusercontent.com/reclaimchennai/ChennaiGTFS/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/data/chennai-one-mtc-gtfs.zip",
+      "catalog_url": "https://github.com/reclaimchennai/ChennaiGTFS/blob/bd8fc2bf8bff4d58ba1ebc13e93939c8d1b59874/README.md",
+      "license": "ODbL-1.0",
+      "retrieved_date": "2026-12-07",
+      "sha256": "81cd55b015a583dbce02686fa2493b3562b38a4a7317c3d693d87a6dd6ba4810",
+      "route_namespace": "mtc",
+      "stop_namespace": "mtc",
+      "geometry_source": "OpenStreetMap road geometry matched by Reclaim Chennai to Chennai One MTC service patterns",
+      "snapshot_folder": "bus",
+      "modes": [
+        "bus"
+      ],
+      "feed_info": {
+        "feed_publisher_name": "Reclaim Chennai",
+        "feed_publisher_url": "https://maps.reclaimchennai.city",
+        "feed_lang": "en",
+        "feed_start_date": "20260101",
+        "feed_end_date": "20271231",
+        "feed_version": "chennai-one-2026-10-17+mtcbusits-2026-11-22"
+      },
+      "active_service_ids": 1,
+      "selected_trips": 52594,
+      "frequency_templates": 0
+    }
+  ]
+}
