@@ -47,6 +47,49 @@ Choose **Analysis** beside **Single City** and **Compare** to compare New York C
 
 Rail station counts use physical station IDs. Bus, tram and ferry boarding counts use the published stop IDs, which can represent opposite directions or separate operators at a shared facility. The charts use the existing snapshots, whose dates differ by mode. Length describes mapped service geometry. Mode totals can include shared right-of-way or interchanges in more than one mode. The compact analysis tray in Compare remains available for map-linked inspection.
 
+## Population proximity to transit
+
+Choose **Analysis → Population proximity** to compare estimated residents, percentage of residents or percentage of urban-centre land within **400 m, 800 m or 1,000 m**. The combined row follows the mode filters and counts shared catchments once. Partial coverage is labeled and striped. Confirmed non-operation reports zero. Unavailable sources have no numeric value.
+
+In **Single City** or **Compare**, turn on **Population overlay** to see 2025 population distribution in amber and all mapped transit catchments in cyan. Brighter amber shows more estimated residents per source cell. The straight-line catchment distance is shared between the Compare panes. The overlay uses all published boarding locations independently of which route layers are visible.
+
+### Source and spatial method
+
+- **Population.** European Commission JRC GHS-POP R2023A v1.0, 2025 modeled residents on the native 100 m World Mollweide grid (ESRI:54009). The existing GHS-UCDB R2024A v1.2 urban boundaries define the denominator. The clipped raster totals round to 14,197,659 residents in New York, 9,328,385 in Paris, and 11,466,400 in Chennai. [JRC GHS-POP release](https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php)
+- **Land.** JRC GHS-LAND R2022A v1.0 uses 2018 100 m land fractions on the same grid. Weighting by reported land within each cell excludes modeled water, including water inside the urban polygons. The land denominators are 2,778.21 km² in New York, 1,398.94 km² in Paris, and 974.46 km² in Chennai. [JRC GHS-LAND release](https://registry.opendata.aws/ghs-land/)
+- **Boarding locations.** Rail uses published physical station coordinates, with shared station identities deduplicated. Bus, tram and ferry use published boarding points. Co-located points are collapsed and geographically distinct stops remain. Gateways and display-only interchange markers are excluded. Boarding locations must lie within the GHSL urban boundary, so stops outside it are absent even if their circles could reach residents inside it.
+- **Distance and overlap.** Circles use local WGS84 UTM zones 18N, 31N and 44N for New York, Paris and Chennai. The extractor projects the catchments to the equal-area source grid, clips them with 20 m samples, and allocates population and land uniformly within each native 100 m cell. Each sample records the set of modes covering it. The combined total counts each matching sample once. A 10 m rerun changed population and land shares by at most 0.012 and 0.004 percentage points, respectively, across all cities, distances and mode selections.
+- **Interpretation.** These straight-line estimates ignore street routing, station entrances, physical barriers and service levels. They do not measure walking time, service quality or accessibility for people with disabilities. Coverage reflects the published station and stop snapshots and does not require a departure at a particular time. New York bus and ferry coverage is partial. Chennai uses community-mapped bus and rail, with no operating public ferry or tram identified in scope. Batobus boarding points can contribute to proximity even though its dated timetable is unavailable.
+
+| City | Distance | Estimated residents | Population | Land area |
+| --- | ---: | ---: | ---: | ---: |
+| New York, partial | 400 m | 12,519,779 | 88.18% | 64.04% |
+| New York, partial | 800 m | 13,662,081 | 96.23% | 85.81% |
+| New York, partial | 1,000 m | 13,874,013 | 97.72% | 90.77% |
+| Paris | 400 m | 9,186,366 | 98.48% | 87.40% |
+| Paris | 800 m | 9,323,157 | 99.94% | 98.47% |
+| Paris | 1,000 m | 9,326,725 | 99.98% | 99.56% |
+| Chennai, partial | 400 m | 8,862,382 | 77.29% | 55.23% |
+| Chennai, partial | 800 m | 11,043,575 | 96.31% | 86.50% |
+| Chennai, partial | 1,000 m | 11,265,950 | 98.25% | 92.77% |
+
+The table above combines all mapped modes. The table below shows the percentage of residents within 800 m by mode. Shares overlap between modes.
+
+| City | Metro | Commuter rail | Bus | Tram / light rail | Ferry |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| New York | 42.95% | 15.44% | 95.80% † | 2.55% | 3.00% † |
+| Paris | 39.89% | 38.15% | 99.94% | 27.72% | 1.95% |
+| Chennai | 19.38% † | 21.03% † | 96.15% † | 0% | 0% |
+
+† Partial coverage.
+
+```sh
+uv sync --locked
+uv run --locked python data/extract_accessibility.py new-york paris chennai
+```
+
+The [raster manifest](data/cities/accessibility-sources.json) pins the official ZIPs and SHA-256 hashes for tiles R5_C12, R4_C19 and R8_C26. Downloads are cached in `data/.cache/accessibility/`. For offline work, `--snapshot` accepts a directory with all six pinned files. `--output` writes exports elsewhere, and `--sample-m 10` reruns the sensitivity check. Generated JSON records the denominators, disjoint mode masks and input provenance. Map PNGs show all mapped modes. [New York results](public/data/new-york/accessibility/analysis.json) · [Paris results](public/data/paris/accessibility/analysis.json) · [Chennai results](public/data/chennai/accessibility/analysis.json)
+
 ## Scheduled service frequency
 
 Open **Analysis → Scheduled frequency** to compare timed trips, trips per 100,000 residents, median peak and off-peak headways, and daily service span. The route table lists the same fixed route and mode classifications used on the maps. Search the route name or operator for route-level metrics. Results describe published schedules and do not measure on-time performance, actual operations or rider wait times.

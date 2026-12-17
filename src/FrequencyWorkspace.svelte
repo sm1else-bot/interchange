@@ -55,8 +55,9 @@
     return () => controller.abort();
   });
 
-  /** @param {string} city @param {AnalysisMode} mode */
+  /** @param {string} city @param {AnalysisMode | 'combined'} mode */
   function describe(city, mode) {
+    if (mode === 'combined') return undefined;
     const row = snapshots?.[cities.findIndex(({ id }) => id === city)]?.modes[mode];
     if (field.id === 'span_hours' && row?.first_seconds != null && row.last_seconds != null) {
       return `${serviceTime(row.first_seconds)} to ${serviceTime(row.last_seconds)}`;

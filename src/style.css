@@ -971,3 +971,32 @@ a:focus-visible,
 .frequency-route-table small { display: block; font-weight: normal; }
 .frequency-pagination { display: flex; align-items: center; gap: 9px; margin-block: 8px; }
 .frequency-pagination button:disabled { opacity: 0.55; cursor: default; }
+
+.access-distance-select {
+  min-height: 23px;
+  border: 1px solid #8996a8;
+  border-radius: 0;
+  background: #f4f6fa;
+  color: #182534;
+  font: 12px Tahoma, Verdana, sans-serif;
+}
+.access-map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  grid-column: 1 / -1;
+  border-top: 1px solid #b7c2d0;
+  padding: 4px 0;
+  color: #344761;
+  font: 11px Tahoma, Verdana, sans-serif;
+}
+.access-map-key span:not(.access-partial-key)::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 8px;
+  margin-inline-end: 4px;
+  border: 1px solid #65768d;
+}
+.access-density-key::before { background: #e5a948; box-shadow: inset 4px 0 #715c3d; }
+.access-catchment-key::before { background: #76c8dc; }

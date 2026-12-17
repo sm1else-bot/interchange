@@ -1,20 +1,25 @@
 <script>
   import { scaleLinear } from 'd3';
   import { cityColor, formatValue } from './analytics.js';
+  import { combinedMode } from './accessibility.js';
   import { analysisValue, modeDisplay } from './workspace-analysis.js';
 
   /** @type {{
-   * cities: import('./workspace-analysis.js').AnalysisCity[],
-   * modes: import('./workspace-analysis.js').AnalysisMode[],
+   * cities: (import('./workspace-analysis.js').AnalysisCity & {data: {combined?: import('./workspace-analysis.js').ModeData}})[],
+   * modes: (import('./workspace-analysis.js').AnalysisMode | 'combined')[],
    * field: {id: import('./workspace-analysis.js').ChartMetricKey, label: string, unit: string},
-   * describe?: (cityId: string, mode: import('./workspace-analysis.js').AnalysisMode) => string | undefined,
+   * describe?: (cityId: string, mode: import('./workspace-analysis.js').AnalysisMode | 'combined') => string | undefined,
    * }} */
   let { cities, modes, field, describe } = $props();
   const id = $props.id();
+  const labels = { ...modeDisplay, combined: combinedMode };
   let perMode = $state(false);
   const groups = $derived(modes.map((mode) => ({
     mode,
-    rows: cities.map((city) => ({ city, value: analysisValue(city.data[mode], field.id), status: city.data[mode].status })),
+    rows: cities.map((city) => {
+      const metrics = city.data[mode];
+      return { city, value: metrics ? analysisValue(metrics, field.id) : null, status: metrics?.status ?? 'unavailable' };
+    }),
   })));
   /** @param {(number | null)[]} values */
   const metricScale = (values) => scaleLinear().domain([0, Math.max(0, ...values.map((value) => value ?? 0)) || 1]).nice(4).range([0, 100]);
@@ -44,8 +49,8 @@
     {#each groups as { mode, rows } (mode)}
       {@const scale = perMode ? metricScale(rows.map(({ value }) => value)) : sharedScale}
       {@const ticks = scale.ticks(4)}
-      <section class="workspace-metric-group" aria-label={modeDisplay[mode].label}>
-        <h3><span class="workspace-mode-code" style:--series-color={modeDisplay[mode].color}>{modeDisplay[mode].code}</span>{modeDisplay[mode].label}</h3>
+      <section class="workspace-metric-group" aria-label={labels[mode].label}>
+        <h3><span class="workspace-mode-code" style:--series-color={labels[mode].color}>{labels[mode].code}</span>{labels[mode].label}</h3>
         {#if perMode}{@render axis(scale)}{/if}
         {#each rows as { city, value, status } (city.id)}
           <div class="workspace-metric-row">

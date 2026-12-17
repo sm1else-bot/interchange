@@ -1,0 +1,70 @@
+{
+  "products": {
+    "population": {
+      "product": "GHS-POP",
+      "release": "R2023A v1.0",
+      "year": 2025,
+      "resolution_m": 100,
+      "crs": "ESRI:54009",
+      "catalog_url": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php"
+    },
+    "land": {
+      "product": "GHS-LAND",
+      "release": "R2022A v1.0",
+      "year": 2018,
+      "resolution_m": 100,
+      "crs": "ESRI:54009",
+      "catalog_url": "https://registry.opendata.aws/ghs-land/"
+    }
+  },
+  "cities": {
+    "new-york": {
+      "population": {
+        "tile": "R5_C12",
+        "file": "GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R5_C12.zip",
+        "member": "GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R5_C12.tif",
+        "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R5_C12.zip",
+        "sha256": "126d8455a11f0a91e06efe1b40c06fa88aa5653510c9d58563c4d834c60a01f6"
+      },
+      "land": {
+        "tile": "R5_C12",
+        "file": "GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R5_C12.zip",
+        "member": "GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R5_C12.tif",
+        "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_LAND_GLOBE_R2022A/GHS_LAND_E2018_GLOBE_R2022A_54009_100/V1-0/tiles/GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R5_C12.zip",
+        "sha256": "00aeaa4713b6cef3d703a660fdd873843a14f662fb19d6cacd7021180923d97d"
+      }
+    },
+    "paris": {
+      "population": {
+        "tile": "R4_C19",
+        "file": "GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip",
+        "member": "GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif",
+        "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip",
+        "sha256": "f3300bb75809189f892d872ce6b0b31b93df47eee10eb5cede5fd6fc887154c5"
+      },
+      "land": {
+        "tile": "R4_C19",
+        "file": "GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R4_C19.zip",
+        "member": "GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R4_C19.tif",
+        "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_LAND_GLOBE_R2022A/GHS_LAND_E2018_GLOBE_R2022A_54009_100/V1-0/tiles/GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R4_C19.zip",
+        "sha256": "665059dbd3312bd5762e6a7be72d15bd1ff496da07265d87fa2d2bf7b424c805"
+      }
+    },
+    "chennai": {
+      "population": {
+        "tile": "R8_C26",
+        "file": "GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R8_C26.zip",
+        "member": "GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R8_C26.tif",
+        "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R8_C26.zip",
+        "sha256": "f20889bc8bb4170683d8480936beb08ccdf561a2abdd242684e85286a21a50dc"
+      },
+      "land": {
+        "tile": "R8_C26",
+        "file": "GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R8_C26.zip",
+        "member": "GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R8_C26.tif",
+        "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_LAND_GLOBE_R2022A/GHS_LAND_E2018_GLOBE_R2022A_54009_100/V1-0/tiles/GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R8_C26.zip",
+        "sha256": "a38f309397ae31e054c9bedcc187318c5fdb5b7d3b3063f4c74308bc3cbae618"
+      }
+    }
+  }
+}

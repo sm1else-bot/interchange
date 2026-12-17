@@ -13,6 +13,8 @@
   import { bindTransitClicks } from './transit-points.js';
   import { addRailLayers, loadCommuterRail, readRailPlace, paintRailEmphasis, updateRailLayers, updateRailSelection } from './commuter-map.js';
   import { addSubwayLayers, loadSubway, readStationHit, paintSubwayEmphasis, updateStationHighlight, updateSubwayLayers } from './subway-map.js';
+  import { accessDistances, loadAccessibility } from './accessibility.js';
+  import { addAccessibilityLayers, showAccessibilityLayers, updateAccessibilityDistance } from './accessibility-map.js';
   import { loadCity } from './city.js';
   import { BASEMAP, styleBasemap } from './basemap.js';
   /** @type {{
@@ -20,10 +22,11 @@
    * citySelector: import('svelte').Snippet,
    * viewControls?: import('svelte').Snippet,
    * emphasizedMode?: import('./analytics.js').RailMode,
+   * accessDistance?: import('./accessibility.js').AccessDistance,
    * sharedLayers?: import('./comparison.js').ComparisonLayers,
    * registerMap?: (map: Map, fit: () => void) => () => void,
    * }} */
-  let { city, citySelector, viewControls, sharedLayers, emphasizedMode, registerMap } = $props();
+  let { city, citySelector, viewControls, sharedLayers, accessDistance, emphasizedMode, registerMap } = $props();
   const comparing = $derived(Boolean(registerMap));
 
   const SOURCE = 'urban-centre';
@@ -46,6 +49,15 @@
   let localBoundary = $state(true);
   const boundaryVisible = $derived(sharedLayers?.boundary ?? localBoundary);
   let boundaryReady = $state(false);
+  let localAccessibility = $state(false);
+  let localAccessDistance = $state(/** @type {import('./accessibility.js').AccessDistance} */ (800));
+  const accessVisible = $derived(sharedLayers?.accessibility ?? localAccessibility);
+  const overlayDistance = $derived(accessDistance ?? localAccessDistance);
+  /** @type {import('./accessibility.js').AccessDistance} */
+  let appliedDistance = 800;
+  let accessReady = $state(false);
+  let accessError = $state(false);
+  let accessPartial = $state(false);
   let error = $state('');
   /** @type {import('./subway-map.js').SubwayMetadata | undefined} */
   let subway = $state();
@@ -237,6 +249,35 @@
   $effect(() => {
     if (subwayReady && map) paintSubwayEmphasis(map, selectedRoute, emphasizedMode === 'commuter-rail' ? 0.22 : 1);
     if (railReady && map) paintRailEmphasis(map, selectedRail, emphasizedMode === 'subway' ? 0.22 : 1);
+  });
+
+  $effect(() => {
+    if (!accessVisible || !boundaryReady || !map || !metadata || accessReady) return;
+    const activeMap = map;
+    const boundaryId = metadata.urban_centre_id;
+    const controller = new AbortController();
+    accessError = false;
+    loadAccessibility(city.id, controller.signal).then((data) => {
+      if (controller.signal.aborted) return;
+      if (data.boundary_id !== boundaryId) throw new Error('Population overlay boundary does not match this city.');
+      addAccessibilityLayers(activeMap, data, OUTLINE);
+      accessPartial = Object.values(data.modes).some(({ status }) => status === 'partial' || status === 'unavailable');
+      accessReady = true;
+    }).catch((cause) => {
+      if (controller.signal.aborted) return;
+      console.error(cause);
+      accessError = true;
+    });
+    return () => controller.abort();
+  });
+
+  $effect(() => {
+    if (!accessReady || !map) return;
+    showAccessibilityLayers(map, accessVisible);
+    if (accessVisible && appliedDistance !== overlayDistance) {
+      updateAccessibilityDistance(map, city.id, overlayDistance);
+      appliedDistance = overlayDistance;
+    }
   });
 
   for (const mode of scheduledModes) {
@@ -431,6 +472,15 @@
           select={(id) => selectScheduledRoute(mode, id)}
         />
       {/each}
+      {#if !comparing}
+        <button type="button" aria-pressed={localAccessibility} disabled={!boundaryReady}
+          onclick={() => localAccessibility = !localAccessibility}>Population overlay</button>
+        {#if localAccessibility}
+          <select class="access-distance-select" aria-label="Catchment distance" bind:value={localAccessDistance}>
+            {#each accessDistances as distance (distance)}<option value={distance}>{distance} m</option>{/each}
+          </select>
+        {/if}
+      {/if}
     </div>
   </header>
 
@@ -480,6 +530,17 @@
         <p class="map-status" role="status">{state.error || `${scheduledStyle[mode].toggle} · ${coverage && coverageLabel(coverage.status)}`}</p>
       {/if}
     {/each}
+    {#if accessVisible}
+      {#if accessReady}
+        <div class="access-map-key" aria-label="Population overlay legend">
+          <span class="access-density-key"><a href="https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php" target="_blank" rel="noreferrer">GHS-POP 2025</a> · brighter means more residents</span>
+          <span class="access-catchment-key">{numberFormat.format(overlayDistance)} m straight-line catchment · all mapped modes</span>
+          {#if accessPartial}<span class="access-partial-key">Partial transit coverage</span>{/if}
+        </div>
+      {:else}
+        <p class="map-status" role="status">{accessError ? 'Population overlay unavailable.' : 'Loading population overlay…'}</p>
+      {/if}
+    {/if}
   </section>
   {#if station && subwayVisible && metroEnabled}
     <section class="station-panel" aria-label="Selected subway station" aria-live="polite">

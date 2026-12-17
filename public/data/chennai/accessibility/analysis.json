@@ -1,0 +1,337 @@
+{
+  "city_id": "chennai",
+  "boundary_id": 10300,
+  "boundary_sha256": "e4af6840aa7fc4cd3f890866e3f452b058befeb89add7348bda7e4ec97fa43f5",
+  "metric_crs": "EPSG:32644",
+  "sample_m": 20.0,
+  "raster": {
+    "population": {
+      "product": "GHS-POP",
+      "release": "R2023A v1.0",
+      "year": 2025,
+      "resolution_m": 100,
+      "crs": "ESRI:54009",
+      "catalog_url": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php"
+    },
+    "land": {
+      "product": "GHS-LAND",
+      "release": "R2022A v1.0",
+      "year": 2018,
+      "resolution_m": 100,
+      "crs": "ESRI:54009",
+      "catalog_url": "https://registry.opendata.aws/ghs-land/"
+    }
+  },
+  "tiles": {
+    "population": {
+      "tile": "R8_C26",
+      "file": "GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R8_C26.zip",
+      "member": "GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R8_C26.tif",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R8_C26.zip",
+      "sha256": "f20889bc8bb4170683d8480936beb08ccdf561a2abdd242684e85286a21a50dc"
+    },
+    "land": {
+      "tile": "R8_C26",
+      "file": "GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R8_C26.zip",
+      "member": "GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R8_C26.tif",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_LAND_GLOBE_R2022A/GHS_LAND_E2018_GLOBE_R2022A_54009_100/V1-0/tiles/GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R8_C26.zip",
+      "sha256": "a38f309397ae31e054c9bedcc187318c5fdb5b7d3b3063f4c74308bc3cbae618"
+    }
+  },
+  "modes": {
+    "subway": {
+      "status": "partial",
+      "note": "Community-mapped rail stations cover the published rail snapshot.",
+      "points": 51,
+      "source": {
+        "file": "subway/network.json",
+        "sha256": "2fdcfe96f737df98b8cd25f811844e83f5bfe3551622a7ac79a298e03bd1f0e2"
+      }
+    },
+    "commuter-rail": {
+      "status": "partial",
+      "note": "Community-mapped rail stations cover the published rail snapshot.",
+      "points": 73,
+      "source": {
+        "file": "commuter-rail/network.json",
+        "sha256": "28605ede3a93112a6cc79e5c9f58b025ea29e47b4ac2bf69e1480d6497a08236"
+      }
+    },
+    "bus": {
+      "status": "partial",
+      "note": "Community MTC boarding points cover the published bus feed.",
+      "points": 2599,
+      "source": {
+        "file": "bus/stops.geojson",
+        "sha256": "93fba0ead7e8aea80b304ff24b932e0c57f8f75a59e47b76754ad11d66c4a8c7"
+      }
+    },
+    "tram": {
+      "status": "no-service",
+      "note": "Chennai has no operating street tram or light rail service in the snapshot. Metro and suburban rail have their own classifications.",
+      "points": 0,
+      "source": {
+        "file": "tram/stops.geojson",
+        "sha256": "6d18edfe75b3149104038dcbca4d0096bbcb923f0f9fa4b49f4815344e75bb90"
+      }
+    },
+    "ferry": {
+      "status": "no-service",
+      "note": "No regular public urban passenger ferry was identified. The Chennai Water Metro is at feasibility stage.",
+      "points": 0,
+      "source": {
+        "file": "ferry/stops.geojson",
+        "sha256": "6d18edfe75b3149104038dcbca4d0096bbcb923f0f9fa4b49f4815344e75bb90"
+      }
+    }
+  },
+  "mode_order": [
+    "subway",
+    "commuter-rail",
+    "bus",
+    "tram",
+    "ferry"
+  ],
+  "distances": [
+    400,
+    800,
+    1000
+  ],
+  "totals": {
+    "population": 11466400.336601,
+    "land_km2": 974.457439
+  },
+  "coverage_masks": {
+    "400": {
+      "population": [
+        2604018.51211,
+        10350.724823,
+        45536.823609,
+        668.834213,
+        7502863.735195,
+        669991.931259,
+        546465.825203,
+        86503.950189,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "land_km2": [
+        436.29165328,
+        0.47980108,
+        4.84188872,
+        0.02634596,
+        480.93655316,
+        21.19520044,
+        27.03991664,
+        3.64607972,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "800": {
+      "population": [
+        422825.056337,
+        1056.102586,
+        17195.865283,
+        0.0,
+        7069244.489729,
+        1561319.25991,
+        1734811.36184,
+        659948.200915,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "land_km2": [
+        131.56777288,
+        0.03599988,
+        2.01593556,
+        0.0,
+        663.31726828,
+        54.119912,
+        97.99177104,
+        25.40877936,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "1000": {
+      "population": [
+        200449.915969,
+        54.792555,
+        9913.725467,
+        0.0,
+        6180466.843132,
+        1767129.836228,
+        2266888.07512,
+        1041497.14813,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "land_km2": [
+        70.47568444,
+        0.00677252,
+        1.05857024,
+        0.0,
+        663.61757468,
+        63.20705836,
+        134.91234428,
+        41.17943448,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "image_coordinates": [
+    [
+      79.91512751461522,
+      13.27704244839552
+    ],
+    [
+      80.35709863440202,
+      13.27704244839552
+    ],
+    [
+      80.35709863440202,
+      12.745767027515123
+    ],
+    [
+      79.91512751461522,
+      12.745767027515123
+    ]
+  ],
+  "boundary_area_km2": 1052.0,
+  "missing_population_on_land_km2": 0.0,
+  "missing_land_grid_km2": 0.0
+}

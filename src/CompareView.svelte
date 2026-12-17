@@ -1,6 +1,7 @@
 <script>
   import { tick } from 'svelte';
   import AnalysisPane from './AnalysisPane.svelte';
+  import { accessDistances } from './accessibility.js';
   import { railModes } from './analytics.js';
   import CityMap from './CityMap.svelte';
   import { cities } from './city.js';
@@ -14,7 +15,8 @@
   /** @type {import('./comparison.js').ComparisonMode} */
   let mode = $state('fit');
   /** @type {import('./comparison.js').ComparisonLayers} */
-  let layers = $state({ boundary: true, subway: true, rail: true, bus: false, tram: false, ferry: false, busStops: true, stations: true, gateways: true, labels: true });
+  let layers = $state({ boundary: true, subway: true, rail: true, bus: false, tram: false, ferry: false, busStops: true, accessibility: false, stations: true, gateways: true, labels: true });
+  let accessDistance = $state(/** @type {import('./accessibility.js').AccessDistance} */ (800));
   /** @type {import('./analytics.js').RailMode | undefined} */
   let isolated = $state();
   /** @type {import('./analytics.js').ModeTarget | undefined} */
@@ -40,7 +42,7 @@
   /** @type {[keyof typeof layers, string][]} */
   const controls = [
     ['boundary', 'Urban centre boundary'], ['subway', 'Subway'], ['rail', 'Commuter rail'],
-    ['bus', 'Buses'], ['tram', 'Trams'], ['ferry', 'Ferries'], ['stations', 'Stations'], ['busStops', 'Bus stops'], ['gateways', 'Gateways'], ['labels', 'Stop and station labels'],
+    ['bus', 'Buses'], ['tram', 'Trams'], ['ferry', 'Ferries'], ['stations', 'Stations'], ['busStops', 'Bus stops'], ['gateways', 'Gateways'], ['labels', 'Stop and station labels'], ['accessibility', 'Population overlay'],
   ];
 
   /** @param {import('./comparison.js').ComparisonMode} next */
@@ -130,6 +132,13 @@
         {#each controls as [key, label] (key)}
           <label><input type="checkbox" checked={mapLayers[key]} onchange={(event) => changeLayer(key, event.currentTarget.checked)} />{label}</label>
         {/each}
+        {#if layers.accessibility}
+          <label>Catchment distance
+            <select class="access-distance-select" bind:value={accessDistance}>
+              {#each accessDistances as distance (distance)}<option value={distance}>{distance} m</option>{/each}
+            </select>
+          </label>
+        {/if}
       </div>
       {#if mode === 'equal' && resolution !== undefined}
         <output class="comparison-resolution">{precision.format(resolution)} m/px at map centers</output>
@@ -140,7 +149,7 @@
   <div class="compare-panes" bind:this={panes} style:grid-template-columns={`minmax(0, ${split}fr) 9px minmax(0, ${100 - split}fr)`}>
     <section id="comparison-left-map" class="compare-pane" data-side="left" aria-label="Left map">
       {#key leftCity.id}
-        <CityMap city={leftCity} sharedLayers={mapLayers} emphasizedMode={preview?.side === 'left' ? preview.mode : undefined}
+        <CityMap city={leftCity} sharedLayers={mapLayers} {accessDistance} emphasizedMode={preview?.side === 'left' ? preview.mode : undefined}
           registerMap={(map, fit) => comparison.attach('left', map, fit)}>
           {#snippet citySelector()}
             <label class="city-selector">
@@ -172,7 +181,7 @@
     ></div>
     <section class="compare-pane" data-side="right" aria-label="Right map">
       {#key rightCity.id}
-        <CityMap city={rightCity} sharedLayers={mapLayers} emphasizedMode={preview?.side === 'right' ? preview.mode : undefined}
+        <CityMap city={rightCity} sharedLayers={mapLayers} {accessDistance} emphasizedMode={preview?.side === 'right' ? preview.mode : undefined}
           registerMap={(map, fit) => comparison.attach('right', map, fit)}>
           {#snippet citySelector()}
             <label class="city-selector">

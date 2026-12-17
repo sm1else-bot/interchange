@@ -1,0 +1,337 @@
+{
+  "city_id": "new-york",
+  "boundary_id": 8099,
+  "boundary_sha256": "fd2290cde89962ca3526a06d8fd6d5e77f9b52e065cf41c75097abaa505451cf",
+  "metric_crs": "EPSG:32618",
+  "sample_m": 20.0,
+  "raster": {
+    "population": {
+      "product": "GHS-POP",
+      "release": "R2023A v1.0",
+      "year": 2025,
+      "resolution_m": 100,
+      "crs": "ESRI:54009",
+      "catalog_url": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php"
+    },
+    "land": {
+      "product": "GHS-LAND",
+      "release": "R2022A v1.0",
+      "year": 2018,
+      "resolution_m": 100,
+      "crs": "ESRI:54009",
+      "catalog_url": "https://registry.opendata.aws/ghs-land/"
+    }
+  },
+  "tiles": {
+    "population": {
+      "tile": "R5_C12",
+      "file": "GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R5_C12.zip",
+      "member": "GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R5_C12.tif",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R5_C12.zip",
+      "sha256": "126d8455a11f0a91e06efe1b40c06fa88aa5653510c9d58563c4d834c60a01f6"
+    },
+    "land": {
+      "tile": "R5_C12",
+      "file": "GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R5_C12.zip",
+      "member": "GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R5_C12.tif",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_LAND_GLOBE_R2022A/GHS_LAND_E2018_GLOBE_R2022A_54009_100/V1-0/tiles/GHS_LAND_E2018_GLOBE_R2022A_54009_100_V1_0_R5_C12.zip",
+      "sha256": "00aeaa4713b6cef3d703a660fdd873843a14f662fb19d6cacd7021180923d97d"
+    }
+  },
+  "modes": {
+    "subway": {
+      "status": "available",
+      "note": "",
+      "points": 493,
+      "source": {
+        "file": "subway/network.json",
+        "sha256": "b734595fcd47b4fec0a7d2c634f2bb73b2866a786f7781629214e711716bef14"
+      }
+    },
+    "commuter-rail": {
+      "status": "available",
+      "note": "",
+      "points": 207,
+      "source": {
+        "file": "commuter-rail/network.json",
+        "sha256": "b44e1fc142637adb951966dbf9dbe1475c36b3c3a3c3eb7c0d6acd2036c4fa34"
+      }
+    },
+    "bus": {
+      "status": "partial",
+      "note": "Some smaller services and private operators are outside the published bus snapshots.",
+      "points": 26722,
+      "source": {
+        "file": "bus/stops.geojson",
+        "sha256": "d935299f291b280af3816846594424fe07524f112548c4491c12a90fb98e336f"
+      }
+    },
+    "tram": {
+      "status": "available",
+      "note": "NJ Transit light rail within GHSL. Aerial tramways are outside this rail category.",
+      "points": 41,
+      "source": {
+        "file": "tram/stops.geojson",
+        "sha256": "5f6944d483866648891d15765a5852a4eb4a453f4ea52673e6af1f5cebfc226a"
+      }
+    },
+    "ferry": {
+      "status": "partial",
+      "note": "Published operators are NYC Ferry, NYC DOT, NY Waterway and Seastreak. The Trust for Governors Island and Liberty Landing ferries are outside the verified coverage. Two Seastreak shapes were withheld after validation.",
+      "points": 38,
+      "source": {
+        "file": "ferry/stops.geojson",
+        "sha256": "47019e091b0736dc46fac84328288ac21cf422a9093aac433930819dd694774f"
+      }
+    }
+  },
+  "mode_order": [
+    "subway",
+    "commuter-rail",
+    "bus",
+    "tram",
+    "ferry"
+  ],
+  "distances": [
+    400,
+    800,
+    1000
+  ],
+  "totals": {
+    "population": 14197658.753315,
+    "land_km2": 2778.213093
+  },
+  "coverage_masks": {
+    "400": {
+      "population": [
+        1677879.925224,
+        29154.99523,
+        39670.224867,
+        0.0,
+        8195113.046097,
+        3553948.372201,
+        357569.407747,
+        152110.087969,
+        2423.190245,
+        0.0,
+        80.65791,
+        0.0,
+        98311.538463,
+        0.0,
+        12101.363769,
+        0.0,
+        1348.333969,
+        0.0,
+        0.0,
+        0.0,
+        60373.177384,
+        9465.462891,
+        531.723111,
+        2352.006219,
+        1108.595796,
+        0.0,
+        0.0,
+        0.0,
+        2961.856368,
+        0.0,
+        1154.787855,
+        0.0
+      ],
+      "land_km2": [
+        998.944592,
+        3.22597892,
+        16.50407956,
+        0.09199552,
+        1496.01779876,
+        159.85892876,
+        70.67112304,
+        9.11502764,
+        1.35059284,
+        0.0,
+        0.00970456,
+        0.0,
+        12.20153676,
+        0.0,
+        1.630136,
+        0.0,
+        1.0448254,
+        0.0,
+        8.176e-05,
+        0.0,
+        4.86804836,
+        1.30599552,
+        0.16013396,
+        0.1218168,
+        0.12449092,
+        0.0,
+        0.00321272,
+        0.0,
+        0.67078008,
+        0.0,
+        0.29221312,
+        0.0
+      ]
+    },
+    "800": {
+      "population": [
+        535577.689232,
+        1026.416816,
+        58550.428741,
+        1.158211,
+        5932210.623663,
+        4930471.016132,
+        1138707.47083,
+        854111.979685,
+        14.49117,
+        0.0,
+        0.0,
+        0.0,
+        267412.501431,
+        0.0,
+        53137.52268,
+        0.0,
+        1521.851628,
+        0.0,
+        0.0,
+        0.0,
+        70583.895734,
+        245870.238533,
+        576.646405,
+        66576.406714,
+        96.699595,
+        0.0,
+        0.0,
+        0.0,
+        20248.309865,
+        0.0,
+        20963.406253,
+        0.0
+      ],
+      "land_km2": [
+        394.13083812,
+        0.19359792,
+        25.80266092,
+        0.04315984,
+        1691.99992945,
+        275.26252396,
+        276.2510584,
+        45.13246308,
+        0.74746164,
+        0.0,
+        0.0003712,
+        0.0,
+        31.16178584,
+        0.0,
+        6.71096492,
+        0.0,
+        1.4722366,
+        0.0,
+        0.0,
+        0.0,
+        8.55469536,
+        12.62811504,
+        0.07327232,
+        2.80567976,
+        0.60313916,
+        0.0,
+        0.00180848,
+        0.0,
+        2.7830304,
+        0.0,
+        1.8543006,
+        0.0
+      ]
+    },
+    "1000": {
+      "population": [
+        323645.95616,
+        0.0,
+        57083.648504,
+        0.0,
+        5139628.835436,
+        4719189.436002,
+        1588130.136171,
+        1289610.67536,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        326463.313527,
+        0.0,
+        67966.310026,
+        0.0,
+        1450.41273,
+        0.0,
+        0.0,
+        0.0,
+        47730.542118,
+        430602.758802,
+        616.586529,
+        121606.471446,
+        107.583229,
+        0.0,
+        0.0,
+        0.0,
+        44091.288654,
+        0.0,
+        39734.798622,
+        0.0
+      ],
+      "land_km2": [
+        256.4289096,
+        0.0,
+        25.26580644,
+        0.0,
+        1631.74327032,
+        292.0186414,
+        412.469995,
+        68.18344984,
+        0.489261,
+        0.0,
+        0.0,
+        0.0,
+        38.10203948,
+        0.0,
+        9.44046972,
+        0.0,
+        1.23477924,
+        0.0,
+        0.0,
+        0.0,
+        7.59834848,
+        20.58863428,
+        0.07106588,
+        5.65655576,
+        0.63310312,
+        0.0,
+        0.00310744,
+        0.0,
+        5.22832896,
+        0.0,
+        3.05732704,
+        0.0
+      ]
+    }
+  },
+  "image_coordinates": [
+    [
+      -74.97424676610899,
+      41.01920409932211
+    ],
+    [
+      -72.93507107115767,
+      41.01920409932211
+    ],
+    [
+      -72.93507107115767,
+      40.44331765651287
+    ],
+    [
+      -74.97424676610899,
+      40.44331765651287
+    ]
+  ],
+  "boundary_area_km2": 3031.0,
+  "missing_population_on_land_km2": 0.0,
+  "missing_land_grid_km2": 0.0
+}
