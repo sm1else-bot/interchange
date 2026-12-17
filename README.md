@@ -47,6 +47,37 @@ Choose **Analysis** beside **Single City** and **Compare** to compare New York C
 
 Rail station counts use physical station IDs. Bus, tram and ferry boarding counts use the published stop IDs, which can represent opposite directions or separate operators at a shared facility. The charts use the existing snapshots, whose dates differ by mode. Length describes mapped service geometry. Mode totals can include shared right-of-way or interchanges in more than one mode. The compact analysis tray in Compare remains available for map-linked inspection.
 
+## Network connectivity
+
+Open **Analysis → Network connectivity**. The mode filters apply to both the comparison chart and the sampled transfer distribution. **Same-site and documented** uses shared boarding sites, published complexes, explicit GTFS transfer records and curated interchange references. **Include inferred walking · 250 m** adds two-way straight-line links between different boarding sites where the endpoints offer distinct routes. The toggle keeps the sampled origins and destinations fixed.
+
+### Graph construction and counting
+
+- **Boarding sites and rides.** The graph uses the pinned normalized rail networks and ordered bus, tram and ferry pattern exports. Physical rail aliases use their published physical station IDs. Surface sites use normalized feed-scoped IDs. Consecutive boarding calls on each retained pattern form directed ride edges. Same-ID and repeated consecutive calls collapse to one location. Boundary gateways and exterior boarding locations are excluded. A through ride may connect inside calls on either side of an exterior segment. Unknown calls in surface patterns break the ride, and the model does not connect stops from crossing lines on a map.
+- **Transfer evidence.** Shared sites allow a change between services serving that point. NYC subway complexes, the seven curated New York rail interchanges, IDFM rail interchange zones and published directed GTFS links, and the named Chennai rail interchanges provide documented cross-site links. Same-site and documented interchange location counts group places connected by that evidence. An interchange must offer distinct routes. A multimodal interchange must offer distinct mode categories. The documented-only baseline cannot capture connections missing from these published relationships, especially surface and cross-mode ones.
+- **Optional walking.** Inferred links use WGS84 ellipsoid distance at or below 250 m, with UTM used to shortlist candidates. Documented pairs and prohibited pairs cannot become inferred links. The distance is an analyst-selected scenario. Crossing a barrier or passing through a station entrance is outside the inference. Unique route-pair opportunities count each distinct pair once across shared sites and enabled cross-site links. Directed documented links and two-way inferred links are reported separately.
+- **Components and sampled transfers.** Components use the undirected view of all enabled ride and transfer edges, with isolated boarding sites counted. The transfer search uses the order of each ride pattern. It starts and ends aboard a ride and permits at most one transfer link between rides. Each boarding after the first counts as one transfer, including reboarding a different pattern of the same route. A fixed seed selects up to 16 origins with up to 24 distinct destinations each for every city and mode selection. Distributions include unreachable pairs, and the median includes only reachable pairs. A weakly connected graph can still contain unreachable directed journeys under these rules.
+- **Scope.** The topology combines all published patterns in the existing snapshots, including ordered calls for stop-only services such as Soir Brétigny. It does not require an overlapping timetable, model fare rules, enforce pickup/alighting restrictions beyond those retained by the pattern exports, or imply continuous service. Reported transfers describe this topology model and sample. They do not measure passenger travel time or operational reliability.
+
+### Results across all included modes
+
+| City | Transfer model | Boarding sites | Components | Largest component | Interchanges (multimodal) | Route pairs | Sample reached | Median transfers |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| New York, partial | Documented | 27,538 | 26 | 49.49% | 11,000 (5) | 7,711 | 76/384 | 5 |
+| New York, partial | + 250 m | 27,538 | 1 | 100% | 11,000 (5) | 20,826 | 373/384 | 3 |
+| Paris | Documented | 19,897 | 39 | 94.07% | 9,440 (27) | 8,038 | 350/384 | 5 |
+| Paris | + 250 m | 19,897 | 1 | 100% | 9,440 (27) | 18,566 | 378/384 | 3 |
+| Chennai, partial | Documented | 2,723 | 2 | 95.45% | 2,230 (3) | 170,218 | 337/384 | 1 |
+| Chennai, partial | + 250 m | 2,723 | 1 | 100% | 2,230 (3) | 180,423 | 357/384 | 1 |
+
+The documented model includes 244, 119 and 10 directional links between different boarding sites for New York, Paris and Chennai, respectively. The 250 m scenario adds 59,041, 40,976 and 1,568 two-way links, respectively. The New York bus and ferry footprints are partial. Chennai’s rail and bus use community-published patterns, and no operating tram or ferry was identified in scope. Paris’s Batobus contributes its published boarding order independently of dated timetable availability. Rail and surface patterns use different snapshots as documented in their source sections.
+
+```sh
+uv run --locked python data/extract_connectivity.py new-york paris chennai
+```
+
+The extractor reads the existing published transit files and records the SHA-256 of each input. Use `--output /path/to/exports` for a parallel rebuild. Outputs contain both transfer models and all mode selections. [New York connectivity](public/data/new-york/connectivity.json) · [Paris connectivity](public/data/paris/connectivity.json) · [Chennai connectivity](public/data/chennai/connectivity.json)
+
 ## Population proximity to transit
 
 Choose **Analysis → Population proximity** to compare estimated residents, percentage of residents or percentage of urban-centre land within **400 m, 800 m or 1,000 m**. The combined row follows the mode filters and counts shared catchments once. Partial coverage is labeled and striped. Confirmed non-operation reports zero. Unavailable sources have no numeric value.

@@ -5,7 +5,7 @@
   import { analysisValue, modeDisplay } from './workspace-analysis.js';
 
   /** @type {{
-   * cities: (import('./workspace-analysis.js').AnalysisCity & {data: {combined?: import('./workspace-analysis.js').ModeData}})[],
+   * cities: {id: string, name: string, data: Partial<Record<import('./workspace-analysis.js').AnalysisMode | 'combined', import('./workspace-analysis.js').ModeData>>}[],
    * modes: (import('./workspace-analysis.js').AnalysisMode | 'combined')[],
    * field: {id: import('./workspace-analysis.js').ChartMetricKey, label: string, unit: string},
    * describe?: (cityId: string, mode: import('./workspace-analysis.js').AnalysisMode | 'combined') => string | undefined,
@@ -36,22 +36,26 @@
     <div class="workspace-metric-legend analysis-key" aria-label="Cities">
       {#each cities as city (city.id)}<span style:--swatch={cityColor(city.id)}>{city.name}</span>{/each}
     </div>
-    <div class="scale-tools workspace-scale" role="group" aria-label="Chart scale">
-      <button type="button" aria-pressed={!perMode} onclick={() => perMode = false}>Shared scale</button>
-      <button type="button" aria-pressed={perMode} onclick={() => perMode = true}>Scale by mode</button>
-    </div>
+    {#if modes.length > 1}
+      <div class="scale-tools workspace-scale" role="group" aria-label="Chart scale">
+        <button type="button" aria-pressed={!perMode} onclick={() => perMode = false}>Shared scale</button>
+        <button type="button" aria-pressed={perMode} onclick={() => perMode = true}>Scale by mode</button>
+      </div>
+    {/if}
   </div>
-  <p class="workspace-scale-note">{perMode ? 'Each mode uses its own axis. Compare bar lengths within a mode.' : 'All bars use the same zero-based axis.'}</p>
+  {#if modes.length > 1}
+    <p class="workspace-scale-note">{perMode ? 'Each mode uses its own axis. Compare bar lengths within a mode.' : 'All bars use the same zero-based axis.'}</p>
+  {/if}
 
   <div class="workspace-metrics">
-    {#if !perMode}{@render axis(sharedScale)}{/if}
+    {#if !perMode || modes.length === 1}{@render axis(sharedScale)}{/if}
 
     {#each groups as { mode, rows } (mode)}
-      {@const scale = perMode ? metricScale(rows.map(({ value }) => value)) : sharedScale}
+      {@const scale = perMode && modes.length > 1 ? metricScale(rows.map(({ value }) => value)) : sharedScale}
       {@const ticks = scale.ticks(4)}
       <section class="workspace-metric-group" aria-label={labels[mode].label}>
         <h3><span class="workspace-mode-code" style:--series-color={labels[mode].color}>{labels[mode].code}</span>{labels[mode].label}</h3>
-        {#if perMode}{@render axis(scale)}{/if}
+        {#if perMode && modes.length > 1}{@render axis(scale)}{/if}
         {#each rows as { city, value, status } (city.id)}
           <div class="workspace-metric-row">
             <span>{city.name}</span>

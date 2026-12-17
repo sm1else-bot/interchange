@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import AccessibilityWorkspace from './AccessibilityWorkspace.svelte';
+  import ConnectivityWorkspace from './ConnectivityWorkspace.svelte';
   import FrequencyWorkspace from './FrequencyWorkspace.svelte';
   import WorkspaceComposition from './WorkspaceComposition.svelte';
   import WorkspaceMetricChart from './WorkspaceMetricChart.svelte';
@@ -10,7 +11,7 @@
 
   /** @type {{viewControls: import('svelte').Snippet}} */
   let { viewControls } = $props();
-  const views = /** @type {const} */ (['Modal composition', 'Absolute metrics', 'Normalized metrics', 'Scheduled frequency', 'Population proximity']);
+  const views = /** @type {const} */ (['Modal composition', 'Absolute metrics', 'Normalized metrics', 'Scheduled frequency', 'Population proximity', 'Network connectivity']);
   let view = $state(/** @type {typeof views[number]} */ ('Modal composition'));
   /** @type {import('./workspace-analysis.js').AnalysisMode[]} */
   let modes = $state([...analysisModes]);
@@ -78,6 +79,8 @@
 
     {#if modes.length === 0}
       <p role="status">Select a transit mode to compare the three cities.</p>
+    {:else if view === 'Network connectivity'}
+      <ConnectivityWorkspace {modes} />
     {:else if view === 'Population proximity'}
       <AccessibilityWorkspace {modes} />
     {:else if view === 'Scheduled frequency'}

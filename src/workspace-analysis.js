@@ -26,7 +26,7 @@ export const absoluteFields = fields.slice(0, 4);
 export const normalizedFields = fields.slice(4);
 /** @typedef {typeof fields[number]} AnalysisField */
 /** @typedef {AnalysisField['id']} MetricKey */
-/** @typedef {MetricKey | import('./frequency-analysis.js').FrequencyKey | import('./accessibility.js').AccessibilityMetric} ChartMetricKey */
+/** @typedef {MetricKey | import('./frequency-analysis.js').FrequencyKey | import('./accessibility.js').AccessibilityMetric | import('./connectivity.js').ConnectivityMetric} ChartMetricKey */
 /** @typedef {{values: Partial<Record<ChartMetricKey, number | null>>, status: import('./scheduled-modes.js').Coverage['status'], note?: string, file: string, dates?: [string, string]}} ModeData */
 /** @typedef {{id: string, name: string, data: Record<AnalysisMode, ModeData>}} AnalysisCity */
 
