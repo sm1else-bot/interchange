@@ -1,4 +1,5 @@
 <script>
+  import AppLogo from './AppLogo.svelte';
   import { onMount } from 'svelte';
   import AccessibilityWorkspace from './AccessibilityWorkspace.svelte';
   import ConnectivityWorkspace from './ConnectivityWorkspace.svelte';
@@ -41,7 +42,7 @@
 
 <main class="analysis-workspace">
   <header class="titlebar">
-    <span class="app-icon" aria-hidden="true"></span>Interchange
+    <AppLogo />Interchange
     {@render viewControls()}
   </header>
   <div class="workspace-content">

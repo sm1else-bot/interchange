@@ -1,4 +1,5 @@
 <script>
+  import AppLogo from './AppLogo.svelte';
   import { tick } from 'svelte';
   import AnalysisPane from './AnalysisPane.svelte';
   import { accessDistances } from './accessibility.js';
@@ -120,7 +121,7 @@
 <main class="compare-workspace">
   <header class="compare-header">
     <div class="titlebar">
-      <span class="app-icon" aria-hidden="true"></span>Interchange
+      <AppLogo />Interchange
       {@render viewControls()}
     </div>
     <div class="comparison-toolbar">

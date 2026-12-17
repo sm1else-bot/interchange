@@ -1,4 +1,5 @@
 <script>
+  import AppLogo from './AppLogo.svelte';
   import { Map, NavigationControl, ScaleControl, setWorkerUrl } from 'maplibre-gl';
   import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
   import { onMount, tick } from 'svelte';
@@ -406,7 +407,7 @@
   <header class="app-toolbar" bind:this={toolbar} bind:offsetHeight={toolbarHeight}>
     {#if !comparing}
       <div class="titlebar">
-        <span class="app-icon" aria-hidden="true"></span>Interchange
+        <AppLogo />Interchange
         {@render viewControls?.()}
         {@render citySelector()}
       </div>

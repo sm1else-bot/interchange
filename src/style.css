@@ -46,11 +46,8 @@ body { margin: 0; }
 }
 
 .app-icon {
-  width: 14px;
-  height: 13px;
-  border: 1px solid #e1edff;
-  background: #4775b4;
-  box-shadow: inset 2px 2px #7298ce, inset -2px -2px #2d5692;
+  display: block;
+  flex: none;
 }
 
 .boundary-controls {
@@ -950,7 +947,6 @@ a:focus-visible,
 }
 
 @media (max-width: 360px) {
-  .single-workspace .app-icon { display: none; }
   .single-city-selector select { max-width: 75px; }
 }
 
