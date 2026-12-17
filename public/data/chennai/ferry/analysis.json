@@ -1,0 +1,32 @@
+{
+  "city_id": "chennai",
+  "name": "Chennai",
+  "boundary_id": 10300,
+  "boundary_sha256": "e4af6840aa7fc4cd3f890866e3f452b058befeb89add7348bda7e4ec97fa43f5",
+  "service_week": [
+    "2026-12-14",
+    "2026-12-20"
+  ],
+  "metrics": {
+    "routes": 0,
+    "boarding_points": 0,
+    "mapped_km": 0.0,
+    "gateways": 0,
+    "boarding_points_per_100_km2": 0.0,
+    "boarding_points_per_100k": 0.0,
+    "mapped_km_per_100_km2": 0.0,
+    "mapped_km_per_100k": 0.0
+  },
+  "scheduled_routes_with_in_boundary_stops_but_no_mapped_geometry": [],
+  "published_routes": 0,
+  "published_boarding_points": 0,
+  "patterns": 0,
+  "feeds": [],
+  "coverage": {
+    "status": "no-service",
+    "note": "No regular public urban passenger ferry was identified. The Chennai Water Metro is at feasibility stage.",
+    "references": [
+      "https://chennaimetrorail.org/nit-project/consultancy/"
+    ]
+  }
+}

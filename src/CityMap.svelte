@@ -6,9 +6,10 @@
   import RouteBullet from './RouteBullet.svelte';
   import CommuterControls from './CommuterControls.svelte';
   import RailDetails from './RailDetails.svelte';
-  import BusControls from './BusControls.svelte';
-  import BusRouteDetails from './BusRouteDetails.svelte';
-  import { addBusLayers, busBullet, busGatewayPlaces, busStops, loadBusCatalog, readBusPlace, updateBusLayers } from './bus-map.js';
+  import ScheduledControls from './ScheduledControls.svelte';
+  import ScheduledRouteDetails from './ScheduledRouteDetails.svelte';
+  import { addScheduledLayers, scheduledBullet, scheduledLayers, loadCatalog, readPlace, updateScheduledLayers } from './scheduled-map.js';
+  import { coverageLabel, scheduledModes, scheduledStyle } from './scheduled-modes.js';
   import { bindTransitClicks } from './transit-points.js';
   import { addRailLayers, loadCommuterRail, readRailPlace, paintRailEmphasis, updateRailLayers, updateRailSelection } from './commuter-map.js';
   import { addSubwayLayers, loadSubway, readStationHit, paintSubwayEmphasis, updateStationHighlight, updateSubwayLayers } from './subway-map.js';
@@ -37,6 +38,7 @@
   let panel;
   /** @type {HTMLElement} */
   let toolbar;
+  let toolbarHeight = $state(0);
   /** @type {Map | undefined} */
   let map;
   /** @type {import('./city.js').CityMetadata | undefined} */
@@ -72,25 +74,32 @@
   let selectedRail = $state('');
   let railError = $state('');
   let openPicker = $state('');
-  let localBus = $state(false);
-  let localBusStops = $state(true);
-  let localBusLabels = $state(true);
-  let localBusGateways = $state(true);
-  const busVisible = $derived(sharedLayers?.bus ?? localBus);
-  const busDetail = $derived({
-    stops: sharedLayers?.busStops ?? localBusStops,
-    labels: sharedLayers?.labels ?? localBusLabels,
-    gateways: sharedLayers?.gateways ?? localBusGateways,
+  /** @typedef {import('./scheduled-modes.js').ScheduledMode} ScheduledMode */
+  /** @typedef {{
+   * localVisible: boolean, stops: boolean, labels: boolean, gateways: boolean,
+   * selectedId: string, catalog?: import('./scheduled-map.js').Catalog,
+   * error: string, place?: import('./scheduled-map.js').Place,
+   * }} ScheduledState */
+  /** @returns {ScheduledState} */
+  const scheduledState = () => ({ localVisible: false, stops: true, labels: true, gateways: true, selectedId: '', error: '' });
+  const scheduled = $state({ bus: scheduledState(), tram: scheduledState(), ferry: scheduledState() });
+  /** @type {ScheduledMode | undefined} */
+  let activeScheduled = $state();
+  const scheduledSources = scheduledModes.flatMap((mode) => {
+    const { stops, gatewayPlaces } = scheduledLayers(mode);
+    return [stops, gatewayPlaces].map((source) => ({ mode, source }));
   });
-  /** @type {import('./bus-map.js').BusCatalog | undefined} */
-  let busCatalog = $state();
-  /** @type {import('./bus-map.js').BusPlace | undefined} */
-  let busPlace = $state();
-  let selectedBusId = $state('');
-  let showBusRoute = $state(false);
-  let busError = $state('');
-  const selectedBus = $derived(busCatalog?.routes.find((route) => route.id === selectedBusId));
-  const stopBusRoutes = $derived(busCatalog?.routes.filter((route) => busPlace?.routeIds.includes(route.id)) ?? []);
+
+  /** @param {ScheduledMode} mode */
+  const modeVisible = (mode) => sharedLayers?.[mode] ?? scheduled[mode].localVisible;
+  /** @param {ScheduledMode} mode */
+  const modeDetail = (mode) => ({
+    stops: (mode === 'bus' ? sharedLayers?.busStops : sharedLayers?.stations) ?? scheduled[mode].stops,
+    labels: sharedLayers?.labels ?? scheduled[mode].labels,
+    gateways: sharedLayers?.gateways ?? scheduled[mode].gateways,
+  });
+  /** @param {ScheduledMode} mode */
+  const modeRoute = (mode) => scheduled[mode].catalog?.routes.find((route) => route.id === scheduled[mode].selectedId);
   const stationRoutes = $derived(subway?.routes.filter((route) => station?.route_ids.includes(route.id)) ?? []);
   const stationNetwork = $derived(subway?.networks.find((network) => network.id === station?.network_id));
 
@@ -160,7 +169,12 @@
           const source = hit?.source;
           railPlace = hit && source === 'rail-places' ? readRailPlace(hit) : undefined;
           station = hit && source === 'subway-stations' ? readStationHit(hit) : undefined;
-          busPlace = hit && (source === busStops || source === busGatewayPlaces) ? readBusPlace(hit) : undefined;
+          for (const mode of scheduledModes) scheduled[mode].place = undefined;
+          const picked = scheduledSources.find((item) => item.source === source);
+          if (hit && picked) {
+            activeScheduled = picked.mode;
+            scheduled[picked.mode].place = readPlace(hit);
+          }
         });
         loadSubway(city.id, data.metadata.urban_centre_id, controller.signal)
           .then((transit) => {
@@ -225,44 +239,50 @@
     if (railReady && map) paintRailEmphasis(map, selectedRail, emphasizedMode === 'subway' ? 0.22 : 1);
   });
 
-  $effect(() => {
-    if (!busVisible || !boundaryReady || !metadata || !map || busCatalog) return;
-    const activeMap = map;
-    const controller = new AbortController();
-    busError = '';
-    loadBusCatalog(city.id, metadata.urban_centre_id, controller.signal)
-      .then((catalog) => {
-        if (controller.signal.aborted) return;
-        addBusLayers(activeMap, city.id);
-        busCatalog = catalog;
-      })
-      .catch((cause) => {
-        if (controller.signal.aborted) return;
-        console.error(cause);
-        busError = 'Could not load the bus data.';
-      });
-    return () => controller.abort();
-  });
+  for (const mode of scheduledModes) {
+    const state = scheduled[mode];
+    $effect(() => {
+      if (!modeVisible(mode) || !boundaryReady || !metadata || !map || state.catalog) return;
+      const activeMap = map;
+      const controller = new AbortController();
+      state.error = '';
+      loadCatalog(city.id, metadata.urban_centre_id, mode, controller.signal)
+        .then((catalog) => {
+          if (controller.signal.aborted) return;
+          if (catalog.routes.length) addScheduledLayers(activeMap, city.id, mode);
+          state.catalog = catalog;
+        })
+        .catch((cause) => {
+          if (controller.signal.aborted) return;
+          console.error(cause);
+          state.error = `Could not load the ${mode} data.`;
+        });
+      return () => controller.abort();
+    });
 
-  $effect(() => {
-    if (busCatalog && map) updateBusLayers(map, busVisible, busDetail, selectedBus);
-    if (!busVisible || (busPlace?.gateway ? !busDetail.gateways : !busDetail.stops)) busPlace = undefined;
-    if (!busVisible && openPicker === 'bus') openPicker = '';
-  });
-
-  /** @param {string} id */
-  function selectBusRoute(id) {
-    selectedBusId = id;
-    if (id) openBusDetails();
-    else showBusRoute = false;
+    $effect(() => {
+      const visible = modeVisible(mode);
+      const details = modeDetail(mode);
+      if (state.catalog?.routes.length && map) updateScheduledLayers(map, mode, visible, details, modeRoute(mode));
+      if (!visible || (state.place?.gateway ? !details.gateways : !details.stops)) state.place = undefined;
+      if (!visible && openPicker === mode) openPicker = '';
+    });
   }
 
-  function openBusDetails() {
+  /** @param {ScheduledMode} mode @param {string} id */
+  function selectScheduledRoute(mode, id) {
+    scheduled[mode].selectedId = id;
+    if (id) openScheduledDetails(mode);
+    else if (activeScheduled === mode) activeScheduled = undefined;
+  }
+
+  /** @param {ScheduledMode} mode */
+  function openScheduledDetails(mode) {
     openPicker = '';
     station = undefined;
     railPlace = undefined;
-    busPlace = undefined;
-    showBusRoute = true;
+    scheduled[mode].place = undefined;
+    activeScheduled = mode;
   }
 
   function toggleSubway() {
@@ -339,10 +359,10 @@
   }
 </script>
 
-<div class="map-page" class:compare-map={comparing}>
+<div class="map-page" class:compare-map={comparing} style:--toolbar-height={!comparing && toolbarHeight ? `${toolbarHeight}px` : undefined}>
   <div class="map" bind:this={mapElement} aria-label="Interactive urban centre and transit map"></div>
 
-  <header class="app-toolbar" bind:this={toolbar}>
+  <header class="app-toolbar" bind:this={toolbar} bind:offsetHeight={toolbarHeight}>
     {#if !comparing}
       <div class="titlebar">
         <span class="app-icon" aria-hidden="true"></span>Interchange
@@ -395,24 +415,22 @@
         toggleNetwork={toggleRailNetwork}
         select={selectRail}
       />
-      <BusControls
-        catalog={busCatalog}
-        selected={selectedBus}
-        showToggle={!comparing}
-        available={boundaryReady}
-        visible={busVisible}
-        stops={busDetail.stops}
-        labels={busDetail.labels}
-        gateways={busDetail.gateways}
-        setLabels={comparing ? undefined : (visible) => localBusLabels = visible}
-        setGateways={comparing ? undefined : (visible) => localBusGateways = visible}
-        showDetails={openBusDetails}
-        setStops={comparing ? undefined : (visible) => localBusStops = visible}
-        expanded={openPicker === 'bus'}
-        setExpanded={(expanded) => openPicker = expanded ? 'bus' : ''}
-        toggle={() => localBus = !localBus}
-        select={selectBusRoute}
-      />
+      {#each scheduledModes as mode (mode)}
+        {@const state = scheduled[mode]}
+        {@const details = modeDetail(mode)}
+        <ScheduledControls
+          {mode} catalog={state.catalog} selected={modeRoute(mode)}
+          showToggle={!comparing} available={boundaryReady} visible={modeVisible(mode)}
+          stops={details.stops} labels={details.labels} gateways={details.gateways}
+          setStops={comparing ? undefined : (visible) => state.stops = visible}
+          setLabels={comparing ? undefined : (visible) => state.labels = visible}
+          setGateways={comparing ? undefined : (visible) => state.gateways = visible}
+          showDetails={() => openScheduledDetails(mode)} expanded={openPicker === mode}
+          setExpanded={(expanded) => openPicker = expanded ? mode : ''}
+          toggle={() => state.localVisible = !state.localVisible}
+          select={(id) => selectScheduledRoute(mode, id)}
+        />
+      {/each}
     </div>
   </header>
 
@@ -452,9 +470,16 @@
     {:else}
       <p class="map-status" role="status">{error || 'Loading urban centre data…'}</p>
     {/if}
-    {#if metadata && (error || subwayError || railError || (busVisible && busError))}
-      <p class="map-status" role="status">{error || subwayError || railError || busError}</p>
+    {#if metadata && (error || subwayError || railError)}
+      <p class="map-status" role="status">{error || subwayError || railError}</p>
     {/if}
+    {#each scheduledModes as mode (mode)}
+      {@const state = scheduled[mode]}
+      {@const coverage = state.catalog?.coverage}
+      {#if modeVisible(mode) && (state.error || (coverage && !state.catalog?.routes.length))}
+        <p class="map-status" role="status">{state.error || `${scheduledStyle[mode].toggle} · ${coverage && coverageLabel(coverage.status)}`}</p>
+      {/if}
+    {/each}
   </section>
   {#if station && subwayVisible && metroEnabled}
     <section class="station-panel" aria-label="Selected subway station" aria-live="polite">
@@ -484,23 +509,29 @@
     <RailDetails place={railPlace} metadata={rail} selectedId={selectedRail}
       close={() => railPlace = undefined} select={selectRail} />
   {/if}
-  {#if busPlace && busVisible && (busPlace.gateway ? busDetail.gateways : busDetail.stops)}
-    <section class="station-panel rail-details" aria-label={busPlace.gateway ? 'Selected bus gateway' : 'Selected bus stop'} aria-live="polite">
-      <div class="station-panel-heading">
-        <h2>{busPlace.name}</h2>
-        <button type="button" aria-label="Close bus stop details" onclick={() => busPlace = undefined}>×</button>
-      </div>
-      <p class="station-network">{busPlace.gateway ? 'Service continues outside the GHSL urban centre.' : 'Scheduled bus routes'}</p>
-      <div class="station-routes rail-serving" aria-label="Serving bus routes">
-        {#each stopBusRoutes as route (route.id)}
-          <button type="button" aria-pressed={selectedBusId === route.id} title={route.operator}
-            aria-label={`${route.number} · ${route.name}`} onclick={() => selectBusRoute(route.id)}>
-            <RouteBullet route={busBullet(route)} />{route.name}
-          </button>
-        {/each}
-      </div>
-    </section>
-  {:else if selectedBus && busVisible && showBusRoute && !station && !railPlace}
-    <BusRouteDetails cityId={city.id} route={selectedBus} close={() => showBusRoute = false} />
+  {#if activeScheduled && modeVisible(activeScheduled) && !station && !railPlace}
+    {@const mode = activeScheduled}
+    {@const state = scheduled[mode]}
+    {@const place = state.place}
+    {@const selected = modeRoute(mode)}
+    {#if place}
+      <section class="station-panel rail-details" aria-label={`Selected ${mode} ${place.gateway ? 'gateway' : 'stop'}`} aria-live="polite">
+        <div class="station-panel-heading">
+          <h2>{place.name}</h2>
+          <button type="button" aria-label={`Close ${mode} stop details`} onclick={() => state.place = undefined}>×</button>
+        </div>
+        <p class="station-network">{place.gateway ? 'Service continues outside the GHSL urban centre.' : `Scheduled ${mode} routes`}</p>
+        <div class="station-routes rail-serving" aria-label={`Serving ${mode} routes`}>
+          {#each state.catalog?.routes.filter((route) => place.routeIds.includes(route.id)) ?? [] as route (route.id)}
+            <button type="button" aria-pressed={state.selectedId === route.id} title={route.operator}
+              aria-label={`${route.number} · ${route.name}`} onclick={() => selectScheduledRoute(mode, route.id)}>
+              <RouteBullet route={scheduledBullet(route, mode)} />{route.name}
+            </button>
+          {/each}
+        </div>
+      </section>
+    {:else if selected}
+      <ScheduledRouteDetails cityId={city.id} {mode} route={selected} close={() => activeScheduled = undefined} />
+    {/if}
   {/if}
 </div>

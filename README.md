@@ -1,6 +1,6 @@
 # Interchange
 
-Interchange maps the standardized 2025 urban centres and scheduled subway, commuter rail and bus services of New York City, Paris and Chennai. Use **City** to switch locations, **Boundary** to toggle GHSL, and **Fit boundary** to frame its full extent. Use **Subway**, **Routes**, **Commuter Rail** and **Rail lines** to control transit layers and individual networks. Click a station marker or label to see its official name and serving routes. Amber arrows mark rail service continuing outside the urban centre.
+Interchange maps the standardized 2025 urban centres and scheduled subway, commuter rail, bus, tram and ferry services of New York City, Paris and Chennai. Use **City** to switch locations, **Boundary** to toggle GHSL, and **Fit boundary** to frame its full extent. Use **Subway**, **Routes**, **Commuter Rail** and **Rail lines** to control transit layers and individual networks. Click a station marker or label to see its official name and serving routes. Amber arrows mark rail service continuing outside the urban centre.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ Choose **Compare** in the title bar to open New York on the left and Paris on th
 
 - **Fit to boundaries** frames both GHSL extents independently. The maps can show different physical scales.
 - **Equal physical scale** starts with the left pane's scale. Zooming on either map updates the other map's zoom and keeps its geographic center. Panning stays local. After a north–south pan, the moved pane adjusts its zoom to preserve the shared scale.
-- **Shared layers** control the boundary, subway, commuter rail, station markers, gateways, and station labels on both maps. Each pane shows its own metric scale bar.
+- **Shared layers** control the boundary, five transit modes, stop and station markers, gateways, and labels on both maps. Each pane shows its own metric scale bar.
 
 Equal scale matches ground distance per CSS pixel at the center of each flat Web Mercator map. At latitude `φ` and zoom `z`, the resolution is `2πR × cos(φ) / (512 × 2^z)`, with Earth's mean radius `R = 6,371,008.8 m`. Scale varies across the map with latitude, so equal scale applies at the pane centers. Each information strip reads the GHSL name, reference year, population and area from the generated metadata. Density uses the source population divided by the source area, then rounds the result to a whole person per square kilometre.
 
@@ -125,6 +125,40 @@ Gateways use the same transition detection and one-metre merge as rail. They com
 The geometry audit checks ordered source vertices, segment length, boarding-point resolution, and nearest stop-to-shape distance in a local metric CRS. All published patterns have resolvable boarding points and unambiguous stop sequences. Stops more than 150 m from their associated shapes were found on one New York pattern, 21 Paris patterns and 445 Chennai patterns. Maximum offsets were 305.1 m, 189.5 m and 1,140.0 m respectively. These patterns remain visible with the source discrepancies recorded. The audit also counts backward nearest-point projections, which can occur on loops and overlapping segments. Stop order always comes from GTFS. Four Paris shapes contained segments longer than 3 km and remain traceable in the source audit. [GTFS Schedule Reference](https://gtfs.org/documentation/schedule/reference/)
 
 Mapped route length unions exact overlaps from the original clipped shapes, then measures the result on WGS84. Different directions, road-matching discrepancies and nearby alignments can still inflate the length, particularly for Chennai. These figures describe mapped bus service geometry and should not be read as the length of distinct streets, dedicated bus lanes, or service frequency. Rendering uses simplified copies of the geometries. Normalized metrics use the whole GHSL urban population and area.
+
+## Trams and ferries
+
+In Single City, turn on **Trams** or **Ferries**. In Compare, enable the same modes in **Shared layers**. Each pane has an independent route picker with search, highlighting and ordered service patterns. Click a boarding point or gateway for serving routes. Stop markers appear at neighborhood zooms for trams and at regional zooms for ferries. In Compare, **Stations** controls tram and ferry stops alongside rail stations. **Stop and station labels** and **Gateways** apply to all modes.
+
+The **Tram network** and **Ferry network** analysis tabs show totals and normalized values. **Normalized metrics** also offers both modes directly. The figures describe the December 14–20, 2026 service snapshot and use the full GHSL population and area. Confirmed non-operation displays zeroes. A mode with unresolved source coverage displays “Unavailable” in place of a metric. Partial coverage shows the measured subset and a coverage label.
+
+| GHSL urban centre | Mode | Mapped routes | Boarding points | Service patterns | Gateways |
+| --- | --- | ---: | ---: | ---: | ---: |
+| New York | Tram / light rail | 2 | 42 | 46 | 0 |
+| New York | Ferry, partial coverage | 20 | 40 | 111 | 101 |
+| Paris | Tram / tram-train | 14 | 542 | 135 | 10 |
+| Paris | Ferry | 1 | 9 | 1 | 0 |
+| Chennai | Tram, no operating service | 0 | 0 | 0 | 0 |
+| Chennai | Ferry, no operating service identified | 0 | 0 | 0 | 0 |
+
+- **New York trams.** NJ Transit’s rail GTFS contributes Hudson–Bergen and Newark Light Rail. River LINE lies outside the urban centre. The Roosevelt Island Tramway is an aerial cableway and falls outside the tram/light-rail classification. [NJ Transit developer tools](https://www.njtransit.com/developer-tools) · [Light rail schedules](https://www.njtransit.com/light-rail-to)
+- **New York ferries.** Official GTFS feeds contribute five NYC Ferry routes, Staten Island Ferry, 13 NY Waterway routes and one Seastreak route. Counts describe the verified operators and trips in this week. The separate Trust for Governors Island and Liberty Landing operations lack an included, verified alignment for this snapshot. The archived Trust GTFS covers 2019. Three Seastreak patterns retain their stop order after two source shapes were excluded for missing a scheduled boarding point by about 7 km. [NYC Ferry](https://www.ferry.nyc/developer-tools/) · [NYC DOT](https://data.cityofnewyork.us/d/b57i-ri22) · [NY Waterway feed](https://www.transit.land/data/feeds/f-dr7-nywaterway~rtt) · [Seastreak feed](https://www.transit.land/data/feeds/f-drk-seastreak) · [Trust feed archive](https://www.transit.land/data/feeds/f-governorsislandferry~ny~us)
+- **Paris trams.** The pinned Île-de-France Mobilités GTFS supplies operating commercial T lines, including tram-train. T14 operates outside the GHSL mask. Airport people movers, aerial cableways and services without scheduled trips in the reference week are excluded. [IDFM GTFS and licence](https://transport.data.gouv.fr/datasets/reseau-urbain-et-interurbain-dile-de-france-mobilites) · [T14 operating corridor](https://www.iledefrance-mobilites.fr/actualites/ligne-p-devient-ligne-t14)
+- **Paris ferries.** Batobus is an independently ticketed public Seine shuttle. Its operator publishes the nine-stop order and geographic alignment in its route page and map asset. The extractor reads those coordinates and publishes one loop pattern with no inferred trip count. Excursion-only cruises and the discontinued Voguéo service are outside the scope. [Batobus route](https://www.batobus.com/en/route)
+- **Chennai.** The former street tram system is discontinued. Chennai Metro and suburban rail remain in their own modes. The proposed Buckingham Canal Water Metro was at feasibility stage, and the review found no regular public urban passenger ferry to include. [Chennai transport planning history](https://indiastaging.itdp.org/wp-content/uploads/2023/04/Chennai-BRT-Feasibility-Report.pdf) · [Water Metro feasibility tender](https://chennaimetrorail.org/nit-project/consultancy/)
+
+Routes count source IDs with an alignment intersecting the GHSL boundary. Boarding points count operator-scoped source stop IDs inside the boundary on mapped routes. Directional platforms and separate operator IDs at shared piers can count individually. Route kilometres use the WGS84 length of the union of clipped source geometry, which removes exact shared segments. Nearby, separately digitized alignments can still count separately. The route lines follow source resolution. Some ferry feeds use sparse open-water vertices, and the exact GHSL mask can divide a water crossing into several pieces. The gateway convention records those boundary crossings separately from boarding points.
+
+### Reproduce tram and ferry exports
+
+```sh
+uv sync --locked
+uv run --locked python data/extract_surface.py new-york paris chennai
+uv run --locked python -m unittest discover -s data -q
+node --test tests/*.test.js
+```
+
+The [source manifest](data/cities/surface-sources.json) records URLs, retrieval dates, SHA-256 pins and coverage decisions. Raw downloads are cached in `data/.cache/surface/`; the shared IDFM snapshot is reused from `data/.cache/bus/`. If a live URL has rolled forward, use `--snapshot /path/to/pinned-files` with the original filenames and checksums, including both Batobus files. Use `--output /path/to/exports` to rebuild alongside the committed files. Each mode publishes a route catalog, clipped route and stop GeoJSON, gateway records, ordered pattern shards and an analysis JSON with the source audit.
 
 ## Reproduce the boundary
 

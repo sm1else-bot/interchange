@@ -1,0 +1,155 @@
+{
+  "service_week": [
+    "2026-12-14",
+    "2026-12-20"
+  ],
+  "cities": {
+    "new-york": {
+      "tram": {
+        "coverage": {
+          "status": "available",
+          "note": "NJ Transit light rail within GHSL. Aerial tramways are outside this rail category.",
+          "references": []
+        },
+        "sources": [
+          {
+            "file": "nj-light.zip",
+            "url": "https://www.njtransit.com/rail_data.zip",
+            "catalog_url": "https://www.njtransit.com/developer-tools",
+            "route_namespace": "njt",
+            "stop_namespace": "njt",
+            "retrieved_date": "2026-12-17",
+            "sha256": "3ed51691474674ebcc9f643607cb48ea3e817f777514d7fb3734fe363bf54928",
+            "terms": "https://developer.njtransit.com/terms/"
+          }
+        ]
+      },
+      "ferry": {
+        "coverage": {
+          "status": "partial",
+          "note": "Published operators are NYC Ferry, NYC DOT, NY Waterway and Seastreak. The Trust for Governors Island and Liberty Landing ferries are outside the verified coverage. Two Seastreak shapes were withheld after validation.",
+          "references": [
+            "https://www.govisland.com/visit-the-island/ferry/",
+            "https://www.libertylandingcityferry.com/"
+          ]
+        },
+        "sources": [
+          {
+            "file": "nyc-ferry.zip",
+            "url": "https://nycferry.connexionz.net/rtt/public/utility/gtfs.aspx",
+            "catalog_url": "https://www.ferry.nyc/developer-tools/",
+            "route_namespace": "nycferry",
+            "stop_namespace": "nycferry",
+            "retrieved_date": "2026-12-17",
+            "sha256": "6abc2d56b6b389b1ced2c4982e722abdf032b10de4181237da0647f49d3705e5"
+          },
+          {
+            "file": "staten-ferry.zip",
+            "url": "https://data.cityofnewyork.us/download/b57i-ri22/application%2Fzip",
+            "catalog_url": "https://data.cityofnewyork.us/d/b57i-ri22",
+            "route_namespace": "nycdot-ferry",
+            "stop_namespace": "nycdot-ferry",
+            "retrieved_date": "2026-12-17",
+            "sha256": "f08509a68e210f123705e2f2551b5b1a249eca3acef286598a63fdba56f63436",
+            "route_labels": {
+              "SIF": "SIF"
+            }
+          },
+          {
+            "file": "ny-waterway.zip",
+            "url": "https://nywaterway.connexionz.net/rtt/public/resource/gtfs.zip",
+            "catalog_url": "https://www.nywaterway.com/",
+            "route_namespace": "nywaterway",
+            "stop_namespace": "nywaterway",
+            "retrieved_date": "2026-12-17",
+            "sha256": "5e367e381ad64c6c0a4b4a31c7df7e95d33f2a61e2877ec886335cf675f4927a"
+          },
+          {
+            "file": "seastreak.zip",
+            "url": "https://seastreak.com/api/transit/google_transit.zip",
+            "catalog_url": "https://seastreak.com/ferry-routes-and-schedules/between-new-jersey-and-new-york-city/",
+            "route_namespace": "seastreak",
+            "stop_namespace": "seastreak",
+            "excluded_shape_ids": ["211-168_170_176", "211-176_170_168"],
+            "shape_exclusion_reason": "These shapes miss a scheduled boarding point by about 7 km. The ordered stops remain available.",
+            "retrieved_date": "2026-12-17",
+            "sha256": "3be1862869430642b7035e3b440a8a1a16387f7894db75429c42a7c7839c8d0e"
+          }
+        ]
+      }
+    },
+    "paris": {
+      "tram": {
+        "coverage": {
+          "status": "available",
+          "note": "IDFM commercial T lines, including tram-train. Airport people movers and cableways are outside this mode.",
+          "references": []
+        },
+        "sources": [
+          {
+            "file": "idfm.zip",
+            "url": "https://eu.ftp.opendatasoft.com/stif/GTFS/IDFM-gtfs.zip",
+            "catalog_url": "https://transport.data.gouv.fr/datasets/reseau-urbain-et-interurbain-dile-de-france-mobilites",
+            "route_namespace": "idfm",
+            "stop_namespace": "idfm",
+            "retrieved_date": "2026-12-07",
+            "sha256": "83a4778ca8e1d7ab92e47ee87cb056fecd33b2e1701f8c4a630b13291a3ed17c",
+            "cache": "bus",
+            "license": "https://prim.iledefrance-mobilites.fr/fr/licences"
+          }
+        ]
+      },
+      "ferry": {
+        "coverage": {
+          "status": "available",
+          "note": "Batobus is an independently ticketed ferry loop open to the public. The operator publishes stop order and map geometry. Excursion-only cruises are outside scope.",
+          "references": []
+        },
+        "sources": [
+          {
+            "file": "batobus-site.html",
+            "url": "https://www.batobus.com/en/route",
+            "catalog_url": "https://www.batobus.com/en/route",
+            "route_namespace": "batobus",
+            "stop_namespace": "batobus",
+            "retrieved_date": "2026-12-17",
+            "sha256": "1a1548be8231d505203ca2daa135f2443d444712946dedc4b3db6727322253a4",
+            "format": "operator-map",
+            "alignment": {
+              "file": "batobus-map.js",
+              "url": "https://www.batobus.com/themes/batobus_theme/dist/assets/main-CzIbUVjK.js",
+              "catalog_url": "https://www.batobus.com/en/route",
+              "route_namespace": "batobus",
+              "stop_namespace": "batobus",
+              "retrieved_date": "2026-12-17",
+              "sha256": "a413bb769bb3ffdef4d34aae280885f125137126e941c5dc1e28c6b6ec5a0caa"
+            }
+          }
+        ]
+      }
+    },
+    "chennai": {
+      "tram": {
+        "coverage": {
+          "status": "no-service",
+          "note": "Chennai has no operating street tram or light rail service in the snapshot. Metro and suburban rail have their own classifications.",
+          "references": [
+            "https://indiastaging.itdp.org/wp-content/uploads/2023/04/Chennai-BRT-Feasibility-Report.pdf",
+            "https://www.cmdachennai.gov.in/pdfs/ComprehensiveMobilityPlan-CMA.pdf"
+          ]
+        },
+        "sources": []
+      },
+      "ferry": {
+        "coverage": {
+          "status": "no-service",
+          "note": "No regular public urban passenger ferry was identified. The Chennai Water Metro is at feasibility stage.",
+          "references": [
+            "https://chennaimetrorail.org/nit-project/consultancy/"
+          ]
+        },
+        "sources": []
+      }
+    }
+  }
+}

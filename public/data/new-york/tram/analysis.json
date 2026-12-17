@@ -1,0 +1,57 @@
+{
+  "city_id": "new-york",
+  "name": "New York City",
+  "boundary_id": 8099,
+  "boundary_sha256": "fd2290cde89962ca3526a06d8fd6d5e77f9b52e065cf41c75097abaa505451cf",
+  "service_week": [
+    "2026-12-14",
+    "2026-12-20"
+  ],
+  "metrics": {
+    "routes": 2,
+    "boarding_points": 42,
+    "mapped_km": 36.799935,
+    "gateways": 0,
+    "boarding_points_per_100_km2": 1.385681,
+    "boarding_points_per_100k": 0.295823,
+    "mapped_km_per_100_km2": 1.214119,
+    "mapped_km_per_100k": 0.259197
+  },
+  "scheduled_routes_with_in_boundary_stops_but_no_mapped_geometry": [],
+  "published_routes": 2,
+  "published_boarding_points": 42,
+  "patterns": 46,
+  "feeds": [
+    {
+      "file": "nj-light.zip",
+      "url": "https://www.njtransit.com/rail_data.zip",
+      "catalog_url": "https://www.njtransit.com/developer-tools",
+      "route_namespace": "njt",
+      "stop_namespace": "njt",
+      "retrieved_date": "2026-12-17",
+      "sha256": "3ed51691474674ebcc9f643607cb48ea3e817f777514d7fb3734fe363bf54928",
+      "terms": "https://developer.njtransit.com/terms/",
+      "active_tram_trips": 1914,
+      "trips_without_shape_id": 0,
+      "unreferenced_shape_ids": 0,
+      "invalid_shapes": 0,
+      "clipped_shapes": 46,
+      "feed_info": {},
+      "active_trips_without_passenger_calls": 0,
+      "trips_with_ambiguous_stop_sequence": 0,
+      "unresolved_stop_ids": [],
+      "checked_mapped_patterns": 46,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 0,
+      "max_stop_offset_m": 31.2,
+      "max_shape_segment_m": 1422.2,
+      "source_shapes_with_segment_over_3000_m": [],
+      "split_conflicting_stop_ids": 0
+    }
+  ],
+  "coverage": {
+    "status": "available",
+    "note": "NJ Transit light rail within GHSL. Aerial tramways are outside this rail category.",
+    "references": []
+  }
+}

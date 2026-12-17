@@ -1,10 +1,10 @@
 <script>
   import RouteBullet from './RouteBullet.svelte';
-  import { busBullet, loadBusDetails } from './bus-map.js';
+  import { scheduledBullet, loadRouteDetails } from './scheduled-map.js';
 
-  /** @type {{ cityId: string, route: import('./bus-map.js').BusRoute, close: () => void }} */
-  let { cityId, route, close } = $props();
-  /** @type {import('./bus-map.js').BusDetails | undefined} */
+  /** @type {{ cityId: string, mode: import('./scheduled-modes.js').ScheduledMode, route: import('./scheduled-map.js').Route, close: () => void }} */
+  let { cityId, mode, route, close } = $props();
+  /** @type {import('./scheduled-map.js').RouteDetails | undefined} */
   let data = $state();
   let error = $state(false);
   let active = $state(0);
@@ -14,7 +14,7 @@
     data = undefined;
     error = false;
     active = 0;
-    loadBusDetails(cityId, route, controller.signal)
+    loadRouteDetails(cityId, route, mode, controller.signal)
       .then((value) => { if (!controller.signal.aborted) data = value; })
       .catch(() => { if (!controller.signal.aborted) error = true; });
     return () => controller.abort();
@@ -24,12 +24,12 @@
   const variant = $derived(patterns[active]);
 </script>
 
-<section class="station-panel rail-details bus-route-panel" aria-label="Selected bus route">
+<section class="station-panel rail-details bus-route-panel" aria-label={`Selected ${mode} route`}>
   <div class="station-panel-heading">
-    <h2><RouteBullet route={busBullet(route)} /> {route.name}</h2>
-    <button type="button" aria-label="Close bus route details" onclick={close}>×</button>
+    <h2><RouteBullet route={scheduledBullet(route, mode)} /> {route.name}</h2>
+    <button type="button" aria-label={`Close ${mode} route details`} onclick={close}>×</button>
   </div>
-  <p class="station-network">{route.operator} · GTFS {route.gtfs_id}</p>
+  <p class="station-network">{route.operator}{#if route.gtfs_id} · GTFS {route.gtfs_id}{/if}</p>
   {#if route.description && route.description !== route.name}<p class="station-schedule">{route.description}</p>{/if}
   <p class="station-schedule">{route.stops} in-boundary stops · {route.gateways} boundary {route.gateways === 1 ? 'gateway' : 'gateways'}</p>
   {#if route.geometry === 'unmapped'}
@@ -47,10 +47,13 @@
         {/each}
       </select>
     </label>
+    {#if mode !== 'bus' && route.geometry === 'mapped' && variant.geometry !== 'mapped'}
+      <p class="station-schedule">The published stop order is available for this pattern. Its alignment is unavailable on the map.</p>
+    {/if}
     {#if variant.max_stop_offset_m && variant.max_stop_offset_m > 150}
       <p class="station-schedule">Source stop-to-shape offset reaches {Math.round(variant.max_stop_offset_m)} m on this pattern.</p>
     {/if}
-    <ol class="bus-pattern-stops" aria-label="Ordered bus stops">
+    <ol class="bus-pattern-stops" aria-label={`Ordered ${mode} stops`}>
       {#each variant.stops as [sequence, stop] (sequence)}
         {@const place = data.stops[stop]}
         <li>

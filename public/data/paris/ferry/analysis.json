@@ -1,0 +1,59 @@
+{
+  "city_id": "paris",
+  "name": "Paris",
+  "boundary_id": 2878,
+  "boundary_sha256": "4e29f3efe2e1172fe604f079f8ca0b087379214bc4e6141a7727d6f359c4c110",
+  "service_week": [
+    "2026-12-14",
+    "2026-12-20"
+  ],
+  "metrics": {
+    "routes": 1,
+    "boarding_points": 9,
+    "mapped_km": 13.303883,
+    "gateways": 0,
+    "boarding_points_per_100_km2": 0.633357,
+    "boarding_points_per_100k": 0.09648,
+    "mapped_km_per_100_km2": 0.936234,
+    "mapped_km_per_100k": 0.142617
+  },
+  "scheduled_routes_with_in_boundary_stops_but_no_mapped_geometry": [],
+  "published_routes": 1,
+  "published_boarding_points": 9,
+  "patterns": 1,
+  "feeds": [
+    {
+      "file": "batobus-site.html",
+      "url": "https://www.batobus.com/en/route",
+      "catalog_url": "https://www.batobus.com/en/route",
+      "route_namespace": "batobus",
+      "stop_namespace": "batobus",
+      "retrieved_date": "2026-12-17",
+      "sha256": "1a1548be8231d505203ca2daa135f2443d444712946dedc4b3db6727322253a4",
+      "format": "operator-map",
+      "alignment": {
+        "file": "batobus-map.js",
+        "url": "https://www.batobus.com/themes/batobus_theme/dist/assets/main-CzIbUVjK.js",
+        "catalog_url": "https://www.batobus.com/en/route",
+        "route_namespace": "batobus",
+        "stop_namespace": "batobus",
+        "retrieved_date": "2026-12-17",
+        "sha256": "a413bb769bb3ffdef4d34aae280885f125137126e941c5dc1e28c6b6ec5a0caa"
+      },
+      "published_stop_count": 9,
+      "published_shape_vertices": 59,
+      "checked_mapped_patterns": 1,
+      "patterns_with_stop_offset_over_150_m": 0,
+      "patterns_with_backward_projection_over_150_m": 0,
+      "max_stop_offset_m": 72.8,
+      "max_shape_segment_m": 850.6,
+      "source_shapes_with_segment_over_3000_m": [],
+      "split_conflicting_stop_ids": 0
+    }
+  ],
+  "coverage": {
+    "status": "available",
+    "note": "Batobus is an independently ticketed ferry loop open to the public. The operator publishes stop order and map geometry. Excursion-only cruises are outside scope.",
+    "references": []
+  }
+}

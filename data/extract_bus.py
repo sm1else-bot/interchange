@@ -67,18 +67,18 @@ def scheduled_bus(row, operator):
     return not re.search(r"\b(tad|t a d|transport a la demande|pam francilien)\b", name)
 
 
-def source_routes(bundle, source):
+def source_routes(bundle, source, include=scheduled_bus):
     agencies = {row.get("agency_id", ""): row["agency_name"].strip() for row in gtfs_rows(bundle, "agency")}
     only_agency = next(iter(agencies.values())) if len(agencies) == 1 else None
     routes = {}
     for row in gtfs_rows(bundle, "routes"):
         operator = agencies.get(row.get("agency_id", ""), only_agency)
         if not operator:
-            raise ValueError(f"Unknown bus agency for {row['route_id']} in {source['file']}")
-        if not scheduled_bus(row, operator):
+            raise ValueError(f"Unknown agency for {row['route_id']} in {source['file']}")
+        if not include(row, operator):
             continue
         raw = row["route_id"]
-        number = row["route_short_name"].strip()
+        number = row["route_short_name"].strip() or source.get("route_labels", {}).get(raw, "")
         name = row["route_long_name"].strip() or row.get("route_desc", "").strip() or number or raw
         color = row.get("route_color", "").strip()
         routes[raw] = {
@@ -173,9 +173,9 @@ def clipped_shapes(bundle, used, boundary, full_shapes=None):
     raise ValueError(f"Could not group shape positions in {bundle.filename}.")
 
 
-def read_feed(path, source, boundary, first, last):
+def read_feed(path, source, boundary, first, last, include=scheduled_bus, mode="bus"):
     with ZipFile(path) as bundle:
-        routes = source_routes(bundle, source)
+        routes = source_routes(bundle, source, include)
         services = enabled_services(bundle, first, last)
         if not services:
             raise ValueError(f"{source['file']} has no service in the analysis week.")
@@ -192,8 +192,11 @@ def read_feed(path, source, boundary, first, last):
                     without_shape += 1
         full_shapes = {}
         shapes, seen, invalid = clipped_shapes(bundle, shape_routes, boundary, full_shapes)
+        excluded = set(source.get("excluded_shape_ids", ()))
         by_route = defaultdict(list)
         for key, geom in shapes.items():
+            if key in excluded:
+                continue
             for route_id in shape_routes[key]:
                 by_route[route_id].append(geom)
         locations, inside = source_stops(bundle, boundary)
@@ -203,25 +206,25 @@ def read_feed(path, source, boundary, first, last):
         feed_info = next(gtfs_rows(bundle, "feed_info"), {}) if "feed_info.txt" in bundle.namelist() else {}
         audit, flags = alignment_audit(full_shapes, locations, patterns, boundary.centroid.coords[0])
         border = boundary.boundary
-        transitions = [(key, index, point, outside) for key, line in sorted(full_shapes.items())
+        transitions = [(key, index, point, outside) for key, line in sorted(full_shapes.items()) if key not in excluded
                        for index, (point, outside) in enumerate(crossings(line, boundary, border), 1)]
         return {
             "routes": {row["id"]: row for row in routes.values() if row["id"] in active_routes},
             "shapes": by_route, "calls": calls, "locations": locations, "related": related, "inside": inside,
             "patterns": patterns, "flags": flags, "shape_routes": shape_routes, "transitions": transitions,
-            "seen_shapes": seen, "mapped_shapes": shapes.keys(),
-            "audit": {"active_bus_trips": len(trips), "trips_without_shape_id": without_shape,
+            "seen_shapes": seen, "mapped_shapes": shapes.keys() - excluded,
+            "audit": {f"active_{mode}_trips": len(trips), "trips_without_shape_id": without_shape,
                       "unreferenced_shape_ids": len(shape_routes.keys() - seen), "invalid_shapes": invalid,
                       "clipped_shapes": len(shapes), "feed_info": feed_info, **stop_audit, **audit},
         }
 
 
-def acquire(source, snapshot):
+def acquire(source, snapshot, cache="bus"):
     if snapshot:
         path = snapshot / source["file"]
         verify_file(path, source["sha256"])
         return path
-    directory = DATA / ".cache" / "bus"
+    directory = DATA / ".cache" / cache
     directory.mkdir(parents=True, exist_ok=True)
     return cache_file(directory / source["file"], source["sha256"], lambda: urlopen(source["url"], timeout=90))
 
@@ -286,7 +289,7 @@ def route_details(target, catalog, patterns):
             route_id = row["id"]
             row["details_file"] = filename
             row["patterns"] = len(patterns[route_id])
-            variants = sorted(patterns[route_id], key=lambda item: (-item["trips"], item["headsign"]))
+            variants = sorted(patterns[route_id], key=lambda item: (-(item["trips"] or 0), item["headsign"]))
             packed = []
             for variant in variants:
                 calls = []
@@ -302,16 +305,17 @@ def route_details(target, catalog, patterns):
         write_json(details / filename, {"routes": records, "stops": stops})
 
 
-def gateway_features(groups, boundary_id):
+def gateway_features(groups, boundary_id, mode="bus"):
     return collection([
         feature(record["id"], Point(record["coordinates"]), stop_id=record["id"],
-                name="Bus boundary gateway", kind="gateway",
+                name=f"{mode.capitalize()} boundary gateway", kind="gateway",
                 route_ids=json.dumps(sorted({link["route_id"] for link in record["associations"]}), separators=(",", ":")))
-        for record in groups.records(boundary_id, mode="bus")
+        for record in groups.records(boundary_id, mode=mode)
     ])
 
 
-def build(city, manifest, snapshot=None, output=None):
+def build(city, manifest, snapshot=None, output=None, *, mode="bus", include=scheduled_bus,
+          reader=read_feed, coverage=None):
     directory = CITIES / city
     input_boundary = directory / "boundary.geojson"
     metadata = read_json(directory / "metadata.json")
@@ -325,8 +329,10 @@ def build(city, manifest, snapshot=None, output=None):
     shapes, calls, patterns = defaultdict(list), defaultdict(set), defaultdict(list)
     groups = Gateways()
     audits = []
-    for source in manifest["cities"][city]:
-        result = read_feed(acquire(source, snapshot), source, boundary, first, last)
+    sources = manifest["cities"][city]
+    for source in sources:
+        result = reader(acquire(source, snapshot, source.get("cache", mode if mode == "bus" else "surface")),
+                        source, boundary, first, last, include, mode)
         routes.update(result["routes"])
         for route, lines in result["shapes"].items():
             shapes[route].extend(lines)
@@ -352,13 +358,13 @@ def build(city, manifest, snapshot=None, output=None):
                                    "shape_id": shape_id, "crossing_index": index, "outside_toward": outside})
         audits.append({**source, **result["audit"], "split_conflicting_stop_ids": separate})
         print(f"{city} / {source['file']}: {len(result['shapes'])} routes intersect the boundary", flush=True)
-    if not shapes:
-        raise ValueError(f"No clipped shapes for {city}.")
+    if not shapes and (coverage is None or (coverage["status"] == "available" and not related)):
+        raise ValueError(f"No mapped service for {city} / {mode}.")
     stop_routes = {stop: mapped for stop, served in calls.items() if (mapped := served & shapes.keys())}
     catalog, route_features, exact = route_outputs(routes, shapes, calls, boundary)
     for key in sorted(related - shapes.keys()):
         catalog.append({**routes[key], "geometry": "unmapped", "stops": sum(key in ids for ids in calls.values())})
-    gateways = gateway_features(groups, boundary_feature["id"])
+    gateways = gateway_features(groups, boundary_feature["id"], mode)
     route_gateways = defaultdict(int)
     for item in gateways["features"]:
         for route_id in json.loads(item["properties"]["route_ids"]):
@@ -394,14 +400,21 @@ def build(city, manifest, snapshot=None, output=None):
         "patterns": sum(len(patterns[row["id"]]) for row in catalog),
         "feeds": audits,
     }
-    target = (output or directory) / "bus"
+    if coverage is not None:
+        summary["coverage"] = coverage
+        if coverage["status"] == "unavailable":
+            summary["metrics"] = None
+    target = (output or directory) / mode
     target.mkdir(parents=True, exist_ok=True)
     route_details(target, catalog, patterns)
-    write_json(target / "catalog.json", {"city_id": city, "boundary_id": boundary_feature["id"], "routes": catalog})
+    index = {"city_id": city, "boundary_id": boundary_feature["id"], "routes": catalog}
+    if coverage is not None:
+        index["coverage"] = coverage
+    write_json(target / "catalog.json", index)
     write_json(target / "routes.geojson", route_features)
     write_json(target / "stops.geojson", stops)
     write_json(target / "gateways.geojson", gateways)
-    write_json(target / "gateways.json", list(groups.records(boundary_feature["id"], mode="bus")))
+    write_json(target / "gateways.json", list(groups.records(boundary_feature["id"], mode=mode)))
     write_json(target / "analysis.json", summary, pretty=True)
     print(f"{city}: {summary['metrics']}", flush=True)
 

@@ -1,6 +1,6 @@
 <script>
   import { tick } from 'svelte';
-  import BusComparison from './BusComparison.svelte';
+  import ScheduledComparison from './ScheduledComparison.svelte';
   import AnalysisMethod from './AnalysisMethod.svelte';
   import MetricComparison from './MetricComparison.svelte';
   import ModeComposition from './ModeComposition.svelte';
@@ -21,7 +21,7 @@
    * }} */
   let { leftId, rightId, modes, isolated, onPreview, onSelect, onClear, onResize } = $props();
 
-  const tabs = ['Overview', 'Normalized metrics', 'Modal composition', 'Bus network'];
+  const tabs = ['Overview', 'Normalized metrics', 'Modal composition', 'Bus network', 'Tram network', 'Ferry network'];
   const id = $props.id();
   let tab = $state(0);
   let expanded = $state(window.innerWidth > 600);
@@ -39,9 +39,13 @@
   const left = $derived(first?.id === leftId ? first?.data : undefined);
   const right = $derived(second?.id === rightId ? second?.data : undefined);
   const error = $derived((first?.id === leftId && first.error) || (second?.id === rightId && second.error));
-  const busTab = $derived(tab === 3);
+  /** @type {'rail' | 'tram' | 'ferry'} */
+  let normalizedMode = $state('rail');
+  const infrastructureModes = /** @type {const} */ (['rail', 'tram', 'ferry']);
+  const scheduledTab = $derived(tab === 3 ? 'bus' : tab === 4 ? 'tram' : tab === 5 ? 'ferry' : undefined);
+  const network = $derived(scheduledTab ?? (tab === 1 && normalizedMode !== 'rail' ? normalizedMode : undefined));
   const normalized = $derived(tab === 1);
-  const scope = $derived(busTab ? 'Whole-city bus metrics' : modes.length === 2 ? 'Whole-city rail totals' : modes.length ? `Mode filter: ${modeLabels[modes[0]]}` : 'No rail modes shown');
+  const scope = $derived(network ? `Whole-city ${network} metrics` : modes.length === 2 ? 'Whole-city rail totals' : modes.length ? `Mode filter: ${modeLabels[modes[0]]}` : 'No rail modes shown');
 
   const railRows = $derived.by(() => {
     const a = left && shownMetrics(left, modes);
@@ -149,8 +153,19 @@
   <div id={`${id}-body`} class="analysis-body" bind:this={body} hidden={!expanded} style:--analysis-height={`${height}px`}>
     {#if expanded}
       <div id={`${id}-content`} role="tabpanel" aria-labelledby={`${id}-tab-${tab}`} tabindex="0">
-        {#if busTab}
-          <BusComparison {leftId} {rightId} />
+        {#if normalized}
+          <div class="scale-tools bus-analysis-controls" role="group" aria-label="Infrastructure mode">
+            {#each infrastructureModes as choice (choice)}
+              <button type="button" aria-pressed={normalizedMode === choice} onclick={() => normalizedMode = choice}>
+                {choice === 'rail' ? 'Rail' : choice === 'tram' ? 'Tram' : 'Ferry'}
+              </button>
+            {/each}
+          </div>
+        {/if}
+        {#if network}
+          {#key network}
+            <ScheduledComparison {leftId} {rightId} mode={network} initialNormalized={normalized} />
+          {/key}
         {:else if error}
           <p class="analysis-note" role="status">{error}</p>
         {:else if !left || !right}
@@ -164,10 +179,10 @@
             label={normalized ? 'Normalized rail comparison' : 'Absolute rail comparison'} />
         {/if}
       </div>
-      {#if !busTab && (leftId === 'chennai' || rightId === 'chennai')}
+      {#if !network && (leftId === 'chennai' || rightId === 'chennai')}
         <p class="analysis-note">Chennai uses community-mapped rail geometry. Results describe the published rail snapshot.</p>
       {/if}
-      {#if !busTab}<AnalysisMethod />{/if}
+      {#if !network}<AnalysisMethod />{/if}
     {/if}
   </div>
 </section>

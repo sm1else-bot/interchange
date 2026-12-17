@@ -715,7 +715,7 @@ a:focus-visible,
 .analysis-toolbar button:hover { background: #f7f8fc; }
 .analysis-toolbar button[aria-selected='true'] { background: #cbd9ee; border-color: #647d9c; }
 .analysis-toolbar > button:first-child { font-weight: bold; }
-.analysis-tabs { display: flex; gap: 2px; }
+.analysis-tabs { display: flex; flex-wrap: wrap; gap: 2px; }
 .analysis-scope { margin-inline-start: auto; color: #344761; }
 
 .analysis-body {
@@ -846,3 +846,8 @@ a:focus-visible,
 .bus-pattern-stops { padding-inline-start: 24px; margin: 3px 0 0; font-size: 11px; }
 .bus-pattern-stops li { padding-block: 3px; border-top: 1px solid #c9d1dc; }
 .bus-pattern-stops small { color: #4f5c70; margin-inline-start: 5px; }
+
+.ferry-swatch { border-top-style: dashed; }
+
+.single-workspace .app-toolbar { height: auto; }
+.single-workspace .boundary-controls { height: auto; min-height: 35px; flex-wrap: wrap; }

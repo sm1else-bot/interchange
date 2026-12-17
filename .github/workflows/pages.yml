@@ -20,7 +20,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run check
-      - run: node --test tests/comparison.test.js
+      - run: node --test tests/*.test.js
       - run: npm run build
       - uses: actions/upload-pages-artifact@v4
         with:
